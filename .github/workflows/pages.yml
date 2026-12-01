@@ -30,7 +30,7 @@ jobs:
       - name: Assemble site (source documents are kept out of the deploy)
         run: |
           mkdir _site
-          tar --exclude=./.git --exclude=./.github --exclude=./_site --exclude=./source-documents -cf - . | tar -xf - -C _site
+          tar --exclude=./.git --exclude=./.github --exclude=./_site --exclude=./source-documents --exclude=./_build -cf - . | tar -xf - -C _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,40 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Genealogical records — The Laniado Family</title>
 <meta name="description" content="Laniados known from gravestones in Aleppo, Damascus, Baghdad and Tel Aviv, with what each inscription says.">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..600&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-
+<body data-page="records" data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
 <header class="site-header">
   <div class="inner">
-    <a class="brand" href="index.html"><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="main-nav" id="site-nav" aria-label="Site">
-      <a href="index.html">Home</a>
+    <a class="brand" href="index.html"><span class="mark" lang="he" aria-hidden="true">ל</span><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
+    <nav class="main-nav" aria-label="Site">
       <a href="rabbis/index.html">Rabbis</a>
       <a href="family-tree.html">Family tree</a>
       <a href="anecdotes.html">Anecdotes</a>
       <a href="sifrei-kodesh.html">Sifrei Kodesh</a>
-      <a href="diaspora.html">Diaspora</a>
       <a href="places.html">Places</a>
-      <a href="hospital.html">Laniado Hospital</a>
-      <a href="records.html" class="active" aria-current="page">Records</a>
-      <a href="sources.html">Sources</a>
+      <a href="diaspora.html">Diaspora</a>
     </nav>
+    <div class="tools">
+      <button class="search-btn" type="button" data-open-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-index"><span class="bars" aria-hidden="true"></span><span class="label">Index</span></button>
+    </div>
   </div>
 </header>
+<div class="site-index" id="site-index" aria-label="Site index">
+  <div class="si-inner">
+    <ol class="si-list">
+      <li style="--i:0"><a href="index.html" data-img="family-tree-manuscript.png" data-cap="The family's chart, from LaKedoshim Asher BaAretz"><span class="si-num" lang="he">א׳</span><span><span class="si-title">Home</span><span class="si-desc">The journey, the twelve generations, and where to begin</span></span><span class="si-he" lang="he" dir="rtl">בית</span></a></li>
+      <li style="--i:1"><a href="rabbis/index.html" data-img="degel-machaneh-efraim.jpg" data-cap="Degel Machaneh Efraim, Jerusalem 1901–02"><span class="si-num" lang="he">ב׳</span><span><span class="si-title">The rabbis</span><span class="si-desc">Chief rabbis of Aleppo, the Jerusalem line, and the branches</span></span><span class="si-he" lang="he" dir="rtl">רבני המשפחה</span></a></li>
+      <li style="--i:2"><a href="family-tree.html" data-img="family-tree-manuscript.png" data-cap="The family's chart, from LaKedoshim Asher BaAretz"><span class="si-num" lang="he">ג׳</span><span><span class="si-title">Family tree</span><span class="si-desc">Ninety people across thirteen generations, to explore</span></span><span class="si-he" lang="he" dir="rtl">אילן יוחסין</span></a></li>
+      <li style="--i:3"><a href="anecdotes.html" data-img="yitzchak-1914.jpg" data-cap="Hacham Yitzchak Laniado, 1914"><span class="si-num" lang="he">ד׳</span><span><span class="si-title">Anecdotes</span><span class="si-desc">Seventeen stories, from a barrel of gold to Hebron in 1929</span></span><span class="si-he" lang="he" dir="rtl">מעשיות</span></a></li>
+      <li style="--i:4"><a href="sifrei-kodesh.html" data-img="keli-yakar-1603.jpg" data-cap="Keli Yakar, Venice 1603"><span class="si-num" lang="he">ה׳</span><span><span class="si-title">Sifrei Kodesh</span><span class="si-desc">The family's books, Venice 1595 to Jerusalem 1933</span></span><span class="si-he" lang="he" dir="rtl">ספרי קודש</span></a></li>
+      <li style="--i:5"><a href="places.html" data-img="great-synagogue-aleppo.jpg" data-cap="The Great Synagogue of Aleppo. Photo: Govorkov, CC BY 2.0"><span class="si-num" lang="he">ו׳</span><span><span class="si-title">Places</span><span class="si-desc">Aleppo, Tzefat, Venice, Jerusalem, Hebron and the Americas</span></span><span class="si-he" lang="he" dir="rtl">מקומות</span></a></li>
+      <li style="--i:6"><a href="diaspora.html" data-img="yitzchak-family.jpg" data-cap="Hacham Yitzchak's family, about 1914"><span class="si-num" lang="he">ז׳</span><span><span class="si-title">Diaspora</span><span class="si-desc">Where the family settled in the 20th century</span></span><span class="si-he" lang="he" dir="rtl">תפוצות</span></a></li>
+      <li style="--i:7"><a href="hospital.html" data-img="" data-cap=""><span class="si-num" lang="he">ח׳</span><span><span class="si-title">Laniado Hospital</span><span class="si-desc">The hospital in Netanya and the Laniados who funded it</span></span><span class="si-he" lang="he" dir="rtl">בית החולים לניאדו</span></a></li>
+      <li style="--i:8"><a href="records.html" class="active" aria-current="page" data-img="nekudos-hakesef.jpg" data-cap="Nekudos HaKesef, Venice 1618–19"><span class="si-num" lang="he">ט׳</span><span><span class="si-title">Records</span><span class="si-desc">Nineteen more Laniados, known from their gravestones</span></span><span class="si-he" lang="he" dir="rtl">רשומות</span></a></li>
+      <li style="--i:9"><a href="sources.html" data-img="shulchan-hamelech.jpg" data-cap="Shulchan HaMelech, Aleppo 1922–23"><span class="si-num" lang="he">י׳</span><span><span class="si-title">Sources</span><span class="si-desc">What the site is built from, and what is still missing</span></span><span class="si-he" lang="he" dir="rtl">מקורות</span></a></li>
+    </ol>
+    <figure class="si-preview" aria-hidden="true"><img src="assets/images/family-tree-manuscript.png" data-key="family-tree-manuscript.png" alt="" loading="lazy" decoding="async" class=on><img src="assets/images/degel-machaneh-efraim.jpg" data-key="degel-machaneh-efraim.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/yitzchak-1914.jpg" data-key="yitzchak-1914.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/keli-yakar-1603.jpg" data-key="keli-yakar-1603.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/great-synagogue-aleppo.jpg" data-key="great-synagogue-aleppo.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/yitzchak-family.jpg" data-key="yitzchak-family.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/nekudos-hakesef.jpg" data-key="nekudos-hakesef.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/shulchan-hamelech.jpg" data-key="shulchan-hamelech.jpg" alt="" loading="lazy" decoding="async"><figcaption>The family's chart, from LaKedoshim Asher BaAretz</figcaption></figure>
+  </div>
+</div>
 
-<main class="wide">
+<main id="main" class="wide">
 <p class="crumbs"><a href="index.html">Home</a> / Genealogical records</p>
 
   <h1 class="page-title">Genealogical records</h1>
+  <p class="page-he" lang="he">מצבות ורשומות<span class="tr" lang="en">Matzevot ureshumot, gravestones and records</span></p>
   <div class="lede-block">
     <p>
       Beyond the rabbis on the <a href="family-tree.html">family tree</a>, many more Laniados are known,
@@ -45,41 +66,49 @@
     </p>
   </div>
 
+
+  <div class="rec-chart" data-recchart>
+    <div class="rc-row"><span class="rc-city">Aleppo</span><span class="rc-track"><button type="button" class="rc-dot" style="--x:7.86" data-rec="0" data-tip="Yeshayah · 1722" data-he="ר׳ ישעיה לניאדו" aria-label="Yeshayah, died 1722, Aleppo"></button><button type="button" class="rc-dot" style="--x:59.64" data-rec="3" data-tip="Bechor Refael · 1867" data-he="ר׳ בכור רפאל לניאדו" aria-label="Bechor Refael, died 1867, Aleppo"></button><button type="button" class="rc-dot" style="--x:60.00" data-rec="4" data-tip="Ezra al-Zagir · 1868" data-he="ר׳ עזרא אל-זגי׳ר לניאדו" aria-label="Ezra al-Zagir, died 1868, Aleppo"></button><button type="button" class="rc-dot" style="--x:61.43" data-rec="6" data-tip="Avraham · 1872" data-he="ר׳ אברהם לניאדו" aria-label="Avraham, died 1872, Aleppo"></button><button type="button" class="rc-dot" style="--x:65.71" data-rec="7" data-tip="Eliyahu · 1884" data-he="ר׳ אליהו לניאדו" aria-label="Eliyahu, died 1884, Aleppo"></button><button type="button" class="rc-dot" style="--x:70.71" data-rec="10" data-tip="Señor Chayim Moshe · 1898" data-he="ר׳ חיים משה לניאדו" aria-label="Señor Chayim Moshe, died 1898, Aleppo"></button><button type="button" class="rc-dot" style="--x:72.14" data-rec="11" data-tip="Yehudah · 1902" data-he="ר׳ יהודה לניאדו" aria-label="Yehudah, died 1902, Aleppo"></button><button type="button" class="rc-dot" style="--x:74.64" data-rec="12" data-tip="Ovadyah · 1909" data-he="ר׳ עובדיה לניאדו" aria-label="Ovadyah, died 1909, Aleppo"></button><button type="button" class="rc-dot" style="--x:77.14" data-rec="13" data-tip="Yitzchak son of Yehudah · 1916" data-he="ר׳ יצחק לניאדו" aria-label="Yitzchak son of Yehudah, died 1916, Aleppo"></button><button type="button" class="rc-dot" style="--x:77.86" data-rec="14" data-tip="Shlomo, brother of Ovadyah · 1918" data-he="ר׳ שלמה לניאדו" aria-label="Shlomo, brother of Ovadyah, died 1918, Aleppo"></button><button type="button" class="rc-dot" style="--x:88.21" data-rec="16" data-tip="Tzion Yitzchak son of Avraham · 1947" data-he="ר׳ ציון יצחק לניאדו" aria-label="Tzion Yitzchak son of Avraham, died 1947, Aleppo"></button></span></div><div class="rc-row"><span class="rc-city">Damascus</span><span class="rc-track"><button type="button" class="rc-dot" style="--x:45.71" data-rec="1" data-tip="Eliyahu · 1828" data-he="ר׳ אליהו לניאדו" aria-label="Eliyahu, died 1828, Damascus"></button><button type="button" class="rc-dot martyr" style="--x:50.00" data-rec="2" data-tip="Yosef Chayim · 1840" data-he="ר׳ יוסף חיים לניאדו" aria-label="Yosef Chayim, died 1840, Damascus"></button><button type="button" class="rc-dot" style="--x:60.36" data-rec="5" data-tip="Eliyahu · 1869" data-he="ר׳ אליהו לניאדו" aria-label="Eliyahu, died 1869, Damascus"></button><button type="button" class="rc-dot" style="--x:67.14" data-rec="8" data-tip="Eliyahu · 1888" data-he="ר׳ אליהו לניאדו" aria-label="Eliyahu, died 1888, Damascus"></button><button type="button" class="rc-dot" style="--x:67.50" data-rec="9" data-tip="Yaakov son of Eliyahu · 1889" data-he="ר׳ יעקב לניאדו" aria-label="Yaakov son of Eliyahu, died 1889, Damascus"></button></span></div><div class="rc-row"><span class="rc-city">Baghdad</span><span class="rc-track"><button type="button" class="rc-dot" style="--x:85.00" data-rec="15" data-tip="Shlomo Moshe son of Sheikh Shaul · 1938" data-he="ר׳ שלמה משה לניאדו" aria-label="Shlomo Moshe son of Sheikh Shaul, died 1938, Baghdad"></button></span></div><div class="rc-row"><span class="rc-city">Tel Aviv</span><span class="rc-track"><button type="button" class="rc-dot" style="--x:88.21" data-rec="17" data-tip="Shlomo Refael Shimon · 1947" data-he="ר׳ שלמה רפאל שמעון לניאדו" aria-label="Shlomo Refael Shimon, died 1947, Tel Aviv"></button><button type="button" class="rc-dot" style="--x:95.71" data-rec="18" data-tip="Moshe “Dib” son of Shaul · 1968" data-he="ר׳ משה ״דיב״ לניאדו" aria-label="Moshe “Dib” son of Shaul, died 1968, Tel Aviv"></button></span></div>
+    <div class="rc-axis"><span style="left:0.00%">1700</span><span style="left:14.29%">1740</span><span style="left:28.57%">1780</span><span style="left:42.86%">1820</span><span style="left:57.14%">1860</span><span style="left:71.43%">1900</span><span style="left:85.71%">1940</span><span style="left:100.00%">1980</span></div>
+    <div class="rec-tip" role="status"></div>
+  </div>
+  <p class="note">Each dot is a gravestone, by year of death and city. Select one to find it in the table. The dark dot is Yosef Chayim, the martyr of Damascus, 1840.</p>
+
   <div class="table-controls">
-    <label for="filter-input">Filter by name, city or note</label>
-    <input type="search" id="filter-input" oninput="filterTable()">
+    <div><label for="filter-input">Filter by name, city or note</label>
+    <input type="search" id="filter-input"></div><span class="count" aria-live="polite"></span>
   </div>
 
   <div class="table-scroll">
   <table class="data-table records" id="records-table">
     <thead>
       <tr>
-        <th scope="col"><button type="button" onclick="sortTable(0)">Name<span class="arrow" aria-hidden="true">↕</span></button></th>
-        <th scope="col"><button type="button" onclick="sortTable(1)">Died<span class="arrow" aria-hidden="true">↕</span></button></th>
-        <th scope="col"><button type="button" onclick="sortTable(2)">City<span class="arrow" aria-hidden="true">↕</span></button></th>
+        <th scope="col"><button type="button" data-sort="0">Name<span class="arrow" aria-hidden="true">↕</span></button></th>
+        <th scope="col"><button type="button" data-sort="1">Died<span class="arrow" aria-hidden="true">↕</span></button></th>
+        <th scope="col"><button type="button" data-sort="2">City<span class="arrow" aria-hidden="true">↕</span></button></th>
         <th scope="col">Notes</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ ישעיה לניאדו</span><span class="book-en">Yeshayah</span></td><td class="num">1722</td><td>Aleppo</td><td>One of the sages and notables of the city. Died 3 Tammuz. <span class="entry">LaKedoshim 257</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1828</td><td>Damascus</td><td>Died 8 Elul. <span class="entry">LaKedoshim 243</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ יוסף חיים לניאדו</span><span class="book-en">Yosef Chayim</span></td><td class="num">1840</td><td>Damascus</td><td>A merchant and communal leader. Imprisoned in the Damascus blood libel and died a martyr, at about 80. <span class="entry">LaKedoshim 250</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ בכור רפאל לניאדו</span><span class="book-en">Bechor Refael</span></td><td class="num">1867</td><td>Aleppo</td><td>"Helps the poor from what comes to his hand." Perhaps the father of the brothers Ovadyah and Shlomo below. <span class="entry">LaKedoshim 245</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ עזרא אל-זגי׳ר לניאדו</span><span class="book-en">Ezra al-Zagir</span></td><td class="num">1868</td><td>Aleppo</td><td>Known from a eulogy delivered on 23 Cheshvan, parashat Toldot. <span class="entry">LaKedoshim 263</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1869</td><td>Damascus</td><td>Died 4 Elul. <span class="entry">LaKedoshim 243</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ אברהם לניאדו</span><span class="book-en">Avraham</span></td><td class="num">1872</td><td>Aleppo</td><td>Signed with the rabbis of Aleppo on the approbation of <em>Hadar Ezer</em>. Died the first day of Pesach. <span class="entry">LaKedoshim 241</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1884</td><td>Aleppo</td><td>"A tzaddik like a date palm," died in his prime on 13 Cheshvan. <span class="entry">LaKedoshim 243</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1888</td><td>Damascus</td><td>A venerable rav; died Rosh Chodesh Cheshvan. <span class="entry">LaKedoshim 243</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ יעקב לניאדו</span><span class="book-en">Yaakov son of Eliyahu</span></td><td class="num">1889</td><td>Damascus</td><td>One of the sages of Damascus. Died 15 Adar. <span class="entry">LaKedoshim 251</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ חיים משה לניאדו</span><span class="book-en">Señor Chayim Moshe</span></td><td class="num">1898</td><td>Aleppo</td><td>Son-in-law of Rabbi Yitzchak Moshe Aboulafia, whose <em>Lev Nishbar</em> he helped to print. Year from the family document. <span class="entry">LaKedoshim 248</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ יהודה לניאדו</span><span class="book-en">Yehudah</span></td><td class="num">1902</td><td>Aleppo</td><td>A shochet and bodek known for his derashot on Tanach, which remained in manuscript. Died 19 Adar II. <span class="entry">LaKedoshim 249</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ עובדיה לניאדו</span><span class="book-en">Ovadyah</span></td><td class="num">1909</td><td>Aleppo</td><td>Founder and supporter of Aleppo's general Talmud Torah. Died 4 Shevat. <span class="entry">LaKedoshim 262</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ יצחק לניאדו</span><span class="book-en">Yitzchak son of Yehudah</span></td><td class="num">1916</td><td>Aleppo</td><td>Taught in the general Talmud Torah and the orphans' Talmud Torah. Died young, with no children, on 15 Shevat. <span class="entry">LaKedoshim 255</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ שלמה לניאדו</span><span class="book-en">Shlomo, brother of Ovadyah</span></td><td class="num">1918</td><td>Aleppo</td><td>"Humble like Hillel the Elder." Died during Chol HaMoed Sukkot. Their father was named Refael. <span class="entry">LaKedoshim 272</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ שלמה משה לניאדו</span><span class="book-en">Shlomo Moshe son of Sheikh Shaul</span></td><td class="num">1938</td><td>Baghdad</td><td>1868–1938. Perhaps the head of the Knesset Meir Eliyahu yeshiva. <span class="entry">LaKedoshim 269</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ ציון יצחק לניאדו</span><span class="book-en">Tzion Yitzchak son of Avraham</span></td><td class="num">1947</td><td>Aleppo</td><td>One of the great rabbis of the family in the last generation; wrote for <em>HaMe'asef</em> as a young man. Died in Cheshvan. <span class="entry">LaKedoshim 264</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ שלמה רפאל שמעון לניאדו</span><span class="book-en">Shlomo Refael Shimon</span></td><td class="num">1947</td><td>Tel Aviv</td><td>A bridegroom of eighteen, who died at the time of his wedding. <span class="entry">LaKedoshim 273</span></td></tr>
-      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ משה ״דיב״ לניאדו</span><span class="book-en">Moshe “Dib” son of Shaul</span></td><td class="num">1968</td><td>Tel Aviv</td><td>Born in Aleppo in 1892 and blind from the age of five, he knew the Talmud and more than a thousand piyutim by heart. He restored the Beit Nasi synagogue after it was burned in 1948. <span class="entry">LaKedoshim 261</span></td></tr>
+      <tr id="rec-0" data-s-k="Record" data-s-t="Yeshayah" data-s-h="ר׳ ישעיה לניאדו" data-s-d="Aleppo, 1722. One of the sages and notables of the city. Died 3 Tammuz." data-s-u="records.html#rec-0"><td class="heb-cell"><span class="heb" lang="he">ר׳ ישעיה לניאדו</span><span class="book-en">Yeshayah</span></td><td class="num">1722</td><td>Aleppo</td><td>One of the sages and notables of the city. Died 3 Tammuz. <span class="entry">LaKedoshim 257</span></td></tr>
+      <tr id="rec-1" data-s-k="Record" data-s-t="Eliyahu" data-s-h="ר׳ אליהו לניאדו" data-s-d="Damascus, 1828. Died 8 Elul." data-s-u="records.html#rec-1"><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1828</td><td>Damascus</td><td>Died 8 Elul. <span class="entry">LaKedoshim 243</span></td></tr>
+      <tr id="rec-2" data-s-k="Record" data-s-t="Yosef Chayim" data-s-h="ר׳ יוסף חיים לניאדו" data-s-d="Damascus, 1840. A merchant and communal leader. Imprisoned in the Damascus blood libel and died a martyr, at about 80." data-s-u="records.html#rec-2"><td class="heb-cell"><span class="heb" lang="he">ר׳ יוסף חיים לניאדו</span><span class="book-en">Yosef Chayim</span></td><td class="num">1840</td><td>Damascus</td><td>A merchant and communal leader. Imprisoned in the Damascus blood libel and died a martyr, at about 80. <span class="entry">LaKedoshim 250</span></td></tr>
+      <tr id="rec-3" data-s-k="Record" data-s-t="Bechor Refael" data-s-h="ר׳ בכור רפאל לניאדו" data-s-d="Aleppo, 1867. Helps the poor from what comes to his hand. Perhaps the father of the brothers Ovadyah and Shlomo below." data-s-u="records.html#rec-3"><td class="heb-cell"><span class="heb" lang="he">ר׳ בכור רפאל לניאדו</span><span class="book-en">Bechor Refael</span></td><td class="num">1867</td><td>Aleppo</td><td>"Helps the poor from what comes to his hand." Perhaps the father of the brothers Ovadyah and Shlomo below. <span class="entry">LaKedoshim 245</span></td></tr>
+      <tr id="rec-4" data-s-k="Record" data-s-t="Ezra al-Zagir" data-s-h="ר׳ עזרא אל-זגי׳ר לניאדו" data-s-d="Aleppo, 1868. Known from a eulogy delivered on 23 Cheshvan, parashat Toldot." data-s-u="records.html#rec-4"><td class="heb-cell"><span class="heb" lang="he">ר׳ עזרא אל-זגי׳ר לניאדו</span><span class="book-en">Ezra al-Zagir</span></td><td class="num">1868</td><td>Aleppo</td><td>Known from a eulogy delivered on 23 Cheshvan, parashat Toldot. <span class="entry">LaKedoshim 263</span></td></tr>
+      <tr id="rec-5" data-s-k="Record" data-s-t="Eliyahu" data-s-h="ר׳ אליהו לניאדו" data-s-d="Damascus, 1869. Died 4 Elul." data-s-u="records.html#rec-5"><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1869</td><td>Damascus</td><td>Died 4 Elul. <span class="entry">LaKedoshim 243</span></td></tr>
+      <tr id="rec-6" data-s-k="Record" data-s-t="Avraham" data-s-h="ר׳ אברהם לניאדו" data-s-d="Aleppo, 1872. Signed with the rabbis of Aleppo on the approbation of Hadar Ezer. Died the first day of Pesach." data-s-u="records.html#rec-6"><td class="heb-cell"><span class="heb" lang="he">ר׳ אברהם לניאדו</span><span class="book-en">Avraham</span></td><td class="num">1872</td><td>Aleppo</td><td>Signed with the rabbis of Aleppo on the approbation of <em>Hadar Ezer</em>. Died the first day of Pesach. <span class="entry">LaKedoshim 241</span></td></tr>
+      <tr id="rec-7" data-s-k="Record" data-s-t="Eliyahu" data-s-h="ר׳ אליהו לניאדו" data-s-d="Aleppo, 1884. A tzaddik like a date palm, died in his prime on 13 Cheshvan." data-s-u="records.html#rec-7"><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1884</td><td>Aleppo</td><td>"A tzaddik like a date palm," died in his prime on 13 Cheshvan. <span class="entry">LaKedoshim 243</span></td></tr>
+      <tr id="rec-8" data-s-k="Record" data-s-t="Eliyahu" data-s-h="ר׳ אליהו לניאדו" data-s-d="Damascus, 1888. A venerable rav; died Rosh Chodesh Cheshvan." data-s-u="records.html#rec-8"><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1888</td><td>Damascus</td><td>A venerable rav; died Rosh Chodesh Cheshvan. <span class="entry">LaKedoshim 243</span></td></tr>
+      <tr id="rec-9" data-s-k="Record" data-s-t="Yaakov son of Eliyahu" data-s-h="ר׳ יעקב לניאדו" data-s-d="Damascus, 1889. One of the sages of Damascus. Died 15 Adar." data-s-u="records.html#rec-9"><td class="heb-cell"><span class="heb" lang="he">ר׳ יעקב לניאדו</span><span class="book-en">Yaakov son of Eliyahu</span></td><td class="num">1889</td><td>Damascus</td><td>One of the sages of Damascus. Died 15 Adar. <span class="entry">LaKedoshim 251</span></td></tr>
+      <tr id="rec-10" data-s-k="Record" data-s-t="Señor Chayim Moshe" data-s-h="ר׳ חיים משה לניאדו" data-s-d="Aleppo, 1898. Son-in-law of Rabbi Yitzchak Moshe Aboulafia, whose Lev Nishbar he helped to print. Year from the family docum" data-s-u="records.html#rec-10"><td class="heb-cell"><span class="heb" lang="he">ר׳ חיים משה לניאדו</span><span class="book-en">Señor Chayim Moshe</span></td><td class="num">1898</td><td>Aleppo</td><td>Son-in-law of Rabbi Yitzchak Moshe Aboulafia, whose <em>Lev Nishbar</em> he helped to print. Year from the family document. <span class="entry">LaKedoshim 248</span></td></tr>
+      <tr id="rec-11" data-s-k="Record" data-s-t="Yehudah" data-s-h="ר׳ יהודה לניאדו" data-s-d="Aleppo, 1902. A shochet and bodek known for his derashot on Tanach, which remained in manuscript. Died 19 Adar II." data-s-u="records.html#rec-11"><td class="heb-cell"><span class="heb" lang="he">ר׳ יהודה לניאדו</span><span class="book-en">Yehudah</span></td><td class="num">1902</td><td>Aleppo</td><td>A shochet and bodek known for his derashot on Tanach, which remained in manuscript. Died 19 Adar II. <span class="entry">LaKedoshim 249</span></td></tr>
+      <tr id="rec-12" data-s-k="Record" data-s-t="Ovadyah" data-s-h="ר׳ עובדיה לניאדו" data-s-d="Aleppo, 1909. Founder and supporter of Aleppo's general Talmud Torah. Died 4 Shevat." data-s-u="records.html#rec-12"><td class="heb-cell"><span class="heb" lang="he">ר׳ עובדיה לניאדו</span><span class="book-en">Ovadyah</span></td><td class="num">1909</td><td>Aleppo</td><td>Founder and supporter of Aleppo's general Talmud Torah. Died 4 Shevat. <span class="entry">LaKedoshim 262</span></td></tr>
+      <tr id="rec-13" data-s-k="Record" data-s-t="Yitzchak son of Yehudah" data-s-h="ר׳ יצחק לניאדו" data-s-d="Aleppo, 1916. Taught in the general Talmud Torah and the orphans' Talmud Torah. Died young, with no children, on 15 Shevat." data-s-u="records.html#rec-13"><td class="heb-cell"><span class="heb" lang="he">ר׳ יצחק לניאדו</span><span class="book-en">Yitzchak son of Yehudah</span></td><td class="num">1916</td><td>Aleppo</td><td>Taught in the general Talmud Torah and the orphans' Talmud Torah. Died young, with no children, on 15 Shevat. <span class="entry">LaKedoshim 255</span></td></tr>
+      <tr id="rec-14" data-s-k="Record" data-s-t="Shlomo, brother of Ovadyah" data-s-h="ר׳ שלמה לניאדו" data-s-d="Aleppo, 1918. Humble like Hillel the Elder. Died during Chol HaMoed Sukkot. Their father was named Refael." data-s-u="records.html#rec-14"><td class="heb-cell"><span class="heb" lang="he">ר׳ שלמה לניאדו</span><span class="book-en">Shlomo, brother of Ovadyah</span></td><td class="num">1918</td><td>Aleppo</td><td>"Humble like Hillel the Elder." Died during Chol HaMoed Sukkot. Their father was named Refael. <span class="entry">LaKedoshim 272</span></td></tr>
+      <tr id="rec-15" data-s-k="Record" data-s-t="Shlomo Moshe son of Sheikh Shaul" data-s-h="ר׳ שלמה משה לניאדו" data-s-d="Baghdad, 1938. 1868–1938. Perhaps the head of the Knesset Meir Eliyahu yeshiva." data-s-u="records.html#rec-15"><td class="heb-cell"><span class="heb" lang="he">ר׳ שלמה משה לניאדו</span><span class="book-en">Shlomo Moshe son of Sheikh Shaul</span></td><td class="num">1938</td><td>Baghdad</td><td>1868–1938. Perhaps the head of the Knesset Meir Eliyahu yeshiva. <span class="entry">LaKedoshim 269</span></td></tr>
+      <tr id="rec-16" data-s-k="Record" data-s-t="Tzion Yitzchak son of Avraham" data-s-h="ר׳ ציון יצחק לניאדו" data-s-d="Aleppo, 1947. One of the great rabbis of the family in the last generation; wrote for HaMe'asef as a young man. Died in Ches" data-s-u="records.html#rec-16"><td class="heb-cell"><span class="heb" lang="he">ר׳ ציון יצחק לניאדו</span><span class="book-en">Tzion Yitzchak son of Avraham</span></td><td class="num">1947</td><td>Aleppo</td><td>One of the great rabbis of the family in the last generation; wrote for <em>HaMe'asef</em> as a young man. Died in Cheshvan. <span class="entry">LaKedoshim 264</span></td></tr>
+      <tr id="rec-17" data-s-k="Record" data-s-t="Shlomo Refael Shimon" data-s-h="ר׳ שלמה רפאל שמעון לניאדו" data-s-d="Tel Aviv, 1947. A bridegroom of eighteen, who died at the time of his wedding." data-s-u="records.html#rec-17"><td class="heb-cell"><span class="heb" lang="he">ר׳ שלמה רפאל שמעון לניאדו</span><span class="book-en">Shlomo Refael Shimon</span></td><td class="num">1947</td><td>Tel Aviv</td><td>A bridegroom of eighteen, who died at the time of his wedding. <span class="entry">LaKedoshim 273</span></td></tr>
+      <tr id="rec-18" data-s-k="Record" data-s-t="Moshe “Dib” son of Shaul" data-s-h="ר׳ משה ״דיב״ לניאדו" data-s-d="Tel Aviv, 1968. Born in Aleppo in 1892 and blind from the age of five, he knew the Talmud and more than a thousand piyutim by " data-s-u="records.html#rec-18"><td class="heb-cell"><span class="heb" lang="he">ר׳ משה ״דיב״ לניאדו</span><span class="book-en">Moshe “Dib” son of Shaul</span></td><td class="num">1968</td><td>Tel Aviv</td><td>Born in Aleppo in 1892 and blind from the age of five, he knew the Talmud and more than a thousand piyutim by heart. He restored the Beit Nasi synagogue after it was burned in 1948. <span class="entry">LaKedoshim 261</span></td></tr>
     </tbody>
   </table>
   </div>
@@ -98,33 +127,36 @@
     </ul>
     Recognize a name here? See <a href="sources.html">Sources</a>.
   </div>
-
-  <script>
-    let sortState = {};
-    function sortTable(col) {
-      const tbody = document.getElementById('records-table').tBodies[0];
-      const rows = Array.from(tbody.rows);
-      const asc = !sortState[col]; sortState = {}; sortState[col] = asc;
-      rows.sort((a, b) => {
-        let x = a.cells[col].innerText.trim(), y = b.cells[col].innerText.trim();
-        if (col === 1) return asc ? parseInt(x, 10) - parseInt(y, 10) : parseInt(y, 10) - parseInt(x, 10);
-        return asc ? x.localeCompare(y, 'he') : y.localeCompare(x, 'he');
-      });
-      rows.forEach(r => tbody.appendChild(r));
-    }
-    function filterTable() {
-      const q = document.getElementById('filter-input').value.trim().toLowerCase();
-      document.querySelectorAll('#records-table tbody tr').forEach(row => {
-        row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
-      });
-    }
-  </script>
 </main>
 
 <footer class="site-footer">
-  <p>Source: <em>Likutei HaMelitz</em>, pp. 152–156, drawing on <em>LaKedoshim Asher BaAretz</em>.</p>
+  <div class="f-inner">
+    <div class="f-brand">
+      <span class="mark" lang="he" aria-hidden="true">ל</span>
+      <p>Source: <em>Likutei HaMelitz</em>, pp. 152–156, drawing on <em>LaKedoshim Asher BaAretz</em>.</p>
+    </div>
+    <ul class="f-map">
+      <li><a href="index.html">Home<span class="he" lang="he">בית</span></a></li>
+      <li><a href="rabbis/index.html">The rabbis<span class="he" lang="he">רבני המשפחה</span></a></li>
+      <li><a href="family-tree.html">Family tree<span class="he" lang="he">אילן יוחסין</span></a></li>
+      <li><a href="anecdotes.html">Anecdotes<span class="he" lang="he">מעשיות</span></a></li>
+      <li><a href="sifrei-kodesh.html">Sifrei Kodesh<span class="he" lang="he">ספרי קודש</span></a></li>
+      <li><a href="places.html">Places<span class="he" lang="he">מקומות</span></a></li>
+      <li><a href="diaspora.html">Diaspora<span class="he" lang="he">תפוצות</span></a></li>
+      <li><a href="hospital.html">Laniado Hospital<span class="he" lang="he">בית החולים לניאדו</span></a></li>
+      <li><a href="records.html">Records<span class="he" lang="he">רשומות</span></a></li>
+      <li><a href="sources.html">Sources<span class="he" lang="he">מקורות</span></a></li>
+    </ul>
+  </div>
+  <div class="f-end">
+    <span class="tam" lang="he">תם ונשלם<em>Tam venishlam: “finished and complete,” as a sefer ends</em></span>
+    <span>Press <kbd>/</kbd> to search the site · Corrections from the family are welcome</span>
+  </div>
 </footer>
 
+<script src="assets/js/search-index.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+
 </body>
 </html>

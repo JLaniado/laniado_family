@@ -1,47 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sifrei Kodesh — The Laniado Family</title>
-<meta name="description" content="The books written by the Laniado family, from Keli Chemdah (Venice, 1595) to LaKedoshim Asher BaAretz (1933).">
+<meta name="description" content="The books written by the Laniado family, from Keli Chemdah (Venice, 1595) to LaKedoshim Asher BaAretz (1933), on their shelves.">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..600&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-
+<body data-page="sifrei" data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
 <header class="site-header">
   <div class="inner">
-    <a class="brand" href="index.html"><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="main-nav" id="site-nav" aria-label="Site">
-      <a href="index.html">Home</a>
+    <a class="brand" href="index.html"><span class="mark" lang="he" aria-hidden="true">ל</span><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
+    <nav class="main-nav" aria-label="Site">
       <a href="rabbis/index.html">Rabbis</a>
       <a href="family-tree.html">Family tree</a>
       <a href="anecdotes.html">Anecdotes</a>
       <a href="sifrei-kodesh.html" class="active" aria-current="page">Sifrei Kodesh</a>
-      <a href="diaspora.html">Diaspora</a>
       <a href="places.html">Places</a>
-      <a href="hospital.html">Laniado Hospital</a>
-      <a href="records.html">Records</a>
-      <a href="sources.html">Sources</a>
+      <a href="diaspora.html">Diaspora</a>
     </nav>
+    <div class="tools">
+      <button class="search-btn" type="button" data-open-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-index"><span class="bars" aria-hidden="true"></span><span class="label">Index</span></button>
+    </div>
   </div>
 </header>
+<div class="site-index" id="site-index" aria-label="Site index">
+  <div class="si-inner">
+    <ol class="si-list">
+      <li style="--i:0"><a href="index.html" data-img="family-tree-manuscript.png" data-cap="The family's chart, from LaKedoshim Asher BaAretz"><span class="si-num" lang="he">א׳</span><span><span class="si-title">Home</span><span class="si-desc">The journey, the twelve generations, and where to begin</span></span><span class="si-he" lang="he" dir="rtl">בית</span></a></li>
+      <li style="--i:1"><a href="rabbis/index.html" data-img="degel-machaneh-efraim.jpg" data-cap="Degel Machaneh Efraim, Jerusalem 1901–02"><span class="si-num" lang="he">ב׳</span><span><span class="si-title">The rabbis</span><span class="si-desc">Chief rabbis of Aleppo, the Jerusalem line, and the branches</span></span><span class="si-he" lang="he" dir="rtl">רבני המשפחה</span></a></li>
+      <li style="--i:2"><a href="family-tree.html" data-img="family-tree-manuscript.png" data-cap="The family's chart, from LaKedoshim Asher BaAretz"><span class="si-num" lang="he">ג׳</span><span><span class="si-title">Family tree</span><span class="si-desc">Ninety people across thirteen generations, to explore</span></span><span class="si-he" lang="he" dir="rtl">אילן יוחסין</span></a></li>
+      <li style="--i:3"><a href="anecdotes.html" data-img="yitzchak-1914.jpg" data-cap="Hacham Yitzchak Laniado, 1914"><span class="si-num" lang="he">ד׳</span><span><span class="si-title">Anecdotes</span><span class="si-desc">Seventeen stories, from a barrel of gold to Hebron in 1929</span></span><span class="si-he" lang="he" dir="rtl">מעשיות</span></a></li>
+      <li style="--i:4"><a href="sifrei-kodesh.html" class="active" aria-current="page" data-img="keli-yakar-1603.jpg" data-cap="Keli Yakar, Venice 1603"><span class="si-num" lang="he">ה׳</span><span><span class="si-title">Sifrei Kodesh</span><span class="si-desc">The family's books, Venice 1595 to Jerusalem 1933</span></span><span class="si-he" lang="he" dir="rtl">ספרי קודש</span></a></li>
+      <li style="--i:5"><a href="places.html" data-img="great-synagogue-aleppo.jpg" data-cap="The Great Synagogue of Aleppo. Photo: Govorkov, CC BY 2.0"><span class="si-num" lang="he">ו׳</span><span><span class="si-title">Places</span><span class="si-desc">Aleppo, Tzefat, Venice, Jerusalem, Hebron and the Americas</span></span><span class="si-he" lang="he" dir="rtl">מקומות</span></a></li>
+      <li style="--i:6"><a href="diaspora.html" data-img="yitzchak-family.jpg" data-cap="Hacham Yitzchak's family, about 1914"><span class="si-num" lang="he">ז׳</span><span><span class="si-title">Diaspora</span><span class="si-desc">Where the family settled in the 20th century</span></span><span class="si-he" lang="he" dir="rtl">תפוצות</span></a></li>
+      <li style="--i:7"><a href="hospital.html" data-img="" data-cap=""><span class="si-num" lang="he">ח׳</span><span><span class="si-title">Laniado Hospital</span><span class="si-desc">The hospital in Netanya and the Laniados who funded it</span></span><span class="si-he" lang="he" dir="rtl">בית החולים לניאדו</span></a></li>
+      <li style="--i:8"><a href="records.html" data-img="nekudos-hakesef.jpg" data-cap="Nekudos HaKesef, Venice 1618–19"><span class="si-num" lang="he">ט׳</span><span><span class="si-title">Records</span><span class="si-desc">Nineteen more Laniados, known from their gravestones</span></span><span class="si-he" lang="he" dir="rtl">רשומות</span></a></li>
+      <li style="--i:9"><a href="sources.html" data-img="shulchan-hamelech.jpg" data-cap="Shulchan HaMelech, Aleppo 1922–23"><span class="si-num" lang="he">י׳</span><span><span class="si-title">Sources</span><span class="si-desc">What the site is built from, and what is still missing</span></span><span class="si-he" lang="he" dir="rtl">מקורות</span></a></li>
+    </ol>
+    <figure class="si-preview" aria-hidden="true"><img src="assets/images/family-tree-manuscript.png" data-key="family-tree-manuscript.png" alt="" loading="lazy" decoding="async" class=on><img src="assets/images/degel-machaneh-efraim.jpg" data-key="degel-machaneh-efraim.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/yitzchak-1914.jpg" data-key="yitzchak-1914.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/keli-yakar-1603.jpg" data-key="keli-yakar-1603.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/great-synagogue-aleppo.jpg" data-key="great-synagogue-aleppo.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/yitzchak-family.jpg" data-key="yitzchak-family.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/nekudos-hakesef.jpg" data-key="nekudos-hakesef.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/shulchan-hamelech.jpg" data-key="shulchan-hamelech.jpg" alt="" loading="lazy" decoding="async"><figcaption>The family's chart, from LaKedoshim Asher BaAretz</figcaption></figure>
+  </div>
+</div>
 
-<main class="wide">
+<main id="main" class="wide">
 <p class="crumbs"><a href="index.html">Home</a> / Sifrei Kodesh</p>
 
   <h1 class="page-title">Sifrei Kodesh</h1>
+  <p class="page-he" lang="he">ספרי הקודש של המשפחה<span class="tr" lang="en">Sifrei hakodesh, the family's holy books</span></p>
   <div class="two-col hero-split">
     <div class="lede-block">
       <p>
         For more than three hundred years, almost every generation of the family left a sefer:
         commentary, responsa, sermons, Kabbalah, prayers. Some were printed in the author's
         lifetime in Venice or Constantinople. Others waited two centuries for a Jerusalem printer,
-        and many were lost. These are the printed books, in the order they were printed.
+        and many were lost. Here they stand on their shelves, in the order they were printed.
+        Take one down to open it.
       </p>
       <p>
         The family borrowed to print. The rabbis of Venice gave free loans. Two brothers sailed to
@@ -52,11 +74,55 @@
     </div>
     <figure class="plate">
       <img src="assets/images/keli-yakar-1603.jpg" alt="Engraved arch title page of Keli Yakar, Venice 1603" width="900" height="1257">
-      <figcaption><span class="heb" lang="he">כלי יקר</span>, title page of the Venice edition of 1603. Only 190 copies of the printing survived.</figcaption>
+      <figcaption><span class="heb" lang="he">כלי יקר</span> (<em>Keli Yakar</em>), title page of the Venice edition of 1603. Only 190 copies of the printing survived.</figcaption>
     </figure>
   </div>
 
-  <h2 class="section-title">The printed books</h2>
+  <h2 class="section-title" id="the-shelves">The shelves</h2>
+  <p class="note lead-in">Seventeen printed books and seven lost ones. Spines are coloured by branch: oxblood for the chief rabbis, ochre for the sons-in-law, green for Malchi Shuvah.</p>
+  <div class="shelves">
+    <div class="shelf-row">
+      <p class="shelf-cap"><b>Venice</b><span>1595–1657 · six books from the Venice presses</span></p>
+      <div class="shelf" data-reveal-once><button type="button" class="book" style="--h:205px;--w:46px;--c:#6e1f1c;--i:0" id="book-0" data-he="כלי חמדה" data-en="Keli Chemdah" data-who="Shmuel, the Ba'al HaKelim" data-href="rabbis/shmuel-baal-hakelim.html" data-subj="Derashot on the Torah" data-written="1593–94" data-printed="Venice, 1595–96; Prague, 1609–10" data-img="" data-s-k="Book" data-s-t="Keli Chemdah" data-s-h="כלי חמדה" data-s-d="Derashot on the Torah · Venice, 1595–96; Prague, 1609–10" data-s-u="sifrei-kodesh.html#book-0" aria-label="Keli Chemdah, Derashot on the Torah, printed Venice, 1595–96; Prague, 1609–10"><span class="sp-he" lang="he">כלי חמדה</span><span class="sp-yr">1595</span></button><button type="button" class="book" style="--h:242px;--w:59px;--c:#7c5418;--i:1" id="book-1" data-he="מגן אברהם" data-en="Magen Avraham" data-who="Avraham son of Yitzchak" data-href="rabbis/sons-in-law.html" data-subj="Seventeen derashot" data-written="—" data-printed="Venice, 1602–03" data-img="" data-s-k="Book" data-s-t="Magen Avraham" data-s-h="מגן אברהם" data-s-d="Seventeen derashot · Venice, 1602–03" data-s-u="sifrei-kodesh.html#book-1" aria-label="Magen Avraham, Seventeen derashot, printed Venice, 1602–03"><span class="sp-he" lang="he">מגן אברהם</span><span class="sp-yr">1602</span></button><button type="button" class="book" style="--h:209px;--w:52px;--c:#6e1f1c;--i:2" id="book-2" data-he="כלי יקר" data-en="Keli Yakar" data-who="Shmuel, the Ba'al HaKelim" data-href="rabbis/shmuel-baal-hakelim.html" data-subj="Commentary on the Early Prophets" data-written="—" data-printed="Venice, Elul 1603" data-img="keli-yakar-1603.jpg" data-s-k="Book" data-s-t="Keli Yakar" data-s-h="כלי יקר" data-s-d="Commentary on the Early Prophets · Venice, Elul 1603" data-s-u="sifrei-kodesh.html#book-2" aria-label="Keli Yakar, Commentary on the Early Prophets, printed Venice, Elul 1603"><span class="sp-he" lang="he">כלי יקר</span><span class="sp-yr">1603</span></button><button type="button" class="book" style="--h:246px;--w:65px;--c:#5f4320;--i:3" id="book-3" data-he="ראש מר דרור" data-en="Rosh Mor Deror" data-who="Mordechai HaKohen Ashkenazi" data-href="rabbis/sons-in-law.html" data-subj="Derashot on the weekly portions" data-written="—" data-printed="Venice, 1614–15" data-img="" data-s-k="Book" data-s-t="Rosh Mor Deror" data-s-h="ראש מר דרור" data-s-d="Derashot on the weekly portions · Venice, 1614–15" data-s-u="sifrei-kodesh.html#book-3" aria-label="Rosh Mor Deror, Derashot on the weekly portions, printed Venice, 1614–15"><span class="sp-he" lang="he">ראש מר דרור</span><span class="sp-yr">1614</span></button><button type="button" class="book" style="--h:213px;--w:58px;--c:#7c5418;--i:4" id="book-4" data-he="נקודות הכסף" data-en="Nekudos HaKesef" data-who="Avraham son of Yitzchak" data-href="rabbis/sons-in-law.html" data-subj="Shir HaShirim, from his Toras Chesed" data-written="—" data-printed="Venice, 1618–19" data-img="nekudos-hakesef.jpg" data-s-k="Book" data-s-t="Nekudos HaKesef" data-s-h="נקודות הכסף" data-s-d="Shir HaShirim, from his Toras Chesed · Venice, 1618–19" data-s-u="sifrei-kodesh.html#book-4" aria-label="Nekudos HaKesef, Shir HaShirim, from his Toras Chesed, printed Venice, 1618–19"><span class="sp-he" lang="he">נקודות הכסף</span><span class="sp-yr">1618</span></button><button type="button" class="book" style="--h:250px;--w:51px;--c:#6e1f1c;--i:5" id="book-5" data-he="כלי פז" data-en="Keli Paz" data-who="Shmuel, the Ba'al HaKelim" data-href="rabbis/shmuel-baal-hakelim.html" data-subj="Commentary on Yeshayahu" data-written="—" data-printed="Venice, 1656–57" data-img="" data-s-k="Book" data-s-t="Keli Paz" data-s-h="כלי פז" data-s-d="Commentary on Yeshayahu · Venice, 1656–57" data-s-u="sifrei-kodesh.html#book-5" aria-label="Keli Paz, Commentary on Yeshayahu, printed Venice, 1656–57"><span class="sp-he" lang="he">כלי פז</span><span class="sp-yr">1656</span></button></div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-row">
+      <p class="shelf-cap"><b>Constantinople</b><span>1774–75 · the MaHaRaShal's three books</span></p>
+      <div class="shelf" data-reveal-once><button type="button" class="book" style="--h:217px;--w:64px;--c:#4f1717;--i:0" id="book-6" data-he="המעלות לשלמה" data-en="HaMaalos LiShlomo" data-who="Refael Shlomo, the MaHaRaShal" data-href="rabbis/refael-shlomo-beit-dino.html" data-subj="Halachic derashot" data-written="—" data-printed="Constantinople, 1774–75" data-img="" data-s-k="Book" data-s-t="HaMaalos LiShlomo" data-s-h="המעלות לשלמה" data-s-d="Halachic derashot · Constantinople, 1774–75" data-s-u="sifrei-kodesh.html#book-6" aria-label="HaMaalos LiShlomo, Halachic derashot, printed Constantinople, 1774–75"><span class="sp-he" lang="he">המעלות לשלמה</span><span class="sp-yr">1774</span></button><button type="button" class="book" style="--h:254px;--w:57px;--c:#5a1a19;--i:1" id="book-7" data-he="בית דינו של שלמה" data-en="Beis Dino shel Shlomo" data-who="Refael Shlomo, the MaHaRaShal" data-href="rabbis/refael-shlomo-beit-dino.html" data-subj="Responsa on the four Turim" data-written="—" data-printed="Constantinople, 1774–75" data-img="" data-s-k="Book" data-s-t="Beis Dino shel Shlomo" data-s-h="בית דינו של שלמה" data-s-d="Responsa on the four Turim · Constantinople, 1774–75" data-s-u="sifrei-kodesh.html#book-7" aria-label="Beis Dino shel Shlomo, Responsa on the four Turim, printed Constantinople, 1774–75"><span class="sp-he" lang="he">בית דינו של שלמה</span><span class="sp-yr">1774</span></button><button type="button" class="book" style="--h:221px;--w:50px;--c:#4f1717;--i:2" id="book-8" data-he="לחם שלמה" data-en="Lechem Shlomo" data-who="Refael Shlomo, the MaHaRaShal" data-href="rabbis/refael-shlomo-beit-dino.html" data-subj="Torah novellae" data-written="—" data-printed="Constantinople, 1774–75" data-img="" data-s-k="Book" data-s-t="Lechem Shlomo" data-s-h="לחם שלמה" data-s-d="Torah novellae · Constantinople, 1774–75" data-s-u="sifrei-kodesh.html#book-8" aria-label="Lechem Shlomo, Torah novellae, printed Constantinople, 1774–75"><span class="sp-he" lang="he">לחם שלמה</span><span class="sp-yr">1774</span></button></div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-row">
+      <p class="shelf-cap"><b>Jerusalem, and a gleaning</b><span>1862–1902 · printed two centuries late</span></p>
+      <div class="shelf" data-reveal-once><button type="button" class="book" style="--h:258px;--w:63px;--c:#62302a;--i:3" id="book-9" data-he="תרועת מלך" data-en="Teruas Melech" data-who="Gleaned by Rabbi Yoel Bloch" data-href="rabbis/shmuel-baal-hakelim.html" data-subj="Tehillim, from Keli Chemdah" data-written="—" data-printed="1862–63; reprinted 1930–31" data-img="" data-s-k="Book" data-s-t="Teruas Melech" data-s-h="תרועת מלך" data-s-d="Tehillim, from Keli Chemdah · 1862–63; reprinted 1930–31" data-s-u="sifrei-kodesh.html#book-9" aria-label="Teruas Melech, Tehillim, from Keli Chemdah, printed 1862–63; reprinted 1930–31"><span class="sp-he" lang="he">תרועת מלך</span><span class="sp-yr">1862</span></button><button type="button" class="book" style="--h:225px;--w:56px;--c:#4f1717;--i:4" id="book-10" data-he="כסא שלמה" data-en="Kisei Shlomo" data-who="Refael Shlomo, the MaHaRaShal" data-href="rabbis/refael-shlomo-beit-dino.html" data-subj="Responsa" data-written="—" data-printed="Jerusalem, 1900–01" data-img="" data-s-k="Book" data-s-t="Kisei Shlomo" data-s-h="כסא שלמה" data-s-d="Responsa · Jerusalem, 1900–01" data-s-u="sifrei-kodesh.html#book-10" aria-label="Kisei Shlomo, Responsa, printed Jerusalem, 1900–01"><span class="sp-he" lang="he">כסא שלמה</span><span class="sp-yr">1900</span></button><button type="button" class="book" style="--h:262px;--w:49px;--c:#3b2a20;--i:5" id="book-11" data-he="רועי ישראל" data-en="Ro'ei Yisrael" data-who="Collected by Rabbi Shalom Hadaya" data-href="rabbis/efraim.html" data-subj="Includes responsa of Efraim and his father" data-written="—" data-printed="Jerusalem, 1900–01" data-img="" data-s-k="Book" data-s-t="Ro'ei Yisrael" data-s-h="רועי ישראל" data-s-d="Includes responsa of Efraim and his father · Jerusalem, 1900–01" data-s-u="sifrei-kodesh.html#book-11" aria-label="Ro'ei Yisrael, Includes responsa of Efraim and his father, printed Jerusalem, 1900–01"><span class="sp-he" lang="he">רועי ישראל</span><span class="sp-yr">1900</span></button><button type="button" class="book" style="--h:229px;--w:62px;--c:#6a2a1e;--i:0" id="book-12" data-he="דגל מחנה אפרים" data-en="Degel Machaneh Efraim" data-who="Efraim Laniado" data-href="rabbis/efraim.html" data-subj="Responsa on the four Turim" data-written="—" data-printed="Jerusalem, 1901–02" data-img="degel-machaneh-efraim.jpg" data-s-k="Book" data-s-t="Degel Machaneh Efraim" data-s-h="דגל מחנה אפרים" data-s-d="Responsa on the four Turim · Jerusalem, 1901–02" data-s-u="sifrei-kodesh.html#book-12" aria-label="Degel Machaneh Efraim, Responsa on the four Turim, printed Jerusalem, 1901–02"><span class="sp-he" lang="he">דגל מחנה אפרים</span><span class="sp-yr">1901</span></button></div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-row">
+      <p class="shelf-cap"><b>Aleppo and Jerusalem</b><span>1922–1934 · the Malchi Shuvah branch</span></p>
+      <div class="shelf" data-reveal-once><button type="button" class="book" style="--h:266px;--w:55px;--c:#2e4a35;--i:1" id="book-13" data-he="שלחן המלך" data-en="Shulchan HaMelech" data-who="Shmuel son of Shlomo" data-href="rabbis/shulchan-hamelech.html" data-subj="Practical laws of Orach Chayim" data-written="1803–04" data-printed="Aleppo, 1922–23" data-img="shulchan-hamelech.jpg" data-s-k="Book" data-s-t="Shulchan HaMelech" data-s-h="שלחן המלך" data-s-d="Practical laws of Orach Chayim · Aleppo, 1922–23" data-s-u="sifrei-kodesh.html#book-13" aria-label="Shulchan HaMelech, Practical laws of Orach Chayim, printed Aleppo, 1922–23"><span class="sp-he" lang="he">שלחן המלך</span><span class="sp-yr">1922</span></button><button type="button" class="book" style="--h:233px;--w:48px;--c:#34503b;--i:2" id="book-14" data-he="מליץ טוב" data-en="Melitz Tov" data-who="Published by Dovid Zion" data-href="rabbis/dovid-zion.html" data-subj="Collection of prayers" data-written="—" data-printed="1925–26" data-img="" data-s-k="Book" data-s-t="Melitz Tov" data-s-h="מליץ טוב" data-s-d="Collection of prayers · 1925–26" data-s-u="sifrei-kodesh.html#book-14" aria-label="Melitz Tov, Collection of prayers, printed 1925–26"><span class="sp-he" lang="he">מליץ טוב</span><span class="sp-yr">1925</span></button><button type="button" class="book" style="--h:270px;--w:61px;--c:#2b4433;--i:3" id="book-15" data-he="ויזרע יצחק" data-en="Vayizra Yitzchak" data-who="Yitzchak son of Eliyahu" data-href="rabbis/yitzchak-vayizra-yitzchak.html" data-subj="Derashot drawing on Kabbalah" data-written="—" data-printed="Aleppo, 1927–28" data-img="vayizra-yitzchak.jpg" data-s-k="Book" data-s-t="Vayizra Yitzchak" data-s-h="ויזרע יצחק" data-s-d="Derashot drawing on Kabbalah · Aleppo, 1927–28" data-s-u="sifrei-kodesh.html#book-15" aria-label="Vayizra Yitzchak, Derashot drawing on Kabbalah, printed Aleppo, 1927–28"><span class="sp-he" lang="he">ויזרע יצחק</span><span class="sp-yr">1927</span></button><button type="button" class="book" style="--h:237px;--w:54px;--c:#24392b;--i:4" id="book-16" data-he="לקדושים אשר בארץ" data-en="LaKedoshim Asher BaAretz" data-who="Dovid Zion Laniado" data-href="rabbis/dovid-zion.html" data-subj="Lives, inscriptions and epitaphs" data-written="—" data-printed="1933–34; 1951–52; 1979–80" data-img="" data-s-k="Book" data-s-t="LaKedoshim Asher BaAretz" data-s-h="לקדושים אשר בארץ" data-s-d="Lives, inscriptions and epitaphs · 1933–34; 1951–52; 1979–80" data-s-u="sifrei-kodesh.html#book-16" aria-label="LaKedoshim Asher BaAretz, Lives, inscriptions and epitaphs, printed 1933–34; 1951–52; 1979–80"><span class="sp-he" lang="he">לקדושים אשר בארץ</span><span class="sp-yr">1933</span></button></div>
+      <div class="shelf-board"></div>
+    </div>
+    <div class="shelf-row">
+      <p class="shelf-cap"><b>The lost shelf</b><span>books written and never printed, or burned</span></p>
+      <div class="shelf" data-reveal-once><button type="button" class="book lost" style="--h:200px;--w:44px;--i:0" id="lost-0" data-he="כלי גולה" data-en="Keli Golah" data-who="The Ba'al HaKelim" data-note="Lost, with his commentaries on the rest of Scripture. Only a blurred photocopy survives, on Yirmiyahu, Yechezkel and most of the Twelve." data-lost="1" aria-label="Keli Golah, lost"><span class="sp-he" lang="he">כלי גולה</span><span class="sp-yr">lost</span></button><button type="button" class="book lost" style="--h:229px;--w:55px;--i:1" id="lost-1" data-he="שכל טוב" data-en="Sechel Tov" data-who="The Ba'al HaKelim" data-note="Lost." data-lost="1" aria-label="Sechel Tov, lost"><span class="sp-he" lang="he">שכל טוב</span><span class="sp-yr">lost</span></button><button type="button" class="book lost" style="--h:258px;--w:50px;--i:2" id="lost-2" data-he="מבקש ה׳" data-en="Mevakesh Hashem" data-who="The Ba'al HaKelim" data-note="Lost." data-lost="1" aria-label="Mevakesh Hashem, lost"><span class="sp-he" lang="he">מבקש ה׳</span><span class="sp-yr">lost</span></button><button type="button" class="book lost" style="--h:227px;--w:45px;--i:3" id="lost-3" data-he="דרשות" data-en="Derashot" data-who="Avraham HaDarshan" data-note="His book of derashot, which his son quotes. Its title is not known." data-lost="1" aria-label="Derashot, lost"><span class="sp-he" lang="he">דרשות</span><span class="sp-yr">lost</span></button><button type="button" class="book lost" style="--h:256px;--w:56px;--i:4" id="lost-4" data-he="תורת חסד" data-en="Toras Chesed" data-who="Avraham son of Yitzchak" data-note="One volume of 220 leaves survives in the Benayahu collection. The rest burned in the Magen Gibborim study hall in Aleppo." data-lost="1" aria-label="Toras Chesed, lost"><span class="sp-he" lang="he">תורת חסד</span><span class="sp-yr">lost</span></button><button type="button" class="book lost" style="--h:225px;--w:51px;--i:5" id="lost-5" data-he="מדרש שלמה" data-en="Midrash Shlomo" data-who="Shlomo the Elder" data-note="Lost, with his loose papers, which ended up in the street and in bookbinders' hands." data-lost="1" aria-label="Midrash Shlomo, lost"><span class="sp-he" lang="he">מדרש שלמה</span><span class="sp-yr">lost</span></button><button type="button" class="book lost" style="--h:254px;--w:46px;--i:6" id="lost-6" data-he="כנסת אפרים" data-en="Kneses Efraim" data-who="Efraim Laniado" data-note="Lost, with his derashot and two booklets of responsa taken to Pressburg." data-lost="1" aria-label="Kneses Efraim, lost"><span class="sp-he" lang="he">כנסת אפרים</span><span class="sp-yr">lost</span></button></div>
+      <div class="shelf-board" style="opacity:.55"></div>
+    </div>
+  </div>
+
+  <dialog class="book-dialog" aria-label="Book">
+    <div class="spread">
+      <div class="pg-l"></div>
+      <div class="pg-r">
+        <button class="bk-x" type="button" aria-label="Close">✕</button>
+        <p class="bk-k"></p>
+        <h2 lang="he" dir="rtl"></h2>
+        <p class="bk-en"></p>
+        <dl></dl>
+        <div class="bk-nav"><button type="button" data-step="-1">← Previous book</button><button type="button" data-step="1">Next book →</button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <h2 class="section-title" id="the-printed-books-in-order">The printed books, in order</h2>
   <div class="table-scroll">
   <table class="data-table">
     <thead><tr><th scope="col">Sefer</th><th scope="col">Author</th><th scope="col">Subject</th><th scope="col">Written</th><th scope="col">Printed</th></tr></thead>
@@ -83,7 +149,7 @@
   </div>
   <p class="note">Also by Rabbi Mordechai HaKohen Ashkenazi: <em>Siftei Kohen</em>, on the Torah, printed in Venice. Rabbi Efraim Ezra Laniado, rav of the Beit Yaakov congregation in São Paulo, has written several sefarim whose titles this site does not yet list.</p>
 
-  <h2 class="section-title">Lost and unpublished</h2>
+  <h2 class="section-title" id="lost-and-unpublished">Lost and unpublished</h2>
   <ul class="works-list">
     <li>The Ba'al HaKelim's commentaries on the rest of Scripture, "from Yirmiyahu to the end of Divrei HaYamim." Only a blurred photocopy survives, on Yirmiyahu, Yechezkel and most of the Twelve. Also lost: <em>Keli Golah</em>, <em>Sechel Tov</em> and <em>Mevakesh Hashem</em></li>
     <li>Rabbi Avraham HaDarshan's book of derashot, which his son quotes</li>
@@ -95,9 +161,33 @@
 </main>
 
 <footer class="site-footer">
-  <p>Dates from the chronology of sefarim in <em>Likutei HaMelitz</em>, pp. 157–158.</p>
+  <div class="f-inner">
+    <div class="f-brand">
+      <span class="mark" lang="he" aria-hidden="true">ל</span>
+      <p>Dates from the chronology of sefarim in <em>Likutei HaMelitz</em>, pp. 157–158.</p>
+    </div>
+    <ul class="f-map">
+      <li><a href="index.html">Home<span class="he" lang="he">בית</span></a></li>
+      <li><a href="rabbis/index.html">The rabbis<span class="he" lang="he">רבני המשפחה</span></a></li>
+      <li><a href="family-tree.html">Family tree<span class="he" lang="he">אילן יוחסין</span></a></li>
+      <li><a href="anecdotes.html">Anecdotes<span class="he" lang="he">מעשיות</span></a></li>
+      <li><a href="sifrei-kodesh.html">Sifrei Kodesh<span class="he" lang="he">ספרי קודש</span></a></li>
+      <li><a href="places.html">Places<span class="he" lang="he">מקומות</span></a></li>
+      <li><a href="diaspora.html">Diaspora<span class="he" lang="he">תפוצות</span></a></li>
+      <li><a href="hospital.html">Laniado Hospital<span class="he" lang="he">בית החולים לניאדו</span></a></li>
+      <li><a href="records.html">Records<span class="he" lang="he">רשומות</span></a></li>
+      <li><a href="sources.html">Sources<span class="he" lang="he">מקורות</span></a></li>
+    </ul>
+  </div>
+  <div class="f-end">
+    <span class="tam" lang="he">תם ונשלם<em>Tam venishlam: “finished and complete,” as a sefer ends</em></span>
+    <span>Press <kbd>/</kbd> to search the site · Corrections from the family are welcome</span>
+  </div>
 </footer>
 
+<script src="assets/js/search-index.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+
 </body>
 </html>

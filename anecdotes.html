@@ -1,182 +1,320 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Anecdotes and teachings — The Laniado Family</title>
 <meta name="description" content="Stories told about the Laniado rabbis, from a barrel of gold in the 16th century to Hebron in 1929.">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..600&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-
+<body data-page="anecdotes" data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
 <header class="site-header">
   <div class="inner">
-    <a class="brand" href="index.html"><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="main-nav" id="site-nav" aria-label="Site">
-      <a href="index.html">Home</a>
+    <a class="brand" href="index.html"><span class="mark" lang="he" aria-hidden="true">ל</span><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
+    <nav class="main-nav" aria-label="Site">
       <a href="rabbis/index.html">Rabbis</a>
       <a href="family-tree.html">Family tree</a>
       <a href="anecdotes.html" class="active" aria-current="page">Anecdotes</a>
       <a href="sifrei-kodesh.html">Sifrei Kodesh</a>
-      <a href="diaspora.html">Diaspora</a>
       <a href="places.html">Places</a>
-      <a href="hospital.html">Laniado Hospital</a>
-      <a href="records.html">Records</a>
-      <a href="sources.html">Sources</a>
+      <a href="diaspora.html">Diaspora</a>
     </nav>
+    <div class="tools">
+      <button class="search-btn" type="button" data-open-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-index"><span class="bars" aria-hidden="true"></span><span class="label">Index</span></button>
+    </div>
   </div>
 </header>
-
-<main>
-<p class="crumbs"><a href="index.html">Home</a> / Anecdotes and teachings</p>
-
-  <h1 class="page-title">Anecdotes and teachings</h1>
-  <div class="lede-block">
-    <p>
-      These are the stories the family and the city of Aleppo kept telling about its rabbis. Most
-      come from the "Praises of the Rabbis of Aram Tzova" at the end of <em>LaKedoshim Asher
-      BaAretz</em>, and from <em>Likutei HaMelitz</em>. They are told here in order of time, and each
-      links to the life of the rabbi it belongs to.
-    </p>
+<div class="site-index" id="site-index" aria-label="Site index">
+  <div class="si-inner">
+    <ol class="si-list">
+      <li style="--i:0"><a href="index.html" data-img="family-tree-manuscript.png" data-cap="The family's chart, from LaKedoshim Asher BaAretz"><span class="si-num" lang="he">א׳</span><span><span class="si-title">Home</span><span class="si-desc">The journey, the twelve generations, and where to begin</span></span><span class="si-he" lang="he" dir="rtl">בית</span></a></li>
+      <li style="--i:1"><a href="rabbis/index.html" data-img="degel-machaneh-efraim.jpg" data-cap="Degel Machaneh Efraim, Jerusalem 1901–02"><span class="si-num" lang="he">ב׳</span><span><span class="si-title">The rabbis</span><span class="si-desc">Chief rabbis of Aleppo, the Jerusalem line, and the branches</span></span><span class="si-he" lang="he" dir="rtl">רבני המשפחה</span></a></li>
+      <li style="--i:2"><a href="family-tree.html" data-img="family-tree-manuscript.png" data-cap="The family's chart, from LaKedoshim Asher BaAretz"><span class="si-num" lang="he">ג׳</span><span><span class="si-title">Family tree</span><span class="si-desc">Ninety people across thirteen generations, to explore</span></span><span class="si-he" lang="he" dir="rtl">אילן יוחסין</span></a></li>
+      <li style="--i:3"><a href="anecdotes.html" class="active" aria-current="page" data-img="yitzchak-1914.jpg" data-cap="Hacham Yitzchak Laniado, 1914"><span class="si-num" lang="he">ד׳</span><span><span class="si-title">Anecdotes</span><span class="si-desc">Seventeen stories, from a barrel of gold to Hebron in 1929</span></span><span class="si-he" lang="he" dir="rtl">מעשיות</span></a></li>
+      <li style="--i:4"><a href="sifrei-kodesh.html" data-img="keli-yakar-1603.jpg" data-cap="Keli Yakar, Venice 1603"><span class="si-num" lang="he">ה׳</span><span><span class="si-title">Sifrei Kodesh</span><span class="si-desc">The family's books, Venice 1595 to Jerusalem 1933</span></span><span class="si-he" lang="he" dir="rtl">ספרי קודש</span></a></li>
+      <li style="--i:5"><a href="places.html" data-img="great-synagogue-aleppo.jpg" data-cap="The Great Synagogue of Aleppo. Photo: Govorkov, CC BY 2.0"><span class="si-num" lang="he">ו׳</span><span><span class="si-title">Places</span><span class="si-desc">Aleppo, Tzefat, Venice, Jerusalem, Hebron and the Americas</span></span><span class="si-he" lang="he" dir="rtl">מקומות</span></a></li>
+      <li style="--i:6"><a href="diaspora.html" data-img="yitzchak-family.jpg" data-cap="Hacham Yitzchak's family, about 1914"><span class="si-num" lang="he">ז׳</span><span><span class="si-title">Diaspora</span><span class="si-desc">Where the family settled in the 20th century</span></span><span class="si-he" lang="he" dir="rtl">תפוצות</span></a></li>
+      <li style="--i:7"><a href="hospital.html" data-img="" data-cap=""><span class="si-num" lang="he">ח׳</span><span><span class="si-title">Laniado Hospital</span><span class="si-desc">The hospital in Netanya and the Laniados who funded it</span></span><span class="si-he" lang="he" dir="rtl">בית החולים לניאדו</span></a></li>
+      <li style="--i:8"><a href="records.html" data-img="nekudos-hakesef.jpg" data-cap="Nekudos HaKesef, Venice 1618–19"><span class="si-num" lang="he">ט׳</span><span><span class="si-title">Records</span><span class="si-desc">Nineteen more Laniados, known from their gravestones</span></span><span class="si-he" lang="he" dir="rtl">רשומות</span></a></li>
+      <li style="--i:9"><a href="sources.html" data-img="shulchan-hamelech.jpg" data-cap="Shulchan HaMelech, Aleppo 1922–23"><span class="si-num" lang="he">י׳</span><span><span class="si-title">Sources</span><span class="si-desc">What the site is built from, and what is still missing</span></span><span class="si-he" lang="he" dir="rtl">מקורות</span></a></li>
+    </ol>
+    <figure class="si-preview" aria-hidden="true"><img src="assets/images/family-tree-manuscript.png" data-key="family-tree-manuscript.png" alt="" loading="lazy" decoding="async" class=on><img src="assets/images/degel-machaneh-efraim.jpg" data-key="degel-machaneh-efraim.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/yitzchak-1914.jpg" data-key="yitzchak-1914.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/keli-yakar-1603.jpg" data-key="keli-yakar-1603.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/great-synagogue-aleppo.jpg" data-key="great-synagogue-aleppo.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/yitzchak-family.jpg" data-key="yitzchak-family.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/nekudos-hakesef.jpg" data-key="nekudos-hakesef.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/shulchan-hamelech.jpg" data-key="shulchan-hamelech.jpg" alt="" loading="lazy" decoding="async"><figcaption>The family's chart, from LaKedoshim Asher BaAretz</figcaption></figure>
   </div>
+</div>
 
-  <h2 class="section-title">The barrel</h2>
-  <p>On a sea crossing, a fellow passenger of Rabbi Shmuel Laniado died, and the captain sold off the
+<main id="main" class="wide">
+<p class="crumbs"><a href="index.html">Home</a> / Anecdotes and teachings</p>
+  <div class="stories-layout">
+    <nav class="story-index" aria-label="The stories">
+      <h2>Seventeen stories</h2>
+      <ol>
+      <li><a href="#s-the-barrel"><span class="n" lang="he">א׳</span><span>The barrel</span></a></li>
+      <li><a href="#s-a-man-who-is-like-me"><span class="n" lang="he">ב׳</span><span>“A man who is like me”</span></a></li>
+      <li><a href="#s-writings-in-the-mud"><span class="n" lang="he">ג׳</span><span>Writings in the mud</span></a></li>
+      <li><a href="#s-a-visitor-from-poland"><span class="n" lang="he">ד׳</span><span>A visitor from Poland</span></a></li>
+      <li><a href="#s-the-funeral-of-a-simple-man"><span class="n" lang="he">ה׳</span><span>The funeral of a simple man</span></a></li>
+      <li><a href="#s-the-body-that-remained-whole"><span class="n" lang="he">ו׳</span><span>The body that remained whole</span></a></li>
+      <li><a href="#s-not-to-speak-evil-even-of-an-informer"><span class="n" lang="he">ז׳</span><span>Not to speak evil, even of an informer</span></a></li>
+      <li><a href="#s-the-plague-parchment"><span class="n" lang="he">ח׳</span><span>The plague parchment</span></a></li>
+      <li><a href="#s-of-course-they-came"><span class="n" lang="he">ט׳</span><span>“Of course they came”</span></a></li>
+      <li><a href="#s-the-husband-who-came-back"><span class="n" lang="he">י׳</span><span>The husband who came back</span></a></li>
+      <li><a href="#s-the-snake-on-the-road-to-tedef"><span class="n" lang="he">י״א</span><span>The snake on the road to Tedef</span></a></li>
+      <li><a href="#s-be-very-very-humble-of-spirit"><span class="n" lang="he">י״ב</span><span>“Be very, very humble of spirit”</span></a></li>
+      <li><a href="#s-a-prayer-answered-with-a-homeland"><span class="n" lang="he">י״ג</span><span>A prayer answered with a homeland</span></a></li>
+      <li><a href="#s-a-dream-of-the-ben-ish-chais-funeral"><span class="n" lang="he">י״ד</span><span>A dream of the Ben Ish Chai's funeral</span></a></li>
+      <li><a href="#s-the-forgotten-name"><span class="n" lang="he">ט״ו</span><span>The forgotten name</span></a></li>
+      <li><a href="#s-hebron-shabbat-18-av-5689"><span class="n" lang="he">ט״ז</span><span>Hebron, Shabbat, 18 Av 5689</span></a></li>
+      <li><a href="#s-the-saba-kadishas-maror"><span class="n" lang="he">י״ז</span><span>The Saba Kadisha's maror</span></a></li>
+      </ol>
+    </nav>
+    <div class="stories">
+      <h1 class="page-title">Anecdotes and teachings</h1>
+      <p class="page-he" lang="he">מעשיות ושבחים<span class="tr" lang="en">Ma'asiyot ushevachim, stories and praises</span></p>
+      <div class="lede-block">
+        <p>
+          These are the stories the family and the city of Aleppo kept telling about its rabbis. Most
+          come from the “Praises of the Rabbis of Aram Tzova” at the end of <em>LaKedoshim Asher
+          BaAretz</em>, and from <em>Likutei HaMelitz</em>. They are told here in order of time, and each
+          links to the life of the rabbi it belongs to.
+        </p>
+      </div>
+
+    <article class="story b-aleppo" id="s-the-barrel" data-s-k="Story" data-s-t="The barrel" data-s-d="On a sea crossing, a fellow passenger of Rabbi Shmuel Laniado died, and the captain sold off the
+    dead man's barrels of salted fish. Rabb…" data-s-u="anecdotes.html#s-the-barrel">
+      <p class="s-num" lang="he">א׳<span class="n" lang="en">1 of 17</span></p>
+      <h2>The barrel</h2>
+      <p class="initial-p">On a sea crossing, a fellow passenger of Rabbi Shmuel Laniado died, and the captain sold off the
     dead man's barrels of salted fish. Rabbi Shmuel bought one. Only the top layer was fish; beneath
     it were precious stones and gold coins. In thanks he named his books <em>Kelim</em>, "vessels,"
     and spent the money on printing them and on the community of Aleppo. The details vary from one
     telling to the next. The family holds that the core is true.</p>
-  <p class="note">From the life of <a href="rabbis/shmuel-baal-hakelim.html">the Ba'al HaKelim</a></p>
-  <h2 class="section-title">“A man who is like me”</h2>
-  <p>Aleppo asked the Beit Yosef to come and be its rabbi. Occupied with his books, he sent his
+      <p class="s-who">From the life of <a href="rabbis/shmuel-baal-hakelim.html">the Ba'al HaKelim</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-a-man-who-is-like-me" data-s-k="Story" data-s-t="“A man who is like me”" data-s-d="Aleppo asked the Beit Yosef to come and be its rabbi. Occupied with his books, he sent his
+    student Rabbi Shmuel Laniado instead, writing…" data-s-u="anecdotes.html#s-a-man-who-is-like-me">
+      <p class="s-num" lang="he">ב׳<span class="n" lang="en">2 of 17</span></p>
+      <h2>“A man who is like me”</h2>
+      <p class="initial-p">Aleppo asked the Beit Yosef to come and be its rabbi. Occupied with his books, he sent his
     student Rabbi Shmuel Laniado instead, writing, "I have sent you a man who is like me." The city
     was split between its native Musta'rabim and the Sephardi exiles. Both communities accepted Rabbi
     Shmuel as their Nasi, and he led them for close to forty years.</p>
-  <p class="note">From the life of <a href="rabbis/shmuel-baal-hakelim.html">the Ba'al HaKelim</a></p>
-  <h2 class="section-title">Writings in the mud</h2>
-  <p>Rabbi Shlomo the Elder left "mounds upon mounds" of halachot and derashot on loose sheets. A
+      <p class="s-who">From the life of <a href="rabbis/shmuel-baal-hakelim.html">the Ba'al HaKelim</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-writings-in-the-mud" data-s-k="Story" data-s-t="Writings in the mud" data-s-d="Rabbi Shlomo the Elder left &quot;mounds upon mounds&quot; of halachot and derashot on loose sheets. A
+    later rabbi found his letters thr…" data-s-u="anecdotes.html#s-writings-in-the-mud">
+      <p class="s-num" lang="he">ג׳<span class="n" lang="en">3 of 17</span></p>
+      <h2>Writings in the mud</h2>
+      <p class="initial-p">Rabbi Shlomo the Elder left "mounds upon mounds" of halachot and derashot on loose sheets. A
     later rabbi found his letters thrown in the street, in the mud, and picked one up himself. Others
     had been taken by bookbinders to patch worn books. He begged every scholar to write his insights
     in a bound volume, "so that what happened to the novellae of these rabbis will not happen to
     theirs."</p>
-  <p class="note">From the life of <a href="rabbis/shlomo-hazakein.html">Rabbi Shlomo the Elder</a></p>
-  <h2 class="section-title">A visitor from Poland</h2>
-  <p>Around 1745 Rabbi Mordechai Yafeh Ashkenazi crossed "dangerous seas and rivers" on his way to the
+      <p class="s-who">From the life of <a href="rabbis/shlomo-hazakein.html">Rabbi Shlomo the Elder</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-a-visitor-from-poland" data-s-k="Story" data-s-t="A visitor from Poland" data-s-d="Around 1745 Rabbi Mordechai Yafeh Ashkenazi crossed &quot;dangerous seas and rivers&quot; on his way to the
+    Land of Israel and stopped i…" data-s-u="anecdotes.html#s-a-visitor-from-poland">
+      <p class="s-num" lang="he">ד׳<span class="n" lang="en">4 of 17</span></p>
+      <h2>A visitor from Poland</h2>
+      <p class="initial-p">Around 1745 Rabbi Mordechai Yafeh Ashkenazi crossed "dangerous seas and rivers" on his way to the
     Land of Israel and stopped in Aleppo. He found men who studied Talmud and Kabbalah "nights and
     days, summer and winter alike… at midnight they rise." At their head, he wrote, stood Rabbi Shmuel
     Laniado: "no secret is hidden from him."</p>
-  <p class="note">From the life of <a href="rabbis/shmuel-hamufla.html">Rabbi Shmuel HaMufla</a></p>
-  <h2 class="section-title">The funeral of a simple man</h2>
-  <p>The MaHaRaShal's custom was to walk four cubits behind a bier and go back to his studies. When a
+      <p class="s-who">From the life of <a href="rabbis/shmuel-hamufla.html">Rabbi Shmuel HaMufla</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-the-funeral-of-a-simple-man" data-s-k="Story" data-s-t="The funeral of a simple man" data-s-d="The MaHaRaShal's custom was to walk four cubits behind a bier and go back to his studies. When a
+    poor water-carrier died, he walked all …" data-s-u="anecdotes.html#s-the-funeral-of-a-simple-man">
+      <p class="s-num" lang="he">ה׳<span class="n" lang="en">5 of 17</span></p>
+      <h2>The funeral of a simple man</h2>
+      <p class="initial-p">The MaHaRaShal's custom was to walk four cubits behind a bier and go back to his studies. When a
     poor water-carrier died, he walked all the way to the cemetery in pouring rain, ignoring everyone
     who urged him to turn back. He told his son Efraim that he had seen myriads of angels singing
     Tehillim over the bier, led by one who looked like King David. That night the water-carrier came
     to Efraim in a dream. He had known only the first book of Tehillim, he said, and every day after
     work he had sat in a corner of the synagogue and read it with all his strength.</p>
-  <p class="note">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
-  <h2 class="section-title">The body that remained whole</h2>
-  <p>Thirty years after an embroiderer was buried, gravediggers uncovered his body, whole and
+      <p class="s-who">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-the-body-that-remained-whole" data-s-k="Story" data-s-t="The body that remained whole" data-s-d="Thirty years after an embroiderer was buried, gravediggers uncovered his body, whole and
+    fragrant. In a dream he told the MaHaRaShal his…" data-s-u="anecdotes.html#s-the-body-that-remained-whole">
+      <p class="s-num" lang="he">ו׳<span class="n" lang="en">6 of 17</span></p>
+      <h2>The body that remained whole</h2>
+      <p class="initial-p">Thirty years after an embroiderer was buried, gravediggers uncovered his body, whole and
     fragrant. In a dream he told the MaHaRaShal his story. From the age of thirteen he had put every
     coin he did not need into an earthenware jar and never touched it. Then a new governor, bribed by
     jealous rivals, banned Jews from the embroidery trade, and two hundred families were left without
     bread. He carried the jar to the governor, threw himself at his feet and said, "Cut off the neck,
     but not the livelihood." The order was cancelled.</p>
-  <p class="note">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
-  <h2 class="section-title">Not to speak evil, even of an informer</h2>
-  <p>Rebuking a man who was about to inform on a fellow Jew, the MaHaRaShal compared him to a notorious
+      <p class="s-who">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-not-to-speak-evil-even-of-an-informer" data-s-k="Story" data-s-t="Not to speak evil, even of an informer" data-s-d="Rebuking a man who was about to inform on a fellow Jew, the MaHaRaShal compared him to a notorious
+    informer who had recently died. Two n…" data-s-u="anecdotes.html#s-not-to-speak-evil-even-of-an-informer">
+      <p class="s-num" lang="he">ז׳<span class="n" lang="en">7 of 17</span></p>
+      <h2>Not to speak evil, even of an informer</h2>
+      <p class="initial-p">Rebuking a man who was about to inform on a fellow Jew, the MaHaRaShal compared him to a notorious
     informer who had recently died. Two nights running, the dead informer came to him in dreams:
     "Why did you disgrace me?" The rabbi fasted, had the grave opened, and found the body intact. The
     informer then told him his one good deed. In a famine he had got a customs post for a starving
     father of ten. The MaHaRaShal's conclusion was never to speak evil of any Jew, "even if he be the
     worst of the worst."</p>
-  <p class="note">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
-  <h2 class="section-title">The plague parchment</h2>
-  <p>During a plague in Aleppo, the MaHaRaShal wrote holy Names on parchment and sent the synagogue's
+      <p class="s-who">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-the-plague-parchment" data-s-k="Story" data-s-t="The plague parchment" data-s-d="During a plague in Aleppo, the MaHaRaShal wrote holy Names on parchment and sent the synagogue's
+    shamash to wait there alone at night. T…" data-s-u="anecdotes.html#s-the-plague-parchment">
+      <p class="s-num" lang="he">ח׳<span class="n" lang="en">8 of 17</span></p>
+      <h2>The plague parchment</h2>
+      <p class="initial-p">During a plague in Aleppo, the MaHaRaShal wrote holy Names on parchment and sent the synagogue's
     shamash to wait there alone at night. Terrified, the shamash dozed off, and woke to hear spirits
     calling out people's names. He held out the parchment and heard them say, "Woe, we have lost our
     livelihood," and the plague stopped. The rabbi was glad, but sorry for the doze. The names called
     in those few moments belonged to people who died that night.</p>
-  <p class="note">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
-  <h2 class="section-title">“Of course they came”</h2>
-  <p>One year the MaHaRaShal was too weak to lead the Yamim Noraim prayers, and his only son Efraim
+      <p class="s-who">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-of-course-they-came" data-s-k="Story" data-s-t="“Of course they came”" data-s-d="One year the MaHaRaShal was too weak to lead the Yamim Noraim prayers, and his only son Efraim
+    stood in for him. Afterward the congregat…" data-s-u="anecdotes.html#s-of-course-they-came">
+      <p class="s-num" lang="he">ט׳<span class="n" lang="en">9 of 17</span></p>
+      <h2>“Of course they came”</h2>
+      <p class="initial-p">One year the MaHaRaShal was too weak to lead the Yamim Noraim prayers, and his only son Efraim
     stood in for him. Afterward the congregation said the shofar-blowing had begun unsteadily.
     Efraim explained that when he recited the prayer asking for the angel appointed over the shofar,
     the angel came and stood before him. "Did you not say it in order that the angel should come?"
     his father asked. "Then why were you alarmed?"</p>
-  <p class="note">From the life of <a href="rabbis/efraim.html">Rabbi Efraim</a></p>
-  <h2 class="section-title">The husband who came back</h2>
-  <p>A Jewish treasurer was condemned to hang on false charges. On the way to the gallows he bribed the
+      <p class="s-who">From the life of <a href="rabbis/efraim.html">Rabbi Efraim</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-the-husband-who-came-back" data-s-k="Story" data-s-t="The husband who came back" data-s-d="A Jewish treasurer was condemned to hang on false charges. On the way to the gallows he bribed the
+    hangman with a gold coin to hang a pa…" data-s-u="anecdotes.html#s-the-husband-who-came-back">
+      <p class="s-num" lang="he">י׳<span class="n" lang="en">10 of 17</span></p>
+      <h2>The husband who came back</h2>
+      <p class="initial-p">A Jewish treasurer was condemned to hang on false charges. On the way to the gallows he bribed the
     hangman with a gold coin to hang a passing villager in his place, and fled. His wife mourned him.
     The beit din wanted to let her remarry, but the MaHaRaShal refused: no witness had seen her husband
     die. Years later, after the governor died, the man came back in secret to the rabbi's house. The
     rabbi hid him and called the dayanim to reconsider the case. When they had agreed to permit her
     to remarry, he knocked three times on the table, and the husband walked in. "Let this serve as a
     lesson to all the dayanim of Israel," he said.</p>
-  <p class="note">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
-  <h2 class="section-title">The snake on the road to Tedef</h2>
-  <p>A merchant three times bribed the court's messenger to say he was not at home. On the road to the
+      <p class="s-who">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-the-snake-on-the-road-to-tedef" data-s-k="Story" data-s-t="The snake on the road to Tedef" data-s-d="A merchant three times bribed the court's messenger to say he was not at home. On the road to the
+    village of Tedef he sat down to rest, …" data-s-u="anecdotes.html#s-the-snake-on-the-road-to-tedef">
+      <p class="s-num" lang="he">י״א<span class="n" lang="en">11 of 17</span></p>
+      <h2>The snake on the road to Tedef</h2>
+      <p class="initial-p">A merchant three times bribed the court's messenger to say he was not at home. On the road to the
     village of Tedef he sat down to rest, and a snake bit and killed him. Before anyone knew, the
     MaHaRaShal sent the burial society to dig his grave. He eulogized him with the verse "I did not
     heed the voice of my teachers," and taught the lesson of Kohelet: "He who breaches a fence, a
     snake shall bite him."</p>
-  <p class="note">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
-  <h2 class="section-title">“Be very, very humble of spirit”</h2>
-  <p>A childless man was told in a dream to go to "Rabbi Levitas of Yavneh," the sage of the Mishnah
+      <p class="s-who">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
+    </article>
+    <article class="story b-aleppo" id="s-be-very-very-humble-of-spirit" data-s-k="Story" data-s-t="“Be very, very humble of spirit”" data-s-d="A childless man was told in a dream to go to &quot;Rabbi Levitas of Yavneh,&quot; the sage of the Mishnah
+    who taught &quot;be very, very…" data-s-u="anecdotes.html#s-be-very-very-humble-of-spirit">
+      <p class="s-num" lang="he">י״ב<span class="n" lang="en">12 of 17</span></p>
+      <h2>“Be very, very humble of spirit”</h2>
+      <p class="initial-p">A childless man was told in a dream to go to "Rabbi Levitas of Yavneh," the sage of the Mishnah
     who taught "be very, very humble of spirit." Puzzled, he went to the MaHaRaShal. The rabbi sent
     him to Rabbi Yehudah Katzin, his great opponent in halacha. "Since I am the rabbi of the city, I
     cannot practice humility as is fitting," he said, "but Rabbi Yehudah is crowned with it." Rabbi
     Katzin prayed for the man and told him to tithe his earnings. Before long the man had children.</p>
-  <p class="note">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
-  <h2 class="section-title">A prayer answered with a homeland</h2>
-  <p>Rabbi Avraham Laniado was at the bedside of Rabbi Mordechai Labaton, chief rabbi of Aleppo, when
+      <p class="s-who">From the life of <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></p>
+    </article>
+    <article class="story b-jerusalem" id="s-a-prayer-answered-with-a-homeland" data-s-k="Story" data-s-t="A prayer answered with a homeland" data-s-d="Rabbi Avraham Laniado was at the bedside of Rabbi Mordechai Labaton, chief rabbi of Aleppo, when
+    he died. Lightning came into the house …" data-s-u="anecdotes.html#s-a-prayer-answered-with-a-homeland">
+      <p class="s-num" lang="he">י״ג<span class="n" lang="en">13 of 17</span></p>
+      <h2>A prayer answered with a homeland</h2>
+      <p class="initial-p">Rabbi Avraham Laniado was at the bedside of Rabbi Mordechai Labaton, chief rabbi of Aleppo, when
     he died. Lightning came into the house as the soul departed. Rabbi Avraham felt the presence of
     the Shechinah and prayed at that moment to go up to the Land of Israel. He did, and spent his
     last years among the Kabbalists of Beit El in Jerusalem.</p>
-  <p class="note">From the life of <a href="rabbis/avraham-hamechaven.html">Rabbi Avraham HaMechaven</a></p>
-  <h2 class="section-title">A dream of the Ben Ish Chai's funeral</h2>
-  <p>On the night of 13 Elul 5669 (1909), the Kabbalist Rabbi Avraham Ades dozed over his learning. He
+      <p class="s-who">From the life of <a href="rabbis/avraham-hamechaven.html">Rabbi Avraham HaMechaven</a></p>
+    </article>
+    <article class="story b-jerusalem" id="s-a-dream-of-the-ben-ish-chais-funeral" data-s-k="Story" data-s-t="A dream of the Ben Ish Chai's funeral" data-s-d="On the night of 13 Elul 5669 (1909), the Kabbalist Rabbi Avraham Ades dozed over his learning. He
+    saw Rabbi Avraham Laniado, who had die…" data-s-u="anecdotes.html#s-a-dream-of-the-ben-ish-chais-funeral">
+      <p class="s-num" lang="he">י״ד<span class="n" lang="en">14 of 17</span></p>
+      <h2>A dream of the Ben Ish Chai's funeral</h2>
+      <p class="initial-p">On the night of 13 Elul 5669 (1909), the Kabbalist Rabbi Avraham Ades dozed over his learning. He
     saw Rabbi Avraham Laniado, who had died long before, dressed in white. Rabbi Avraham said he was
     going to bring the Ben Ish Chai, who had just died in Baghdad, to Jerusalem. Rabbi Ades fell
     asleep again and saw the funeral and its eulogies. Nothing was yet known in Jerusalem, so in the
     morning he asked the Baghdadi sages only about the Ben Ish Chai's health. Hours later a telegram
     announced his death at dawn. Rabbi Ades then arranged the memorial in Jerusalem in the very order
     he had seen.</p>
-  <p class="note">From the life of <a href="rabbis/avraham-hamechaven.html">Rabbi Avraham HaMechaven</a></p>
-  <h2 class="section-title">The forgotten name</h2>
-  <p>On Shabbat, 14 Shevat 5685 (1925), Rabbi Avraham Ades murmured in his sleep, "R. Shlomo Laniado is
+      <p class="s-who">From the life of <a href="rabbis/avraham-hamechaven.html">Rabbi Avraham HaMechaven</a></p>
+    </article>
+    <article class="story b-jerusalem" id="s-the-forgotten-name" data-s-k="Story" data-s-t="The forgotten name" data-s-d="On Shabbat, 14 Shevat 5685 (1925), Rabbi Avraham Ades murmured in his sleep, &quot;R. Shlomo Laniado is
+    ill.&quot; That night the news c…" data-s-u="anecdotes.html#s-the-forgotten-name">
+      <p class="s-num" lang="he">ט״ו<span class="n" lang="en">15 of 17</span></p>
+      <h2>The forgotten name</h2>
+      <p class="initial-p">On Shabbat, 14 Shevat 5685 (1925), Rabbi Avraham Ades murmured in his sleep, "R. Shlomo Laniado is
     ill." That night the news came. The next day, asked to pray for another sick person, he said he
     feared for Rabbi Shlomo. In the middle of the blessing for healing he had tried to pray for him
     and could not remember his name. Toward evening the lamp seemed to go dark before his eyes, though
     it was burning. "This is a sign," he told his sister, "that at this moment the holy Rav, R. Shlomo
     Laniado, has departed."</p>
-  <p class="note">From the life of <a href="rabbis/refael-shlomo-porat-yosef.html">Rabbi Refael Shlomo of Porat Yosef</a></p>
-  <h2 class="section-title">Hebron, Shabbat, 18 Av 5689</h2>
-  <p>On the morning of the 1929 riots, Chacham Dovid Zion Laniado was on his way to the Cave of the
+      <p class="s-who">From the life of <a href="rabbis/refael-shlomo-porat-yosef.html">Rabbi Refael Shlomo of Porat Yosef</a></p>
+    </article>
+    <article class="story b-malchi" id="s-hebron-shabbat-18-av-5689" data-s-k="Story" data-s-t="Hebron, Shabbat, 18 Av 5689" data-s-d="On the morning of the 1929 riots, Chacham Dovid Zion Laniado was on his way to the Cave of the
+    Patriarchs when rioters surrounded him. T…" data-s-u="anecdotes.html#s-hebron-shabbat-18-av-5689">
+      <p class="s-num" lang="he">ט״ז<span class="n" lang="en">16 of 17</span></p>
+      <h2>Hebron, Shabbat, 18 Av 5689</h2>
+      <p class="initial-p">On the morning of the 1929 riots, Chacham Dovid Zion Laniado was on his way to the Cave of the
     Patriarchs when rioters surrounded him. The great sheikh passed by and stopped them: "This is the
     sage of the Jews." He fled with his wife and children and hid in a cave. Rioters were blocking its
     mouth when British police arrived and took the family to Jerusalem.</p>
-  <p class="note">From the life of <a href="rabbis/dovid-zion.html">Chacham Dovid Zion</a></p>
-  <h2 class="section-title">The Saba Kadisha's maror</h2>
-  <p>The elder Kabbalist Rabbi Shlomo Eliezer Alfandari called even the great men of Jerusalem by their
+      <p class="s-who">From the life of <a href="rabbis/dovid-zion.html">Chacham Dovid Zion</a></p>
+    </article>
+    <article class="story b-malchi" id="s-the-saba-kadishas-maror" data-s-k="Story" data-s-t="The Saba Kadisha's maror" data-s-d="The elder Kabbalist Rabbi Shlomo Eliezer Alfandari called even the great men of Jerusalem by their
+    first names, but always called Dovid …" data-s-u="anecdotes.html#s-the-saba-kadishas-maror">
+      <p class="s-num" lang="he">י״ז<span class="n" lang="en">17 of 17</span></p>
+      <h2>The Saba Kadisha's maror</h2>
+      <p class="initial-p">The elder Kabbalist Rabbi Shlomo Eliezer Alfandari called even the great men of Jerusalem by their
     first names, but always called Dovid Laniado "Chacham Dovid." On his last Pesach he asked
     Chacham Dovid's wife, Mazal, to prepare his maror, because he trusted no one else to do it. At the
     end, with the sages of Jerusalem around his bed, he asked for water and would take it only from
     Chacham Dovid's hand.</p>
-  <p class="note">From the life of <a href="rabbis/dovid-zion.html">Chacham Dovid Zion</a></p>
-  <div class="placeholder-note clear">
-    Do you know a family story that isn't here, or a different version of one that is? See
-    <a href="sources.html">Sources</a>.
+      <p class="s-who">From the life of <a href="rabbis/dovid-zion.html">Chacham Dovid Zion</a></p>
+    </article>
+      <div class="placeholder-note">
+        Do you know a family story that isn't here, or a different version of one that is? See
+        <a href="sources.html">Sources</a>.
+      </div>
+    </div>
   </div>
 </main>
 
 <footer class="site-footer">
-  <p>Stories from <em>LaKedoshim Asher BaAretz</em> and <em>Likutei HaMelitz</em>, retold in this site's own words.</p>
+  <div class="f-inner">
+    <div class="f-brand">
+      <span class="mark" lang="he" aria-hidden="true">ל</span>
+      <p>Stories from <em>LaKedoshim Asher BaAretz</em> and <em>Likutei HaMelitz</em>, retold in this site's own words.</p>
+    </div>
+    <ul class="f-map">
+      <li><a href="index.html">Home<span class="he" lang="he">בית</span></a></li>
+      <li><a href="rabbis/index.html">The rabbis<span class="he" lang="he">רבני המשפחה</span></a></li>
+      <li><a href="family-tree.html">Family tree<span class="he" lang="he">אילן יוחסין</span></a></li>
+      <li><a href="anecdotes.html">Anecdotes<span class="he" lang="he">מעשיות</span></a></li>
+      <li><a href="sifrei-kodesh.html">Sifrei Kodesh<span class="he" lang="he">ספרי קודש</span></a></li>
+      <li><a href="places.html">Places<span class="he" lang="he">מקומות</span></a></li>
+      <li><a href="diaspora.html">Diaspora<span class="he" lang="he">תפוצות</span></a></li>
+      <li><a href="hospital.html">Laniado Hospital<span class="he" lang="he">בית החולים לניאדו</span></a></li>
+      <li><a href="records.html">Records<span class="he" lang="he">רשומות</span></a></li>
+      <li><a href="sources.html">Sources<span class="he" lang="he">מקורות</span></a></li>
+    </ul>
+  </div>
+  <div class="f-end">
+    <span class="tam" lang="he">תם ונשלם<em>Tam venishlam: “finished and complete,” as a sefer ends</em></span>
+    <span>Press <kbd>/</kbd> to search the site · Corrections from the family are welcome</span>
+  </div>
 </footer>
 
+<script src="assets/js/search-index.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+<script src="assets/js/pages.js" defer></script>
+
 </body>
 </html>

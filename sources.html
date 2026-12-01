@@ -1,37 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sources and corrections — The Laniado Family</title>
 <meta name="description" content="The sources behind this site, what Likutei HaMelitz corrected, and what is still missing.">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="assets/images/mark.svg" type="image/svg+xml">
+<script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..600&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-
+<body data-page="sources" data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
 <header class="site-header">
   <div class="inner">
-    <a class="brand" href="index.html"><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="main-nav" id="site-nav" aria-label="Site">
-      <a href="index.html">Home</a>
+    <a class="brand" href="index.html"><span class="mark" lang="he" aria-hidden="true">ל</span><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
+    <nav class="main-nav" aria-label="Site">
       <a href="rabbis/index.html">Rabbis</a>
       <a href="family-tree.html">Family tree</a>
       <a href="anecdotes.html">Anecdotes</a>
       <a href="sifrei-kodesh.html">Sifrei Kodesh</a>
-      <a href="diaspora.html">Diaspora</a>
       <a href="places.html">Places</a>
-      <a href="hospital.html">Laniado Hospital</a>
-      <a href="records.html">Records</a>
-      <a href="sources.html" class="active" aria-current="page">Sources</a>
+      <a href="diaspora.html">Diaspora</a>
     </nav>
+    <div class="tools">
+      <button class="search-btn" type="button" data-open-search aria-label="Search the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>Search</span><kbd>/</kbd></button>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-index"><span class="bars" aria-hidden="true"></span><span class="label">Index</span></button>
+    </div>
   </div>
 </header>
+<div class="site-index" id="site-index" aria-label="Site index">
+  <div class="si-inner">
+    <ol class="si-list">
+      <li style="--i:0"><a href="index.html" data-img="family-tree-manuscript.png" data-cap="The family's chart, from LaKedoshim Asher BaAretz"><span class="si-num" lang="he">א׳</span><span><span class="si-title">Home</span><span class="si-desc">The journey, the twelve generations, and where to begin</span></span><span class="si-he" lang="he" dir="rtl">בית</span></a></li>
+      <li style="--i:1"><a href="rabbis/index.html" data-img="degel-machaneh-efraim.jpg" data-cap="Degel Machaneh Efraim, Jerusalem 1901–02"><span class="si-num" lang="he">ב׳</span><span><span class="si-title">The rabbis</span><span class="si-desc">Chief rabbis of Aleppo, the Jerusalem line, and the branches</span></span><span class="si-he" lang="he" dir="rtl">רבני המשפחה</span></a></li>
+      <li style="--i:2"><a href="family-tree.html" data-img="family-tree-manuscript.png" data-cap="The family's chart, from LaKedoshim Asher BaAretz"><span class="si-num" lang="he">ג׳</span><span><span class="si-title">Family tree</span><span class="si-desc">Ninety people across thirteen generations, to explore</span></span><span class="si-he" lang="he" dir="rtl">אילן יוחסין</span></a></li>
+      <li style="--i:3"><a href="anecdotes.html" data-img="yitzchak-1914.jpg" data-cap="Hacham Yitzchak Laniado, 1914"><span class="si-num" lang="he">ד׳</span><span><span class="si-title">Anecdotes</span><span class="si-desc">Seventeen stories, from a barrel of gold to Hebron in 1929</span></span><span class="si-he" lang="he" dir="rtl">מעשיות</span></a></li>
+      <li style="--i:4"><a href="sifrei-kodesh.html" data-img="keli-yakar-1603.jpg" data-cap="Keli Yakar, Venice 1603"><span class="si-num" lang="he">ה׳</span><span><span class="si-title">Sifrei Kodesh</span><span class="si-desc">The family's books, Venice 1595 to Jerusalem 1933</span></span><span class="si-he" lang="he" dir="rtl">ספרי קודש</span></a></li>
+      <li style="--i:5"><a href="places.html" data-img="great-synagogue-aleppo.jpg" data-cap="The Great Synagogue of Aleppo. Photo: Govorkov, CC BY 2.0"><span class="si-num" lang="he">ו׳</span><span><span class="si-title">Places</span><span class="si-desc">Aleppo, Tzefat, Venice, Jerusalem, Hebron and the Americas</span></span><span class="si-he" lang="he" dir="rtl">מקומות</span></a></li>
+      <li style="--i:6"><a href="diaspora.html" data-img="yitzchak-family.jpg" data-cap="Hacham Yitzchak's family, about 1914"><span class="si-num" lang="he">ז׳</span><span><span class="si-title">Diaspora</span><span class="si-desc">Where the family settled in the 20th century</span></span><span class="si-he" lang="he" dir="rtl">תפוצות</span></a></li>
+      <li style="--i:7"><a href="hospital.html" data-img="" data-cap=""><span class="si-num" lang="he">ח׳</span><span><span class="si-title">Laniado Hospital</span><span class="si-desc">The hospital in Netanya and the Laniados who funded it</span></span><span class="si-he" lang="he" dir="rtl">בית החולים לניאדו</span></a></li>
+      <li style="--i:8"><a href="records.html" data-img="nekudos-hakesef.jpg" data-cap="Nekudos HaKesef, Venice 1618–19"><span class="si-num" lang="he">ט׳</span><span><span class="si-title">Records</span><span class="si-desc">Nineteen more Laniados, known from their gravestones</span></span><span class="si-he" lang="he" dir="rtl">רשומות</span></a></li>
+      <li style="--i:9"><a href="sources.html" class="active" aria-current="page" data-img="shulchan-hamelech.jpg" data-cap="Shulchan HaMelech, Aleppo 1922–23"><span class="si-num" lang="he">י׳</span><span><span class="si-title">Sources</span><span class="si-desc">What the site is built from, and what is still missing</span></span><span class="si-he" lang="he" dir="rtl">מקורות</span></a></li>
+    </ol>
+    <figure class="si-preview" aria-hidden="true"><img src="assets/images/family-tree-manuscript.png" data-key="family-tree-manuscript.png" alt="" loading="lazy" decoding="async" class=on><img src="assets/images/degel-machaneh-efraim.jpg" data-key="degel-machaneh-efraim.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/yitzchak-1914.jpg" data-key="yitzchak-1914.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/keli-yakar-1603.jpg" data-key="keli-yakar-1603.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/great-synagogue-aleppo.jpg" data-key="great-synagogue-aleppo.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/yitzchak-family.jpg" data-key="yitzchak-family.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/nekudos-hakesef.jpg" data-key="nekudos-hakesef.jpg" alt="" loading="lazy" decoding="async"><img src="assets/images/shulchan-hamelech.jpg" data-key="shulchan-hamelech.jpg" alt="" loading="lazy" decoding="async"><figcaption>The family's chart, from LaKedoshim Asher BaAretz</figcaption></figure>
+  </div>
+</div>
 
-<main>
+<main id="main">
 <p class="crumbs"><a href="index.html">Home</a> / Sources and corrections</p>
 
   <h1 class="page-title">Sources and corrections</h1>
@@ -42,7 +62,7 @@
     </p>
   </div>
 
-  <h2 class="section-title">Primary sources</h2>
+  <h2 class="section-title" id="primary-sources">Primary sources</h2>
   <ul class="works-list">
     <li><strong><em>Likutei HaMelitz</em>, History of the Laniado Family.</strong> The main source for
       this site. In 1902 Rabbi <a href="rabbis/meir-hasofer.html">Meir Laniado</a> wrote down the
@@ -66,7 +86,7 @@
       <a href="family-tree.html">family tree</a> page.</li>
   </ul>
 
-  <h2 class="section-title">What changed when the book arrived</h2>
+  <h2 class="section-title" id="what-changed-when-the-book-arrived">What changed when the book arrived</h2>
   <p>
     The first version of this site followed the family document. <em>Likutei HaMelitz</em> corrected
     it in several places:
@@ -91,7 +111,7 @@
     Shabbtai Tzvi. They are kept and labeled as such on their pages.
   </p>
 
-  <h2 class="section-title">What's still missing</h2>
+  <h2 class="section-title" id="whats-still-missing">What's still missing</h2>
   <ul class="works-list">
     <li>The names of all of Jacobo and Maria Laniado's children in Mexico City</li>
     <li>The grandchildren of Chacham Dovid Zion, and other 20th-century branches</li>
@@ -100,7 +120,7 @@
     <li>Family photographs whose subjects can be named</li>
   </ul>
 
-  <h2 class="section-title">How to contribute</h2>
+  <h2 class="section-title" id="how-to-contribute">How to contribute</h2>
   <p>
     There is no form on the site yet. Send corrections and additions to whoever maintains the site
     for the family, and they will be added to the right page with their source.
@@ -108,9 +128,32 @@
 </main>
 
 <footer class="site-footer">
-  <p>Compiled and maintained on behalf of the Laniado family. Corrections are welcome.</p>
+  <div class="f-inner">
+    <div class="f-brand">
+      <span class="mark" lang="he" aria-hidden="true">ל</span>
+      <p>Compiled and maintained on behalf of the Laniado family. Corrections are welcome.</p>
+    </div>
+    <ul class="f-map">
+      <li><a href="index.html">Home<span class="he" lang="he">בית</span></a></li>
+      <li><a href="rabbis/index.html">The rabbis<span class="he" lang="he">רבני המשפחה</span></a></li>
+      <li><a href="family-tree.html">Family tree<span class="he" lang="he">אילן יוחסין</span></a></li>
+      <li><a href="anecdotes.html">Anecdotes<span class="he" lang="he">מעשיות</span></a></li>
+      <li><a href="sifrei-kodesh.html">Sifrei Kodesh<span class="he" lang="he">ספרי קודש</span></a></li>
+      <li><a href="places.html">Places<span class="he" lang="he">מקומות</span></a></li>
+      <li><a href="diaspora.html">Diaspora<span class="he" lang="he">תפוצות</span></a></li>
+      <li><a href="hospital.html">Laniado Hospital<span class="he" lang="he">בית החולים לניאדו</span></a></li>
+      <li><a href="records.html">Records<span class="he" lang="he">רשומות</span></a></li>
+      <li><a href="sources.html">Sources<span class="he" lang="he">מקורות</span></a></li>
+    </ul>
+  </div>
+  <div class="f-end">
+    <span class="tam" lang="he">תם ונשלם<em>Tam venishlam: “finished and complete,” as a sefer ends</em></span>
+    <span>Press <kbd>/</kbd> to search the site · Corrections from the family are welcome</span>
+  </div>
 </footer>
 
+<script src="assets/js/search-index.js" defer></script>
 <script src="assets/js/site.js" defer></script>
+
 </body>
 </html>
