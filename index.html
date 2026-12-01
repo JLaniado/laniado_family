@@ -5,23 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Laniado Family — From Sepharad to the World</title>
 <meta name="description" content="The history, teachings, and genealogy of the Laniado family — Chief Rabbis of Aleppo for over a dozen generations, from the Spanish expulsion to the present day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="inner">
-    <div class="brand">
-      <span class="en">The Laniado Family</span>
-      <span class="he">משפחת לניאדו</span>
-    </div>
-    <nav class="main-nav">
-      <a href="index.html" class="active">Home</a>
-      <a href="rabbis/index.html">The Chief Rabbis</a>
-      <a href="family-tree.html">Family Tree</a>
+    <a class="brand" href="index.html"><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="main-nav" id="site-nav" aria-label="Site">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="rabbis/index.html">Chief Rabbis</a>
+      <a href="family-tree.html">Family tree</a>
       <a href="anecdotes.html">Anecdotes</a>
       <a href="sifrei-kodesh.html">Sifrei Kodesh</a>
-      <a href="diaspora.html">The Diaspora</a>
+      <a href="diaspora.html">Diaspora</a>
       <a href="hospital.html">Laniado Hospital</a>
       <a href="records.html">Records</a>
       <a href="sources.html">Sources</a>
@@ -30,136 +31,82 @@
 </header>
 
 <section class="hero">
-  <h1>Guarding a Legacy</h1>
-  <div class="heb-title">שושלת משפחת לניאדו</div>
-  <p class="lede">
-    For over four centuries, the Laniado (<span class="heb">לניאדו</span>) family produced Chief
-    Rabbis, Dayanim (rabbinic judges), and Torah scholars — first in Aleppo, Syria, and later
-    across Israel, Egypt, Europe, and the Americas. This site gathers that history: the people,
-    the books they wrote, the stories told about them, and the family that carries their name today.
-  </p>
-  <p class="hero-tagline">From the Iberian expulsion of 1492 to five continents today.</p>
+  <div class="inner">
+    <div class="hero-text">
+      <h1>The Laniado rabbis of Aleppo and their descendants</h1>
+      <div class="heb-title" lang="he">שושלת משפחת לניאדו</div>
+      <p class="lede">
+        Chief Rabbis, Dayanim and Torah scholars across four centuries: their lives, the sefarim
+        they wrote, the stories told about them, and a family tree that runs from the Spanish
+        expulsion to Jerusalem, São Paulo, Deal and Brooklyn.
+      </p>
+      <div class="actions">
+        <a class="btn" href="family-tree.html">Explore the family tree</a>
+        <a class="text-link" href="rabbis/index.html">Read about the Chief Rabbis</a>
+      </div>
+    </div>
+    <figure class="plate">
+      <div class="crop">
+        <img src="assets/images/family-tree-manuscript.png" alt="The family's genealogical chart in Hebrew, beginning with Rabbi Shmuel Laniado HaRishon" width="1633" height="2273">
+      </div>
+      <figcaption><span class="heb" lang="he">שושלת משפחת לניאדו</span>, the family's chart from <span class="heb" lang="he">לקדושים אשר בארץ</span></figcaption>
+    </figure>
+  </div>
 </section>
 
 <main>
 
-  <h2 class="section-title">Where the Story Begins</h2>
+  <h2 class="section-title">Where the story begins</h2>
   <div class="lede-block">
     <p>
       The Laniado family traces its roots to the <strong>Iberian Peninsula</strong>, before the
-      Spanish Inquisition and the expulsion of 1492. The name <span class="heb">לניאדו</span>
+      Spanish Inquisition and the expulsion of 1492. The name <span class="heb" lang="he">לניאדו</span>
       (<em>Laniado</em>) has two competing explanations: some say it comes from a word for
-      "one who deals in wool or hair," while others trace it to <em>linaje</em> — Castilian for
+      "one who deals in wool or hair," while others trace it to <em>linaje</em>, Castilian for
       "lineage" or "tree."
     </p>
     <p>
       The first documented member of the family, <strong>Rabbi Shmuel Laniado HaRishon</strong>
-      (<span class="heb">ר׳ שמואל לניאדו הראשון</span>, "the First," d. 1533), left Spain around
+      (<span class="heb" lang="he">ר׳ שמואל לניאדו הראשון</span>, "the First," d. 1533), left Spain around
       the time of the expulsion, traveled through Edirne (Andrinople) in what is today Turkey,
-      and eventually settled in <strong>Aleppo, Syria</strong> — known in Hebrew as
-      <span class="heb">ארם צובא</span> (<em>Aram Tzova</em>). From that point on, Aleppo became
-      the family's home for over three hundred years, though individual members also lived and
-      taught Torah in Egypt, Iraq, the Land of Israel, Turkey, Greece, the Netherlands, and Italy.
+      and settled in <strong>Aleppo, Syria</strong>, known in Hebrew as
+      <span class="heb" lang="he">ארם צובא</span> (<em>Aram Tzova</em>). Aleppo remained the family's
+      home for over three hundred years, though members also lived and taught Torah in Egypt,
+      Iraq, the Land of Israel, Turkey, Greece, the Netherlands and Italy.
     </p>
     <p>
-      Over the following generations, the Laniado family produced more than <strong>44 documented
-      Chief Rabbis, rabbis, and Dayanim</strong> — an unbroken thread of Torah scholarship that
-      historians and family alike have worked to preserve.
+      Over those generations the family produced more than <strong>44 documented Chief Rabbis,
+      rabbis and Dayanim</strong>.
     </p>
   </div>
 
-  <h2 class="section-title">Explore</h2>
-  <div class="card-grid">
-    <div class="card">
-      <a class="card-link" href="rabbis/index.html">
-        <h3>The Chief Rabbis of Aleppo</h3>
-        <div class="role">Eight generations, one unbroken chair</div>
-        <p style="font-size:0.9rem;color:var(--ink-soft);margin:0.4rem 0 0;">
-          From Rabbi Shmuel "Ba'al HaKelim," sent to Aleppo by the Beit Yosef himself, through
-          six generations of his descendants who held the seat of Chief Rabbi for nearly two
-          centuries.
-        </p>
-      </a>
-    </div>
-    <div class="card">
-      <a class="card-link" href="family-tree.html">
-        <h3>Interactive Family Tree</h3>
-        <div class="role">Trace every branch</div>
-        <p style="font-size:0.9rem;color:var(--ink-soft);margin:0.4rem 0 0;">
-          A visual map of the family — from the founder in 16th-century Aleppo down to
-          Chacham David Ben Tzion Laniado and the branches that reached Israel, Brazil, Italy,
-          and the United States.
-        </p>
-      </a>
-    </div>
-    <div class="card">
-      <a class="card-link" href="anecdotes.html">
-        <h3>Anecdotes &amp; Teachings</h3>
-        <div class="role">The stories worth retelling</div>
-        <p style="font-size:0.9rem;color:var(--ink-soft);margin:0.4rem 0 0;">
-          A barrel of diamonds, a plague turned back with a name written on parchment, a dream
-          that foretold the Ben Ish Chai's funeral — the family's most memorable stories, gathered
-          in one place.
-        </p>
-      </a>
-    </div>
-    <div class="card">
-      <a class="card-link" href="sifrei-kodesh.html">
-        <h3>Sifrei Kodesh</h3>
-        <div class="role">The books the family wrote</div>
-        <p style="font-size:0.9rem;color:var(--ink-soft);margin:0.4rem 0 0;">
-          From <span class="heb">כלי חמדה</span> to <span class="heb">לקדושים אשר בארץ</span> — a
-          bibliography of what survives, what was lost, and what was rediscovered.
-        </p>
-      </a>
-    </div>
-    <div class="card">
-      <a class="card-link" href="diaspora.html">
-        <h3>The Diaspora</h3>
-        <div class="role">From Aleppo to five continents</div>
-        <p style="font-size:0.9rem;color:var(--ink-soft);margin:0.4rem 0 0;">
-          How Chacham David Ben Tzion Laniado's fourteen children scattered to Israel, Brazil,
-          Italy, and the United States in the 20th century.
-        </p>
-      </a>
-    </div>
-    <div class="card">
-      <a class="card-link" href="hospital.html">
-        <h3>Laniado Hospital</h3>
-        <div class="role">Netanya, Israel</div>
-        <p style="font-size:0.9rem;color:var(--ink-soft);margin:0.4rem 0 0;">
-          Founded by the Klausenberger Rebbe with the support of Alphonse and Yaakov Avraham
-          Laniado — a different branch of the family's story, carried through philanthropy.
-        </p>
-      </a>
-    </div>
-    <div class="card">
-      <a class="card-link" href="records.html">
-        <h3>Genealogical Records</h3>
-        <div class="role">A searchable reference table</div>
-        <p style="font-size:0.9rem;color:var(--ink-soft);margin:0.4rem 0 0;">
-          Additional documented Laniados from gravestone and archival records — names, years, and
-          cities, for family researching their own line.
-        </p>
-      </a>
-    </div>
-  </div>
-
-  <h2 class="section-title">Sources &amp; Contribute</h2>
-  <div class="placeholder-note">
-    This site is compiled primarily from <span class="heb">לקדושים אשר בארץ</span> and the
-    family's own sefarim, and it will always be a work in progress. See the
-    <a href="sources.html">Sources &amp; Contribute</a> page for the full source list, open
-    questions, and how to help fill in what's missing.
-  </div>
+  <h2 class="section-title">Contents</h2>
+  <ol class="contents">
+    <li><a href="rabbis/index.html"><span class="c-title">The Chief Rabbis of Aleppo</span>
+      <span class="c-desc">Eight generations, from Rabbi Shmuel "Ba'al HaKelim," sent to Aleppo by the Beit Yosef, to Rabbi Efraim, the last of the line to hold the seat.</span></a></li>
+    <li><a href="family-tree.html"><span class="c-title">Family tree</span>
+      <span class="c-desc">Every documented branch, from the founder in 16th-century Aleppo to Chacham David Ben Tzion Laniado and his fourteen children.</span></a></li>
+    <li><a href="anecdotes.html"><span class="c-title">Anecdotes and teachings</span>
+      <span class="c-desc">A barrel of diamonds, a plague turned back with Divine Names on parchment, a dream of the Ben Ish Chai's funeral.</span></a></li>
+    <li><a href="sifrei-kodesh.html"><span class="c-title">Sifrei Kodesh</span>
+      <span class="c-desc">The books the family wrote, from <span class="heb" lang="he">כלי חמדה</span> to <span class="heb" lang="he">לקדושים אשר בארץ</span>: what survives, what was lost, what was found again.</span></a></li>
+    <li><a href="diaspora.html"><span class="c-title">Diaspora</span>
+      <span class="c-desc">Where Chacham David's children settled in the 20th century: Israel, São Paulo, Italy, Deal and Brooklyn.</span></a></li>
+    <li><a href="hospital.html"><span class="c-title">Laniado Hospital</span>
+      <span class="c-desc">The hospital in Netanya founded by the Klausenberger Rebbe, with the first major gift from Alphonse and Yaakov Avraham Laniado.</span></a></li>
+    <li><a href="records.html"><span class="c-title">Genealogical records</span>
+      <span class="c-desc">Nineteen more Laniados known by name, year and city from gravestones in Aleppo, Damascus and Baghdad.</span></a></li>
+    <li><a href="sources.html"><span class="c-title">Sources and corrections</span>
+      <span class="c-desc">What this site is built from, the open questions, and how to send corrections.</span></a></li>
+  </ol>
 
 </main>
 
 <footer class="site-footer">
-  <p>Compiled from family records and rabbinic sources, including <span class="heb">כסא שלמה</span>,
-  <span class="heb">לקדושים אשר בארץ</span>, and testimony recorded by family members. Content is
-  a work in progress — corrections and additions from family are welcome.</p>
+  <p>Compiled from family records and rabbinic sources, including <span class="heb" lang="he">כסא שלמה</span>,
+  <span class="heb" lang="he">לקדושים אשר בארץ</span>, and testimony recorded by family members. Corrections and additions from the family are welcome.</p>
 </footer>
 
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

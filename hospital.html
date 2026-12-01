@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Laniado Hospital — The Laniado Family</title>
 <meta name="description" content="The story of Laniado Hospital in Netanya, founded by the Klausenberger Rebbe with the support of Alphonse and Yaakov Avraham Laniado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="inner">
-    <div class="brand">
-      <span class="en">The Laniado Family</span>
-      <span class="he">משפחת לניאדו</span>
-    </div>
-    <nav class="main-nav">
+    <a class="brand" href="index.html"><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="main-nav" id="site-nav" aria-label="Site">
       <a href="index.html">Home</a>
-      <a href="rabbis/index.html">The Chief Rabbis</a>
-      <a href="family-tree.html">Family Tree</a>
+      <a href="rabbis/index.html">Chief Rabbis</a>
+      <a href="family-tree.html">Family tree</a>
       <a href="anecdotes.html">Anecdotes</a>
       <a href="sifrei-kodesh.html">Sifrei Kodesh</a>
-      <a href="diaspora.html">The Diaspora</a>
-      <a href="hospital.html" class="active">Laniado Hospital</a>
+      <a href="diaspora.html">Diaspora</a>
+      <a href="hospital.html" class="active" aria-current="page">Laniado Hospital</a>
       <a href="records.html">Records</a>
       <a href="sources.html">Sources</a>
     </nav>
@@ -33,7 +34,7 @@
   <p class="crumbs"><a href="index.html">Home</a> / Laniado Hospital</p>
 
   <div class="bio-header">
-    <div class="en-name" style="font-size:1.4rem;color:var(--maroon-dark);font-weight:700;">Laniado Hospital</div>
+    <h1 class="page-title" style="margin-bottom:8px;">Laniado Hospital</h1>
     <div class="dates-role">Netanya, Israel &middot; Founded 1975</div>
   </div>
 
@@ -46,7 +47,7 @@
     </p>
   </div>
 
-  <h2 class="section-title">A Rebbe's Response to Loss</h2>
+  <h2 class="section-title">A Rebbe's response to loss</h2>
   <p>
     Laniado Hospital was founded by the <strong>Klausenberger Rebbe</strong>, Rabbi Yekutiel Yehuda
     Halberstam. After losing his wife and eleven children in the Holocaust, he devoted the rest of
@@ -55,7 +56,7 @@
     and care extended to patients of every background.
   </p>
 
-  <h2 class="section-title">The Laniado Family's Role</h2>
+  <h2 class="section-title">The Laniado family's role</h2>
   <p>
     <strong>Alphonse and Yaakov Avraham Laniado</strong> were wealthy Swiss businessmen who managed
     a family bank in Switzerland. In <strong>1975</strong>, they gave the Klausenberger Rebbe the
@@ -64,16 +65,10 @@
     cementing their name to the institution that carries it today.
   </p>
 
-  <div class="pull-quote">
-    A hospital built from one family's unimaginable loss, sustained in part by another family's
-    generosity — both carrying forward, in their own way, a history of care for the Jewish
-    community.
-  </div>
-
   <div class="placeholder-note">
     The exact family relationship between Alphonse and Yaakov Avraham Laniado and the rabbinic line
     documented elsewhere on this site has not yet been established. If you can help trace the
-    connection, see <a href="sources.html">Sources &amp; Contribute</a>.
+    connection, see <a href="sources.html">Sources and corrections</a>.
   </div>
 
 </main>
@@ -82,5 +77,6 @@
   <p>Sourced from public accounts of the hospital's founding and the Laniado family's recorded donations.</p>
 </footer>
 
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

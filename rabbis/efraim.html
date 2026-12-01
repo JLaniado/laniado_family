@@ -4,23 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rabbi Efraim Laniado — The Laniado Family</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="inner">
-    <div class="brand">
-      <span class="en">The Laniado Family</span>
-      <span class="he">משפחת לניאדו</span>
-    </div>
-    <nav class="main-nav">
+    <a class="brand" href="../index.html"><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="main-nav" id="site-nav" aria-label="Site">
       <a href="../index.html">Home</a>
-      <a href="index.html" class="active">The Chief Rabbis</a>
-      <a href="../family-tree.html">Family Tree</a>
+      <a href="index.html" class="active" aria-current="page">Chief Rabbis</a>
+      <a href="../family-tree.html">Family tree</a>
       <a href="../anecdotes.html">Anecdotes</a>
       <a href="../sifrei-kodesh.html">Sifrei Kodesh</a>
-      <a href="../diaspora.html">The Diaspora</a>
+      <a href="../diaspora.html">Diaspora</a>
       <a href="../hospital.html">Laniado Hospital</a>
       <a href="../records.html">Records</a>
       <a href="../sources.html">Sources</a>
@@ -32,23 +33,24 @@
   <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">The Chief Rabbis</a> / Efraim Laniado</p>
 
   <div class="bio-header">
-    <div class="heb-name">ר׳ אפרים לניאדו</div>
+    <p class="folio"><span class="heb" lang="he">דור ח׳</span> · Generation 8 of 8</p>
+    <h1 class="heb-name" lang="he" dir="rtl">ר׳ אפרים לניאדו</h1>
     <div class="en-name">Rabbi Efraim Laniado</div>
-    <div class="dates-role">Generation 8 &middot; The last Chief Rabbi of the Laniado line, 18 years</div>
+    <div class="dates-role">The last Chief Rabbi of the Laniado line, 18 years</div>
   </div>
 
   <p>
     Rabbi Efraim was the son of Rabbi Refael Shlomo, and took over communal leadership when his
     father grew ill — seven years before his father's passing. Because he served as a Dayan even
-    at a young age, he was known as <span class="heb">״הרב הדיין״</span> ("the Rabbi-Judge"). He
+    at a young age, he was known as <span class="heb" lang="he">״הרב הדיין״</span> ("the Rabbi-Judge"). He
     was also a <span class="term" title="Mekubal — a practitioner and scholar of Kabbalah.">mekubal</span>
     and a <span class="term" title="Payetan — a composer of liturgical poetry (piyutim).">payetan</span>,
     and was instrumental in printing and compiling many sefarim of his generation.
   </p>
 
   <p>
-    His own works include <span class="heb">ספר כנסת אפרים</span>, and a more recently rediscovered
-    manuscript, <span class="heb">ספר דגל מחנה אפרים</span>.
+    His own works include <span class="heb" lang="he">ספר כנסת אפרים</span>, and a more recently rediscovered
+    manuscript, <span class="heb" lang="he">ספר דגל מחנה אפרים</span>.
   </p>
 
   <p>
@@ -76,7 +78,7 @@
 
   <div class="succession-nav">
     <a href="refael-shlomo-beit-dino.html">← Previous: Refael Shlomo "MaHaRaShal"</a>
-    <span class="center-link"><a href="../family-tree.html">See the full Family Tree →</a></span>
+    <a class="next" href="../family-tree.html">See the full family tree →</a>
   </div>
 </main>
 
@@ -84,5 +86,6 @@
   <p><a href="index.html">← Back to The Chief Rabbis</a></p>
 </footer>
 
+<script src="../assets/js/site.js" defer></script>
 </body>
 </html>

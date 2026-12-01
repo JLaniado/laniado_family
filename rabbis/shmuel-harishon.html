@@ -4,23 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rabbi Shmuel Laniado HaRishon — The Laniado Family</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="inner">
-    <div class="brand">
-      <span class="en">The Laniado Family</span>
-      <span class="he">משפחת לניאדו</span>
-    </div>
-    <nav class="main-nav">
+    <a class="brand" href="../index.html"><span class="en">The Laniado Family</span><span class="he" lang="he" dir="rtl">משפחת לניאדו</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="main-nav" id="site-nav" aria-label="Site">
       <a href="../index.html">Home</a>
-      <a href="index.html" class="active">The Chief Rabbis</a>
-      <a href="../family-tree.html">Family Tree</a>
+      <a href="index.html" class="active" aria-current="page">Chief Rabbis</a>
+      <a href="../family-tree.html">Family tree</a>
       <a href="../anecdotes.html">Anecdotes</a>
       <a href="../sifrei-kodesh.html">Sifrei Kodesh</a>
-      <a href="../diaspora.html">The Diaspora</a>
+      <a href="../diaspora.html">Diaspora</a>
       <a href="../hospital.html">Laniado Hospital</a>
       <a href="../records.html">Records</a>
       <a href="../sources.html">Sources</a>
@@ -32,22 +33,23 @@
   <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">The Chief Rabbis</a> / Shmuel Laniado HaRishon</p>
 
   <div class="bio-header">
-    <div class="heb-name">ר׳ שמואל לניאדו הראשון</div>
+    <p class="folio"><span class="heb" lang="he">דור א׳</span> · Generation 1 of 8</p>
+    <h1 class="heb-name" lang="he" dir="rtl">ר׳ שמואל לניאדו הראשון</h1>
     <div class="en-name">Rabbi Shmuel Laniado HaRishon ("the First")</div>
-    <div class="dates-role">Died 1533 &middot; Generation 1 &middot; The family's founder in Aleppo</div>
+    <div class="dates-role">Died 1533 &middot; The family's founder in Aleppo</div>
   </div>
 
   <p>
     Rabbi Shmuel Laniado HaRishon is the earliest documented member of the family. He left Spain
     around the time of the 1492 expulsion and the Inquisition that followed, traveling first to
     <strong>Edirne</strong> (called <em>Andrinopol Togarmah</em> in the sources), in what is today
-    Turkey, before eventually settling in <strong>Aleppo</strong> — <span class="heb">ארם צובא</span>
+    Turkey, before eventually settling in <strong>Aleppo</strong> — <span class="heb" lang="he">ארם צובא</span>
     (<em>Aram Tzova</em>) — in Syria.
   </p>
 
   <p>
     Little is recorded of his life. His grandson, Rabbi Refael Shlomo Laniado, wrote in his own
-    work <span class="heb">כסא שלמה</span> (<em>Kisei Shlomo</em>, "Throne of Shlomo"):
+    work <span class="heb" lang="he">כסא שלמה</span> (<em>Kisei Shlomo</em>, "Throne of Shlomo"):
   </p>
 
   <blockquote class="pull-quote">
@@ -74,12 +76,12 @@
   <div class="source-note">
     <strong>On the sources:</strong> Much of what we know about the earliest generations comes
     from later family members writing about their ancestors — particularly Rabbi Refael Shlomo
-    Laniado's <span class="heb">כסא שלמה</span>. Dates before the 17th century should be treated
+    Laniado's <span class="heb" lang="he">כסא שלמה</span>. Dates before the 17th century should be treated
     as approximate.
   </div>
 
   <div class="succession-nav">
-    <span style="flex:1;color:var(--ink-soft);">Generation 1 of 8</span>
+    <span class="spacer"></span>
     <a class="next" href="avraham-hadarshan.html">Next: Avraham "HaDarshan" →</a>
   </div>
 </main>
@@ -88,5 +90,6 @@
   <p><a href="index.html">← Back to The Chief Rabbis</a></p>
 </footer>
 
+<script src="../assets/js/site.js" defer></script>
 </body>
 </html>

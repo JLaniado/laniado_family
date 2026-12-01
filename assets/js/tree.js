@@ -246,7 +246,7 @@ const TREE_DATA = {
 const NODE_W = 220;
 const NODE_H = 80;
 const H_GAP = 22;
-const V_GAP = 78;
+const V_GAP = 112;
 const ROW_GAP = 16;
 const GRID_THRESHOLD = 7; // wrap into a grid when a node has more leaf children than this
 
@@ -372,6 +372,7 @@ function renderTree() {
     const x = n._cx - NODE_W / 2;
     const y = nodeY(n);
     let cls = "node";
+    if (n.link) cls += " has-link";
     if (n.founder) cls += " founder";
     else if (n.chiefRabbi) cls += " chief-rabbi";
 
@@ -383,12 +384,12 @@ function renderTree() {
     hebText.textContent = n.he;
     node.appendChild(hebText);
 
-    const nameText = svgEl("text", { x: 10, y: 34, style: "font-weight:700;" });
+    const nameText = svgEl("text", { x: 10, y: 34, style: "font-weight:500;" });
     nameText.textContent = n.en.length > 26 ? n.en.slice(0, 25) + "…" : n.en;
     node.appendChild(nameText);
 
     if (n.title) {
-      const titleText = svgEl("text", { x: 10, y: 48, style: "font-size:10px;font-style:italic;" });
+      const titleText = svgEl("text", { class: "node-title", x: 10, y: 48 });
       titleText.textContent = n.title.length > 30 ? n.title.slice(0, 29) + "…" : n.title;
       node.appendChild(titleText);
     }
@@ -398,8 +399,8 @@ function renderTree() {
     node.appendChild(datesText);
 
     if (n.link) {
-      const linkTag = svgEl("text", { x: NODE_W - 10, y: NODE_H - 8, "text-anchor": "end", style: "font-size:10px;fill:#6e1f1f;" });
-      linkTag.textContent = "profile →";
+      const linkTag = svgEl("text", { class: "node-link", x: NODE_W - 10, y: NODE_H - 8, "text-anchor": "end" });
+      linkTag.textContent = "Profile →";
       node.appendChild(linkTag);
     }
 
