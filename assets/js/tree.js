@@ -4,240 +4,166 @@
    =========================================================== */
 
 const TREE_DATA = {
-  id: "shmuel-harishon",
-  en: "Shmuel Laniado",
-  title: "HaRishon (“the First”)",
-  he: "ר׳ שמואל לניאדו הראשון",
-  dates: "d. 1533",
-  founder: true,
-  desc: "Left Spain around the time of the 1492 expulsion, traveled via Edirne (Turkey), and settled in Aleppo — the family's first documented member.",
+  id: "shmuel-harishon", en: "Shmuel Laniado", title: "HaRishon (“the First”)",
+  he: "ר׳ שמואל לניאדו הראשון", dates: "d. 1531–32", founder: true,
+  desc: "Exile from Spain; settled in Adrianople, then Aleppo. The first of the family known by name.",
   link: "rabbis/shmuel-harishon.html",
   children: [
-    {
-      id: "moshe-1",
-      en: "Moshe Laniado",
-      he: "ר׳ משה",
-      desc: "Son of Shmuel HaRishon; co-signed the 1537 letter expressing the family's attachment to the Land of Israel.",
-      children: []
-    },
-    {
-      id: "avraham-hadarshan",
-      en: "Avraham Laniado",
-      title: "“HaDarshan” (the Preacher)",
-      he: "ר׳ אברהם לניאדו ״הרב הדרשן״",
-      dates: "b. 1586",
-      desc: "Lived in Tzfat for a time, studying the teachings of the great sages there and passing them to his son.",
-      link: "rabbis/avraham-hadarshan.html",
+    { id: "moshe-1", en: "Moshe", he: "ר׳ משה",
+      desc: "Named in the family's chart as a son of Shmuel HaRishon, linked to the 1537 deed to settle in the Land of Israel.", children: [] },
+    { id: "avraham-hadarshan", en: "Avraham Laniado", title: "“HaDarshan” (the Preacher)",
+      he: "ר׳ אברהם לניאדו ״הרב הדרשן״", dates: "d. 1584–85",
+      desc: "Lived in Tzefat in its glory; his book of derashot is lost.", link: "rabbis/avraham-hadarshan.html",
       children: [
-        {
-          id: "shmuel-baal-hakelim",
-          en: "Shmuel Laniado",
-          title: "“Ba’al HaKelim”",
-          he: "ר׳ שמואל לניאדו ״בעל הכלים״",
-          dates: "d. 1605/1611",
-          chiefRabbi: true,
-          desc: "Sent to Aleppo by the Beit Yosef himself (“ish asher kamoni”). Chief Rabbi for ~40 years; author of Kli Chemdah, Kli Yakar, Kli Paz and more.",
+        { id: "shmuel-baal-hakelim", en: "Shmuel Laniado", title: "Ba’al HaKelim · Gen. 1",
+          he: "ר׳ שמואל לניאדו ״בעל הכלים״", dates: "d. 1604–05 or 1609–10", chiefRabbi: true,
+          desc: "Sent to Aleppo by the Beit Yosef. Chief Rabbi for close to forty years; author of Keli Chemdah, Keli Yakar and Keli Paz.",
           link: "rabbis/shmuel-baal-hakelim.html",
           children: [
-            {
-              id: "avraham-hamusmach",
-              en: "Avraham Laniado",
-              title: "“HaMusmach” (the Ordained)",
-              he: "רב אברהם לניאדו ״הרב המוסמך״",
-              dates: "d. 1646",
-              chiefRabbi: true,
-              desc: "Ordained by the Beit Yosef's own students. Succeeded his father as Chief Rabbi of Aleppo for ~40 years.",
+            { id: "avraham-hamusmach", en: "Avraham Laniado", title: "HaMusmach · Gen. 2",
+              he: "רב אברהם לניאדו ״הרב המוסמך״", dates: "d. 1644–45", chiefRabbi: true,
+              desc: "The Ordained Rav. Led Aleppo for forty years from 1604–05. Six sons.",
               link: "rabbis/avraham-hamusmach.html",
               children: [
-                {
-                  id: "shlomo-hazaken",
-                  en: "Shlomo Laniado",
-                  title: "“HaZaken” (the Elder)",
-                  he: "ר׳ שלמה לניאדו ״הזקן״",
-                  dates: "mid–late 16th c.",
-                  chiefRabbi: true,
-                  desc: "Eldest of six brothers. Briefly supported, then publicly renounced, the false messiah Shabbtai Tzvi.",
+                { id: "shlomo-hazaken", en: "Shlomo Laniado", title: "HaZaken · Gen. 3",
+                  he: "ר׳ שלמה לניאדו ״הזקן״", dates: "17th c.", chiefRabbi: true,
+                  desc: "The Elder Rav, Mar Kashisha. His papers were scattered and lost.",
                   link: "rabbis/shlomo-hazakein.html",
                   children: [
-                    {
-                      id: "shmuel-hamufla",
-                      en: "Shmuel Laniado",
-                      title: "“HaMufla” (the Extraordinary)",
-                      he: "ר׳ שמואל לניאדו ״הרב המופלא״",
-                      chiefRabbi: true,
-                      desc: "Chief Rabbi ~40 years. Hosted the Shelah HaKadosh, who praised the community's devotion to Torah.",
-                      link: "rabbis/shmuel-hamufla.html",
+                    { id: "avraham-gen4", en: "Avraham", title: "Gen. 4 · per R. Meir's record",
+                      he: "ר׳ אברהם", uncertain: true,
+                      desc: "Rabbi Meir Laniado's 1902 genealogy places a Rabbi Avraham here. Rabbi Shmuel HaMufla signed himself 'son of R. Shlomo', so the link is uncertain.",
                       children: [
-                        {
-                          id: "refael-shlomo-beitdino",
-                          en: "Refael Shlomo Laniado",
-                          title: "“MaHaRaShal”",
-                          he: "ר׳ רפאל שלמה לניאדו ״בית דינו של שלמה״",
-                          dates: "17th c.",
-                          chiefRabbi: true,
-                          desc: "Dayan and leader of Aleppo for 54 years. Subject of many preserved anecdotes; author of Kisei Shlomo.",
-                          link: "rabbis/refael-shlomo-beit-dino.html",
+                        { id: "shmuel-hamufla", en: "Shmuel Laniado", title: "HaMufla · Gen. 5",
+                          he: "ר׳ שמואל לניאדו ״הרב המופלא״", dates: "d. 1750", chiefRabbi: true,
+                          desc: "The Wondrous Rav. Judged Aleppo for about forty years; sent his student Tzedakah Chutzin to Baghdad.",
+                          link: "rabbis/shmuel-hamufla.html",
                           children: [
-                            {
-                              id: "efraim",
-                              en: "Efraim Laniado",
-                              he: "ר׳ אפרים לניאדו",
-                              chiefRabbi: true,
-                              desc: "The last Chief Rabbi of Aleppo from the Laniado family, serving 18 years. Also a mekubal and payetan.",
-                              link: "rabbis/efraim.html",
-                              children: []
-                            }
-                          ]
-                        },
-                        { id: "avraham-hamufla-son", en: "Avraham", he: "ר׳ אברהם", desc: "Son of Shmuel HaMufla; father-in-law of R' Michael Harari.", children: [] },
-                        { id: "yitzchak-hamufla-son", en: "Yitzchak", he: "ר׳ יצחק", desc: "Son of Shmuel HaMufla.", children: [] },
-                        {
-                          id: "eliyahu-hamufla-son", en: "Eliyahu", he: "ר׳ אליהו",
-                          desc: "Son of Shmuel HaMufla; served on the Beit Din of Aleppo.",
-                          children: [
-                            {
-                              id: "shmuel-nephew",
-                              en: "Shmuel Laniado",
-                              he: "ר׳ שמואל לניאדו",
-                              desc: "Nephew of the MaHaRaShal (Refael Shlomo). Little else recorded.",
+                            { id: "maharshal", en: "Refael Shlomo Laniado", title: "MaHaRaShal · Gen. 6",
+                              he: "ר׳ רפאל שלמה לניאדו", dates: "d. 1794", chiefRabbi: true,
+                              desc: "Señor Chacham. Dayan and leader of Aleppo for fifty-four years; author of Beis Dino shel Shlomo.",
+                              link: "rabbis/refael-shlomo-beit-dino.html",
                               children: [
-                                {
-                                  id: "ovadia",
-                                  en: "Ovadia Laniado",
-                                  he: "רב עובדיה לניאדו",
-                                  desc: "Served as a Dayan in the Land of Israel.",
+                                { id: "efraim", en: "Ezra Efraim Laniado", title: "The Rav the Dayan · Gen. 7",
+                                  he: "ר׳ עזרא אפרים לניאדו", dates: "d. 1805", chiefRabbi: true,
+                                  desc: "The last Laniado chief rabbi of Aleppo. Had no sons.", link: "rabbis/efraim.html", children: [] },
+                                { id: "maharshal-daughter", en: "(daughter)", he: "בת",
+                                  desc: "Married Rabbi Shmuel son of Shlomo, author of Shulchan HaMelech.", children: [] }
+                              ] },
+                            { id: "avraham-g6", en: "Avraham", he: "ר׳ אברהם", desc: "Son of Shmuel HaMufla; signed a ruling in Beis Dino shel Shlomo.", children: [] },
+                            { id: "yitzchak-g6", en: "Yitzchak", he: "ר׳ יצחק", desc: "Son of Shmuel HaMufla.", children: [] },
+                            { id: "eliyahu-mekubal", en: "Eliyahu", title: "the Kabbalist",
+                              he: "ר׳ אליהו", desc: "The MaHaRaShal's brother; wrote an introduction to Beis Dino shel Shlomo.",
+                              children: [
+                                { id: "shmuel-g7", en: "Shmuel Laniado", title: "Gen. 7", he: "ר׳ שמואל",
+                                  desc: "Cousin of Rabbi Efraim. The family line continues through him.",
                                   children: [
-                                    {
-                                      id: "avraham-hamechaven",
-                                      en: "Avraham Laniado",
-                                      title: "“HaRav HaMechaven”",
-                                      he: "ר׳ אברהם לניאדו ״הרב המכוון״",
-                                      desc: "Studied at Yeshivat Beit El, an early center for Kabbalists. Prayed at the passing of R' Mordechai Labaton to reach the Land of Israel — and did.",
+                                    { id: "ovadyah", en: "Ovadyah Laniado", title: "The Rav the Chasid · Gen. 8",
+                                      he: "ר׳ עובדיה לניאדו", dates: "d. 1817",
+                                      desc: "Hoped to settle in the Land of Israel; died in Aleppo.", link: "rabbis/ovadyah.html",
                                       children: [
-                                        {
-                                          id: "meir-hasofer",
-                                          en: "Meir Laniado",
-                                          title: "“HaRav HaSofer”",
-                                          he: "ר׳ מאיר לניאדו ״הרב הסופר״",
-                                          desc: "Known since youth for fine handwriting (“Safra Rabba”). Wrote Likutei HaMelitz, a history of the Laniado rabbis. Moved to the Bukharan Quarter of Jerusalem in the mid-1800s.",
+                                        { id: "avraham-hamechaven", en: "Avraham Laniado", title: "HaMechaven · Gen. 9",
+                                          he: "ר׳ אברהם לניאדו ״הרב המכוון״", dates: "c. 1805–1882",
+                                          desc: "Went up to Jerusalem and prayed with the Kabbalists of Beit El.", link: "rabbis/avraham-hamechaven.html",
                                           children: [
-                                            {
-                                              id: "refael-shlomo-poratyosef",
-                                              en: "Refael Shlomo Laniado",
-                                              title: "1st Rosh Yeshiva of Porat Yosef",
-                                              he: "ר׳ רפאל שלמה לניאדו",
-                                              desc: "Co-founded Yeshivat Ohel Mo’ed; became Rosh Yeshiva when it merged into Porat Yosef in 1922. Studied Kabbalah under R' Avraham Adess.",
+                                            { id: "meir-hasofer", en: "Meir Laniado", title: "HaSofer · Gen. 10",
+                                              he: "ר׳ מאיר לניאדו ״הרב הסופר״", dates: "d. 1911",
+                                              desc: "The Scribe. Wrote the family genealogy in 1902.", link: "rabbis/meir-hasofer.html",
                                               children: [
-                                                { id: "meir-py", en: "Meir Laniado", he: "ר׳ מאיר", desc: "Advocated for the yeshiva and the Jewish community under Ottoman and British rule.", children: [] },
-                                                { id: "avraham-py", en: "Avraham Laniado", he: "ר׳ אברהם", desc: "Advocated for the yeshiva and the Jewish community under Ottoman and British rule.", children: [] }
-                                              ]
-                                            },
-                                            { id: "avraham-hasofer-son", en: "Avraham Laniado", he: "ר׳ אברהם", desc: "Son of Meir ‘HaSofer.’", children: [] },
-                                            { id: "ovadia-hasofer-son", en: "Ovadia Laniado", he: "ר׳ עובדיה", desc: "Son of Meir ‘HaSofer.’", children: [] },
-                                            { id: "david-hasofer-son", en: "David Laniado", he: "ר׳ דוד", desc: "Son of Meir ‘HaSofer.’", children: [] },
-                                            { id: "daughter-hasofer", en: "(daughter)", he: "בת", desc: "Married R' Moshe Dweck HaCohen, a physician who treated the poor for free and died young.", children: [] }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                { id: "levi", en: "Levi Laniado", he: "ר׳ לוי לניאדו", desc: "Younger brother of Shlomo HaZaken; became rabbi in Alexandria, Egypt.",
+                                                { id: "avraham-g11", en: "Avraham", he: "אברהם", desc: "Eldest son of Rabbi Meir.", children: [] },
+                                                { id: "refael-shlomo-py", en: "Refael Shlomo Laniado", title: "Porat Yosef · Gen. 11",
+                                                  he: "ר׳ רפאל שלמה לניאדו", dates: "1876–1925",
+                                                  desc: "First Rosh Yeshiva of Porat Yosef.", link: "rabbis/refael-shlomo-porat-yosef.html",
+                                                  children: [
+                                                    { id: "meir-attorney", en: "Meir Laniado", title: "Attorney · Gen. 12", he: "מאיר", dates: "b. 1898",
+                                                      desc: "President of Jerusalem's Sephardi community from 1932.", link: "rabbis/meir-and-avraham.html", children: [] },
+                                                    { id: "avraham-attorney", en: "Avraham Laniado", title: "Gen. 12", he: "אברהם",
+                                                      desc: "Joined the Jewish Legion at sixteen; later at the Jewish Agency's Arab Bureau.", link: "rabbis/meir-and-avraham.html", children: [] }
+                                                  ] },
+                                                { id: "ovadyah-g11", en: "Ovadyah", he: "עובדיה", desc: "Son of Rabbi Meir.", children: [] },
+                                                { id: "dovid-g11", en: "Dovid", he: "דוד", desc: "Son of Rabbi Meir.", children: [] },
+                                                { id: "meir-daughter", en: "(daughter)", he: "בת",
+                                                  desc: "Married Rabbi Moshe Dweck HaKohen, a physician who treated the poor for free.", children: [] }
+                                              ] }
+                                          ] }
+                                      ] }
+                                  ] }
+                              ] },
+                            { id: "dovid-g6", en: "Dovid", he: "ר׳ דוד", desc: "Youngest son of Shmuel HaMufla; sat on the beit din of Aleppo.", children: [] }
+                          ] }
+                      ] }
+                  ] },
+                { id: "levi", en: "Levi Laniado", title: "Gen. 3 · Alexandria", he: "ר׳ לוי לניאדו",
+                  desc: "Printed Keli Paz in Venice with his brother; rav and head of the yeshiva of Alexandria.",
                   children: [
-                    { id: "shmuel-muvhak", en: "Shmuel Laniado", title: "“Rav HaMuvhak”", he: "ר׳ שמואל בן ר׳ לוי לניאדו", desc: "Succeeded his father Levi as rabbi in Alexandria, Egypt.", children: [] }
-                  ]
-                },
-                { id: "yitzchak-hazaken-bro", en: "Yitzchak Laniado", he: "ר׳ יצחק לניאדו", desc: "Younger brother of Shlomo HaZaken; oversaw a new printing of Kli Paz.", children: [] }
-              ]
-            },
-            {
-              id: "shulchan-hamelech",
-              en: "Shmuel Laniado",
-              title: "“Ba’al Shulchan HaMelech”",
-              he: "ר׳ שמואל לניאדו בעל ״שלחן המלך״",
-              desc: "A grandson of Shmuel Ba’al HaKelim (exact generation uncertain). Wrote Shulchan HaMelech, a digest of the Shulchan Aruch; son-in-law of Refael Shlomo ‘Beit Dino Shel Shlomo.’",
+                    { id: "shmuel-muvhak", en: "Shmuel Laniado", title: "the Outstanding Rav", he: "ר׳ שמואל בן ר׳ לוי",
+                      desc: "Succeeded his father as rav of Alexandria.", children: [] }
+                  ] },
+                { id: "yitzchak-g3", en: "Yitzchak Laniado", title: "Gen. 3", he: "ר׳ יצחק לניאדו",
+                  desc: "Printed Keli Paz in Venice with his brother Levi, 1656–57.", children: [] }
+              ] },
+            { id: "mordechai-ashkenazi", en: "Mordechai HaKohen", title: "son-in-law", he: "ר׳ מרדכי הכהן אשכנזי",
+              desc: "Married a daughter of the Ba'al HaKelim; author of Rosh Mor Deror.", link: "rabbis/sons-in-law.html", children: [] },
+            { id: "shulchan-hamelech", en: "Shmuel Laniado", title: "Shulchan HaMelech", he: "ר׳ שמואל בן שלמה",
+              dates: "c. 1804", uncertain: true,
+              desc: "Son of R. Shlomo and son-in-law of the MaHaRaShal. A descendant of the Ba'al HaKelim, but by which line is not known. Head of the Malchi Shuvah branch.",
+              link: "rabbis/shulchan-hamelech.html",
               children: [
-                {
-                  id: "shlomo-paytan",
-                  en: "Shlomo Laniado",
-                  he: "ר׳ שלמה לניאדו",
-                  desc: "A tzaddik who wrote piyutim (liturgical poems).",
+                { id: "shlomo-sm", en: "Shlomo Laniado", he: "ר׳ שלמה לניאדו", desc: "'The sweet singer of Israel, who pursued charity and kindness.'",
                   children: [
-                    {
-                      id: "eliyahu-shulchan",
-                      en: "Eliyahu Laniado",
-                      he: "ר׳ אליהו לניאדו",
-                      desc: "Two sons and two daughters, all noted as Torah scholars.",
+                    { id: "eliyahu-sm", en: "Eliyahu Laniado", he: "ר׳ אליהו לניאדו", desc: "Died young, at about thirty. Married Esther.",
                       children: [
-                        {
-                          id: "refael-shlomo-father-david",
-                          en: "Refael Shlomo Laniado",
-                          he: "ר׳ רפאל שלמה לניאדו",
-                          desc: "The elder of two brothers; described in many sefarim as a great Torah scholar. Father of Chacham David Ben Tzion Laniado.",
+                        { id: "refael-shlomo-sm", en: "Refael Shlomo Laniado", he: "ר׳ רפאל שלמה לניאדו", dates: "d. 1932",
+                          desc: "Died in Aleppo. Father of Chacham Dovid Zion.", link: "rabbis/shulchan-hamelech.html",
                           children: [
-                            {
-                              id: "david-ben-tzion",
-                              en: "David Ben Tzion Laniado",
-                              title: "“Chacham David”",
-                              he: "ר׳ דוד בן ציון לניאדו",
-                              dates: "1899–",
-                              historian: true,
-                              desc: "Born in Aleppo; moved to Eretz Yisrael at 18. Survived the 1929 Hebron riots. Documented the entire family history and the graves of Aleppo's sages in Lekedoshim Asher Ba’aretz (later expanded and translated as “Aleppo, City of Scholars”). Close to Rabbi Shlomo Elyashiv and Rabbi Yitzchak Kaduri.",
+                            { id: "dovid-zion", en: "Dovid Zion Laniado", title: "“Chacham Dovid”", he: "חכם דוד ציון לניאדו",
+                              dates: "1899–1969", historian: true,
+                              desc: "Author of LaKedoshim Asher BaAretz. Survived the Hebron riots of 1929.", link: "rabbis/dovid-zion.html",
                               children: [
-                                { id: "c1", en: "Refael Shlomo", he: "רפאל שלמה", desc: "Secretly supported and fundraised for many yeshivot; attended to R' Ovadia Yosef and other sages.", children: [] },
-                                { id: "c2", en: "Yitzhak Eliezer", he: "יצחק אליעזר", desc: "Lived in Israel; worked in banking.", children: [] },
-                                { id: "c3", en: "Yaakov Chaim", he: "יעקב חיים", desc: "Israeli soldier, commander, general, and intelligence officer.", children: [] },
-                                { id: "c4", en: "Sarah", he: "שרה", desc: "Married R' Shabtai Shamai; lived in Tel Aviv.", children: [] },
-                                { id: "c5", en: "Rachel", he: "רחל", desc: "Married R' Shlomo Matut (Matityahu), fluent in the entire Torah including Kabbalah.", children: [] },
-                                { id: "c6", en: "Esther", he: "אסתר", desc: "Married R' Saadia Lopez (son of R' Nissim Lopez) of Brazil; lived in Israel.", children: [] },
-                                { id: "c7", en: "Avraham Moshe", he: "אברהם משה", desc: "Rabbi in Italy; later moved to Deal, New Jersey.", children: [] },
-                                { id: "c8", en: "Aaron Yosef", he: "אהרן יוסף", desc: "Gabbai tzedakah of Nakash in America; later moved to Israel, Yeshivat Lev Aharon.", children: [] },
-                                { id: "c9", en: "Ephraim Ezra", he: "אפרים עזרא", desc: "Chief Rabbi of São Paulo, Brazil; authored several sefarim.", children: [] },
-                                { id: "c10", en: "Eliyahu Pinchas", he: "אליהו פנחס", desc: "Attended to the Rishon LeTzion and worked to strengthen Torah study.", children: [] },
-                                { id: "c11", en: "Shmuel Meir", he: "שמואל מאיר", desc: "Lives in Brooklyn, New York.", children: [] },
-                                { id: "c12", en: "Tziporah", he: "ציפורה", desc: "Married R' Michael Malach; lives in Israel.", children: [] },
-                                { id: "c13", en: "Yisrael Ovadiah", he: "ישראל עובדיה", desc: "Lives in Ashdod, Israel.", children: [] },
-                                { id: "c14", en: "Rina", he: "רינה", desc: "Married Roni Avraham; lives in Israel.", children: [] }
-                              ]
-                            }
-                          ]
-                        },
-                        { id: "yitzchak-shulchan", en: "Yitzchak Laniado", he: "ר׳ יצחק לניאדו", desc: "The younger brother; a great Torah scholar who wrote Vayizra Yitzchak, mainly on Kabbalah, and traveled widely strengthening Torah study.", children: [] }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          id: "yitzchak-hadarshan-son",
-          en: "Yitzchak Laniado",
-          he: "ר׳ יצחק",
-          desc: "Brother of Shmuel Ba’al HaKelim; praised by R' Tzadka Chutzin as a complete and comprehensive sage.",
+                                { id: "c1", en: "Refael Shlomo", he: "רפאל שלמה", dates: "1927–2000", desc: "Served Chief Rabbi Unterman and Rabbi Ovadia Yosef.", children: [] },
+                                { id: "c2", en: "Yitzchak Eliezer", he: "יצחק אליעזר", dates: "b. 1929", desc: "Bank of Israel, Jerusalem.", children: [] },
+                                { id: "c3", en: "Yaakov Chayim", he: "יעקב חיים", dates: "b. 1930", desc: "Served as a soldier; Jerusalem.", children: [] },
+                                { id: "c4", en: "Sarah", he: "שרה", dates: "b. 1932", desc: "Married Rabbi Shabsai Shamai; Tel Aviv.", children: [] },
+                                { id: "c5", en: "Rachel", he: "רחל", dates: "b. 1935", desc: "Married Rabbi Shlomo Mattos.", children: [] },
+                                { id: "c6", en: "Esther", he: "אסתר", dates: "b. 1937", desc: "Married Rabbi Saadyah Lofes.", children: [] },
+                                { id: "c7", en: "Avraham Moshe", he: "אברהם משה", dates: "b. 1939", desc: "Rav in Italy, then Deal, New Jersey.", children: [] },
+                                { id: "c8", en: "Aharon Yosef", he: "אהרן יוסף", dates: "b. 1940", desc: "United States, then Jerusalem.", children: [] },
+                                { id: "c9", en: "Efraim Ezra", he: "אפרים עזרא", dates: "b. 1941", desc: "Rav of Beit Yaakov, São Paulo.", children: [] },
+                                { id: "c10", en: "Eliyahu Pinchas", he: "אליהו פנחס", dates: "b. 1943", desc: "Secretary to the Chief Rabbi of Jerusalem.", children: [] },
+                                { id: "c11", en: "Shmuel Meir", he: "שמואל מאיר", dates: "b. 1944", desc: "Brooklyn, New York.", children: [] },
+                                { id: "c12", en: "Tziporah", he: "ציפורה", dates: "b. 1947", desc: "Married Rabbi Michael Malah.", children: [] },
+                                { id: "c13", en: "Yisrael Ovadyah", he: "ישראל עובדיה", dates: "b. 1950", desc: "Ashdod.", children: [] },
+                                { id: "c14", en: "Rinah", he: "רינה", dates: "b. 1952", desc: "Married Roni Avraham.", children: [] }
+                              ] }
+                          ] },
+                        { id: "yitzchak-vy", en: "Yitzchak Laniado", title: "Vayizra Yitzchak", he: "ר׳ יצחק לניאדו",
+                          dates: "c. 1869–1918", desc: "Kabbalist and preacher; died in Buenos Aires. Married Salha.",
+                          link: "rabbis/yitzchak-vayizra-yitzchak.html",
+                          children: [
+                            { id: "y1", en: "Mazal-Tov Hannah", he: "מזל טוב חנה", desc: "Married Yaakov Sithon; Buenos Aires. Twelve children.", children: [] },
+                            { id: "y2", en: "Jamila", he: "ג׳מילה", desc: "Married Ezra Dahab in New York, 1915. Eight children.", children: [] },
+                            { id: "y3", en: "Jacobo (Yaakov David)", he: "יעקב דוד", desc: "Mexico City. Married Maria Azrak; about thirteen children, among them Isaac, José (Pepe), Jeanette, Ramón, Elvira, Elías and Moisés.", children: [] },
+                            { id: "y4", en: "Avraham Kamel", he: "אברהם כמאל", desc: "Printed Vayizra Yitzchak in Aleppo, 1927–28. Six children.", children: [] },
+                            { id: "y5", en: "Eliyahu Hayyim", he: "אליהו חיים", desc: "Son of Hacham Yitzchak.", children: [] },
+                            { id: "y6", en: "Haviv Ben Tziyyon", he: "חביב בן ציון", desc: "Son of Hacham Yitzchak.", children: [] }
+                          ] }
+                      ] }
+                  ] }
+              ] }
+          ] },
+        { id: "yitzchak-g0", en: "Yitzchak Laniado", title: "the Outstanding Rav", he: "ר׳ יצחק",
+          desc: "Brother of the Ba'al HaKelim; died in Tzefat.",
           children: [
-            {
-              id: "avraham-magen",
-              en: "Avraham Laniado",
-              title: "“Magen Avraham”",
-              he: "ר׳ אברהם (מגן אברהם) בן ר׳ יצחק לניאדו",
-              dates: "1545–1620",
-              desc: "Married his own niece — daughter of Shmuel Ba’al HaKelim, making Shmuel both his father-in-law and uncle. Studied in Tzfat; printed his sefer Magen Avraham in Venice, 1603, and reprinted his father-in-law's works. A letter he co-signed banning the book Ma’or LaEinayim later sold for $82,000.",
-              children: []
-            }
-          ]
-        }
-      ]
-    }
+            { id: "avraham-magen", en: "Avraham Laniado", title: "Magen Avraham · son-in-law", he: "ר׳ אברהם בן ר׳ יצחק",
+              dates: "c. 1545 – after 1620",
+              desc: "Married his cousin, the Ba'al HaKelim's daughter. Author of Magen Avraham and Nekudos HaKesef.",
+              link: "rabbis/sons-in-law.html",
+              children: [
+                { id: "moshe-son-in-law", en: "Moshe Laniado", title: "son-in-law", he: "ר׳ משה לניאדו",
+                  desc: "'A son of martyrs.' Printed his father-in-law's Nekudos HaKesef in Venice, 1618–19.", children: [] }
+              ] }
+          ] }
+      ] }
   ]
 };
 
@@ -362,7 +288,7 @@ function renderTree() {
       const x2 = c._cx, y2 = nodeY(c);
       const midY = (y1 + y2) / 2;
       const d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
-      g.appendChild(svgEl("path", { class: "link", d }));
+      g.appendChild(svgEl("path", { class: c.uncertain ? "link uncertain" : "link", d }));
     });
   });
 

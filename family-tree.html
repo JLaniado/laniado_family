@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Family Tree — The Laniado Family</title>
-<meta name="description" content="An interactive family tree of the Laniado family, from Shmuel Laniado HaRishon in 16th-century Aleppo to the family's branches in Israel, Brazil, Italy, and the United States.">
+<title>Family tree — The Laniado Family</title>
+<meta name="description" content="An interactive family tree of the Laniado family, from Shmuel HaRishon to the 20th century.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
@@ -18,11 +18,12 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="main-nav" id="site-nav" aria-label="Site">
       <a href="index.html">Home</a>
-      <a href="rabbis/index.html">Chief Rabbis</a>
+      <a href="rabbis/index.html">Rabbis</a>
       <a href="family-tree.html" class="active" aria-current="page">Family tree</a>
       <a href="anecdotes.html">Anecdotes</a>
       <a href="sifrei-kodesh.html">Sifrei Kodesh</a>
       <a href="diaspora.html">Diaspora</a>
+      <a href="places.html">Places</a>
       <a href="hospital.html">Laniado Hospital</a>
       <a href="records.html">Records</a>
       <a href="sources.html">Sources</a>
@@ -31,67 +32,54 @@
 </header>
 
 <main class="wide">
-  <p class="crumbs"><a href="index.html">Home</a> / Family tree</p>
+<p class="crumbs"><a href="index.html">Home</a> / Family tree</p>
 
   <h1 class="page-title">Family tree</h1>
   <div class="lede-block">
     <p>
-      This tree traces the Laniado family from <strong>Shmuel Laniado HaRishon</strong>, who fled
-      Spain around the 1492 expulsion, down through the eight generations of Chief Rabbis of
-      Aleppo, and onward through the branch that reached the Land of Israel and produced
-      <strong>Chacham David Ben Tzion Laniado</strong> — whose own children scattered to Israel,
-      Brazil, Italy, and the United States.
+      The tree runs from Shmuel HaRishon, an exile from Spain, through the chief rabbis of Aleppo and
+      the line that went up to Jerusalem. It continues through the Malchi Shuvah branch to the
+      children of Hacham Yitzchak, in Buenos Aires, New York and Mexico City, and of Chacham Dovid
+      Zion, in Israel and abroad.
     </p>
     <p>
-      <strong>Hover</strong> over any name for a short summary, or <strong>click</strong> a
-      highlighted name to open its full profile page. Several relationships in the earliest
-      generations are noted as uncertain in the sources themselves — this tree follows the family's
-      own account in <span class="heb" lang="he">כסא שלמה</span> and <span class="heb" lang="he">לקדושים אשר בארץ</span>.
+      Hover over a name for a summary, and click a name that says "Profile" to open its page. Dashed
+      lines mark links that the sources themselves are unsure of.
     </p>
   </div>
 
   <div class="tree-legend">
-    <span><span class="swatch founder"></span>Family founder</span>
+    <span><span class="swatch founder"></span>Ancestor from Spain</span>
     <span><span class="swatch chief"></span>Chief Rabbi of Aleppo</span>
     <span><span class="swatch other"></span>Other family member</span>
+    <span><span class="swatch dashed"></span>Uncertain link</span>
   </div>
 
   <div class="tree-wrap">
     <div id="tree-container"></div>
   </div>
+  <p class="note">The tree is wide. Scroll sideways inside the frame to see every branch.</p>
 
-  <p class="note">
-    Tip: this tree is wide — scroll horizontally within the frame above to see every branch.
-  </p>
-
-  <h2 class="section-title">A primary source</h2>
+  <h2 class="section-title">The family's own chart</h2>
   <div class="two-col">
     <div>
       <p>
-        The image at right is a genealogical chart from the family's own history,
-        <span class="heb" lang="he">לקדושים אשר בארץ</span> ("To the Holy Ones Who Are in the Land"),
-        compiled by Chacham David Ben Tzion Laniado. It traces the same succession shown in the
-        interactive tree above, in the family's own hand and numbering.
-      </p>
-      <p class="note">
-        Where this chart and the family's other written records differ slightly on names or
-        generations, this site follows the fuller prose account — noted on each profile page.
+        This handwritten chart, <span class="heb" lang="he">שושלת משפחת לניאדו</span>, comes from <em>LaKedoshim Asher
+        BaAretz</em>. It numbers the chief rabbis in its own way. Where it and the written history
+        differ, the tree above follows <em>Likutei HaMelitz</em>, and the profile pages explain the
+        disagreement.
       </p>
     </div>
     <figure class="plate">
-      <img src="assets/images/family-tree-manuscript.png" alt="Handwritten Hebrew genealogical chart of the Laniado family, from Lekedoshim Asher Ba'aretz">
-      <figcaption><span class="heb" lang="he">שושלת משפחת לניאדו</span>, the family's own chart, from Lekedoshim Asher Ba'aretz</figcaption>
+      <img src="assets/images/family-tree-manuscript.png" alt="Handwritten Hebrew genealogical chart of the Laniado family" width="1633" height="2273">
+      <figcaption><span class="heb" lang="he">שושלת משפחת לניאדו</span>, from <em>LaKedoshim Asher BaAretz</em></figcaption>
     </figure>
   </div>
-
+  <div id="tree-tooltip" class="tree-tooltip" role="status"></div>
 </main>
 
-<div id="tree-tooltip" class="tree-tooltip"></div>
-
 <footer class="site-footer">
-  <p>Genealogy compiled from <span class="heb" lang="he">כסא שלמה</span>, <span class="heb" lang="he">לקדושים אשר בארץ</span>
-  ("Aleppo, City of Scholars"), and family testimony. Corrections and additions from family
-  members are welcome as this site grows.</p>
+  <p>Genealogy from <em>Likutei HaMelitz</em>, <span class="heb" lang="he">לקדושים אשר בארץ</span> and family members.</p>
 </footer>
 
 <script src="assets/js/tree.js"></script>

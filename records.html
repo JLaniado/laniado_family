@@ -3,36 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Genealogical Records — The Laniado Family</title>
-<meta name="description" content="Additional documented members of the Laniado family, drawn from gravestone and archival records in Aleppo, Damascus, and Baghdad.">
+<title>Genealogical records — The Laniado Family</title>
+<meta name="description" content="Laniados known from gravestones in Aleppo, Damascus, Baghdad and Tel Aviv, with what each inscription says.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<style>
-  table.records { width: 100%; max-width: 768px; border-collapse: collapse; margin: 16px 0 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; }
-  table.records th, table.records td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--rule); }
-  table.records td { font-size: 16px; line-height: 24px; }
-  table.records td:nth-child(n+2) { font-family: var(--sans); font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  table.records th { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--ink-2); background: var(--paper-raised); white-space: nowrap; padding: 0; }
-  table.records th button { all: unset; display: block; width: 100%; box-sizing: border-box; padding: 12px 16px; cursor: pointer; }
-  table.records th button:hover { color: var(--ink); }
-  table.records th button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  table.records th .arrow { color: var(--ink-3); margin-left: 4px; }
-  table.records th.heb-col, table.records th.heb-col button { text-align: right; }
-  table.records tbody tr:last-child td { border-bottom: 0; }
-  table.records tbody tr:hover td { background: var(--paper); }
-  table.records td.heb { font-family: var(--hebrew); font-size: 18px; direction: rtl; text-align: right; color: var(--ink); }
-  .table-controls { margin: 32px 0 0; }
-  .table-controls label { display: block; font-family: var(--sans); font-size: 13px; color: var(--ink-2); margin-bottom: 8px; }
-  .table-controls input {
-    font-family: var(--sans); font-size: 15px; color: var(--ink);
-    height: 40px; padding: 0 12px;
-    background: var(--card); border: 1px solid var(--rule-strong); border-radius: 6px;
-    width: 100%; max-width: 320px;
-  }
-  .table-controls input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-</style>
 </head>
 <body>
 
@@ -42,11 +18,12 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="main-nav" id="site-nav" aria-label="Site">
       <a href="index.html">Home</a>
-      <a href="rabbis/index.html">Chief Rabbis</a>
+      <a href="rabbis/index.html">Rabbis</a>
       <a href="family-tree.html">Family tree</a>
       <a href="anecdotes.html">Anecdotes</a>
       <a href="sifrei-kodesh.html">Sifrei Kodesh</a>
       <a href="diaspora.html">Diaspora</a>
+      <a href="places.html">Places</a>
       <a href="hospital.html">Laniado Hospital</a>
       <a href="records.html" class="active" aria-current="page">Records</a>
       <a href="sources.html">Sources</a>
@@ -55,101 +32,98 @@
 </header>
 
 <main class="wide">
-  <p class="crumbs"><a href="index.html">Home</a> / Genealogical records</p>
+<p class="crumbs"><a href="index.html">Home</a> / Genealogical records</p>
 
   <h1 class="page-title">Genealogical records</h1>
   <div class="lede-block">
     <p>
-      Beyond the Chief Rabbis and the branches shown in the <a href="family-tree.html">family
-      tree</a>, family and archival sources document dozens more Laniados — named in sefarim,
-      letters, and above all in the gravestones Chacham David Ben Tzion Laniado copied down on his
-      trips back to Aleppo. For most of these individuals, only a name, a year of passing, and a
-      city survive. They are recorded here as raw genealogical data rather than narrative — a
-      starting point for family members researching their own line.
+      Beyond the rabbis on the <a href="family-tree.html">family tree</a>, many more Laniados are known,
+      almost all from gravestones that Chacham Dovid Zion Laniado copied in Aleppo and Damascus. Where
+      each fits in the family is not known. Each row gives a name, a year, a city, and what the
+      inscription or a contemporary says about him. The last column gives the entry number in
+      <em>LaKedoshim Asher BaAretz</em>.
     </p>
   </div>
 
   <div class="table-controls">
-    <label for="filter-input">Filter by name or city</label>
+    <label for="filter-input">Filter by name, city or note</label>
     <input type="search" id="filter-input" oninput="filterTable()">
   </div>
 
-  <div style="overflow-x:auto;">
-  <table class="records" id="records-table">
+  <div class="table-scroll">
+  <table class="data-table records" id="records-table">
     <thead>
       <tr>
-        <th class="heb-col"><button type="button" onclick="sortTable(0)">Name (Hebrew)<span class="arrow" aria-hidden="true">↕</span></button></th>
-        <th><button type="button" onclick="sortTable(1)">Year of passing<span class="arrow" aria-hidden="true">↕</span></button></th>
-        <th><button type="button" onclick="sortTable(2)">City<span class="arrow" aria-hidden="true">↕</span></button></th>
+        <th scope="col"><button type="button" onclick="sortTable(0)">Name<span class="arrow" aria-hidden="true">↕</span></button></th>
+        <th scope="col"><button type="button" onclick="sortTable(1)">Died<span class="arrow" aria-hidden="true">↕</span></button></th>
+        <th scope="col"><button type="button" onclick="sortTable(2)">City<span class="arrow" aria-hidden="true">↕</span></button></th>
+        <th scope="col">Notes</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td class="heb" lang="he">ר׳ ישעיה לניאדו</td><td>1722</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ עזרא אל-זגי׳ר לניאדו</td><td>1865</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ אברהם לניאדו</td><td>1872</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ ציון יצחק לניאדו</td><td>1875</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ אליהו לניאדו</td><td>1827</td><td>Damascus</td></tr>
-      <tr><td class="heb" lang="he">ר׳ אליהו לניאדו</td><td>1869</td><td>Damascus</td></tr>
-      <tr><td class="heb" lang="he">ר׳ אליהו לניאדו</td><td>1889</td><td>Damascus</td></tr>
-      <tr><td class="heb" lang="he">ר׳ אליהו לניאדו</td><td>1885</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ יעקב לניאדו</td><td>1889</td><td>Damascus</td></tr>
-      <tr><td class="heb" lang="he">ר׳ בכור רפאל לניאדו</td><td>1867</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ חיים משה לניאדו</td><td>1898</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ יהודה לניאדו</td><td>1902</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ יצחק לניאדו</td><td>1915</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ יוסף חיים לניאדו</td><td>1840</td><td>Damascus</td></tr>
-      <tr><td class="heb" lang="he">ר׳ עובדיה לניאדו</td><td>1909</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ שלמה לניאדו</td><td>1919</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ שלמה רפאל שמעון לניאדו</td><td>1947</td><td>Aleppo</td></tr>
-      <tr><td class="heb" lang="he">ר׳ שלמה משה לניאדו</td><td>1938</td><td>Baghdad</td></tr>
-      <tr><td class="heb" lang="he">ר׳ משה ״דיב״ לניאדו</td><td>1892</td><td>Aleppo</td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ ישעיה לניאדו</span><span class="book-en">Yeshayah</span></td><td class="num">1722</td><td>Aleppo</td><td>One of the sages and notables of the city. Died 3 Tammuz. <span class="entry">LaKedoshim 257</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1828</td><td>Damascus</td><td>Died 8 Elul. <span class="entry">LaKedoshim 243</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ יוסף חיים לניאדו</span><span class="book-en">Yosef Chayim</span></td><td class="num">1840</td><td>Damascus</td><td>A merchant and communal leader. Imprisoned in the Damascus blood libel and died a martyr, at about 80. <span class="entry">LaKedoshim 250</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ בכור רפאל לניאדו</span><span class="book-en">Bechor Refael</span></td><td class="num">1867</td><td>Aleppo</td><td>"Helps the poor from what comes to his hand." Perhaps the father of the brothers Ovadyah and Shlomo below. <span class="entry">LaKedoshim 245</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ עזרא אל-זגי׳ר לניאדו</span><span class="book-en">Ezra al-Zagir</span></td><td class="num">1868</td><td>Aleppo</td><td>Known from a eulogy delivered on 23 Cheshvan, parashat Toldot. <span class="entry">LaKedoshim 263</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1869</td><td>Damascus</td><td>Died 4 Elul. <span class="entry">LaKedoshim 243</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ אברהם לניאדו</span><span class="book-en">Avraham</span></td><td class="num">1872</td><td>Aleppo</td><td>Signed with the rabbis of Aleppo on the approbation of <em>Hadar Ezer</em>. Died the first day of Pesach. <span class="entry">LaKedoshim 241</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1884</td><td>Aleppo</td><td>"A tzaddik like a date palm," died in his prime on 13 Cheshvan. <span class="entry">LaKedoshim 243</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ אליהו לניאדו</span><span class="book-en">Eliyahu</span></td><td class="num">1888</td><td>Damascus</td><td>A venerable rav; died Rosh Chodesh Cheshvan. <span class="entry">LaKedoshim 243</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ יעקב לניאדו</span><span class="book-en">Yaakov son of Eliyahu</span></td><td class="num">1889</td><td>Damascus</td><td>One of the sages of Damascus. Died 15 Adar. <span class="entry">LaKedoshim 251</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ חיים משה לניאדו</span><span class="book-en">Señor Chayim Moshe</span></td><td class="num">1898</td><td>Aleppo</td><td>Son-in-law of Rabbi Yitzchak Moshe Aboulafia, whose <em>Lev Nishbar</em> he helped to print. Year from the family document. <span class="entry">LaKedoshim 248</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ יהודה לניאדו</span><span class="book-en">Yehudah</span></td><td class="num">1902</td><td>Aleppo</td><td>A shochet and bodek known for his derashot on Tanach, which remained in manuscript. Died 19 Adar II. <span class="entry">LaKedoshim 249</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ עובדיה לניאדו</span><span class="book-en">Ovadyah</span></td><td class="num">1909</td><td>Aleppo</td><td>Founder and supporter of Aleppo's general Talmud Torah. Died 4 Shevat. <span class="entry">LaKedoshim 262</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ יצחק לניאדו</span><span class="book-en">Yitzchak son of Yehudah</span></td><td class="num">1916</td><td>Aleppo</td><td>Taught in the general Talmud Torah and the orphans' Talmud Torah. Died young, with no children, on 15 Shevat. <span class="entry">LaKedoshim 255</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ שלמה לניאדו</span><span class="book-en">Shlomo, brother of Ovadyah</span></td><td class="num">1918</td><td>Aleppo</td><td>"Humble like Hillel the Elder." Died during Chol HaMoed Sukkot. Their father was named Refael. <span class="entry">LaKedoshim 272</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ שלמה משה לניאדו</span><span class="book-en">Shlomo Moshe son of Sheikh Shaul</span></td><td class="num">1938</td><td>Baghdad</td><td>1868–1938. Perhaps the head of the Knesset Meir Eliyahu yeshiva. <span class="entry">LaKedoshim 269</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ ציון יצחק לניאדו</span><span class="book-en">Tzion Yitzchak son of Avraham</span></td><td class="num">1947</td><td>Aleppo</td><td>One of the great rabbis of the family in the last generation; wrote for <em>HaMe'asef</em> as a young man. Died in Cheshvan. <span class="entry">LaKedoshim 264</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ שלמה רפאל שמעון לניאדו</span><span class="book-en">Shlomo Refael Shimon</span></td><td class="num">1947</td><td>Tel Aviv</td><td>A bridegroom of eighteen, who died at the time of his wedding. <span class="entry">LaKedoshim 273</span></td></tr>
+      <tr><td class="heb-cell"><span class="heb" lang="he">ר׳ משה ״דיב״ לניאדו</span><span class="book-en">Moshe “Dib” son of Shaul</span></td><td class="num">1968</td><td>Tel Aviv</td><td>Born in Aleppo in 1892 and blind from the age of five, he knew the Talmud and more than a thousand piyutim by heart. He restored the Beit Nasi synagogue after it was burned in 1948. <span class="entry">LaKedoshim 261</span></td></tr>
     </tbody>
   </table>
   </div>
+  <p class="note">Select a column header to sort.</p>
 
-  <p class="note">
-    These are documented as brothers, sons, or grandchildren of the rabbis profiled elsewhere on
-    this site, quoted in sefarim and letters — but without further biographical detail preserved
-    beyond their year of passing and city. Select a column header to sort.
-  </p>
-
-  <div class="placeholder-note">
-    Recognize a name here, or have a date, city, or relationship to add? See
-    <a href="sources.html">Sources and corrections</a>.
+  <div class="source-note">
+    This table first came from the family document. <em>Likutei HaMelitz</em> corrects several rows:
+    <ul>
+      <li>Ezra al-Zagir died in 1868, not 1865.</li>
+      <li>Tzion Yitzchak died in 1947, not 1875.</li>
+      <li>Two of the Eliyahus died in 1828 and 1884, not 1827 and 1885; another in 1888, not 1889.</li>
+      <li>Yitzchak son of Yehudah died in 1916, not 1915.</li>
+      <li>Shlomo, brother of Ovadyah, died in 1918, not 1919.</li>
+      <li>Shlomo Refael Shimon died in Tel Aviv, not Aleppo.</li>
+      <li>Moshe "Dib" was born in 1892 and died in Tel Aviv in 1968.</li>
+    </ul>
+    Recognize a name here? See <a href="sources.html">Sources</a>.
   </div>
 
+  <script>
+    let sortState = {};
+    function sortTable(col) {
+      const tbody = document.getElementById('records-table').tBodies[0];
+      const rows = Array.from(tbody.rows);
+      const asc = !sortState[col]; sortState = {}; sortState[col] = asc;
+      rows.sort((a, b) => {
+        let x = a.cells[col].innerText.trim(), y = b.cells[col].innerText.trim();
+        if (col === 1) return asc ? parseInt(x, 10) - parseInt(y, 10) : parseInt(y, 10) - parseInt(x, 10);
+        return asc ? x.localeCompare(y, 'he') : y.localeCompare(x, 'he');
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    }
+    function filterTable() {
+      const q = document.getElementById('filter-input').value.trim().toLowerCase();
+      document.querySelectorAll('#records-table tbody tr').forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+  </script>
 </main>
 
 <footer class="site-footer">
-  <p>Source: gravestone records and family letters compiled by Chacham David Ben Tzion Laniado in <span class="heb" lang="he">לקדושים אשר בארץ</span>.</p>
+  <p>Source: <em>Likutei HaMelitz</em>, pp. 152–156, drawing on <em>LaKedoshim Asher BaAretz</em>.</p>
 </footer>
-
-<script>
-  let sortState = {};
-  function sortTable(col) {
-    const table = document.getElementById('records-table');
-    const tbody = table.tBodies[0];
-    const rows = Array.from(tbody.rows);
-    const asc = !(sortState[col]);
-    sortState = {};
-    sortState[col] = asc;
-    rows.sort((a, b) => {
-      let x = a.cells[col].innerText.trim();
-      let y = b.cells[col].innerText.trim();
-      if (col === 1) { x = parseInt(x, 10); y = parseInt(y, 10); return asc ? x - y : y - x; }
-      return asc ? x.localeCompare(y, 'he') : y.localeCompare(x, 'he');
-    });
-    rows.forEach(r => tbody.appendChild(r));
-  }
-  function filterTable() {
-    const q = document.getElementById('filter-input').value.trim().toLowerCase();
-    const rows = document.querySelectorAll('#records-table tbody tr');
-    rows.forEach(row => {
-      const text = row.innerText.toLowerCase();
-      row.style.display = text.includes(q) ? '' : 'none';
-    });
-  }
-</script>
 
 <script src="assets/js/site.js" defer></script>
 </body>
