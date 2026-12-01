@@ -85,6 +85,12 @@ kids("y4", [(n, "Child of Avraham Kamel Laniado.") for n in
 find("y3")[0]["en"] = "Jacobo Laniado"
 find("y3")[0]["title"] = "Yaakov David · Mexico City"
 
+# --- people whose stories are told inside another profile
+for nid, page in (("moshe-son-in-law", "sons-in-law"), ("levi", "shlomo-hazakein"), ("shmuel-muvhak", "shlomo-hazakein"),
+                  ("yitzchak-g3", "shlomo-hazakein"), ("eliyahu-mekubal", "ovadyah"), ("shmuel-g7", "ovadyah"),
+                  ("shlomo-sm", "shulchan-hamelech"), ("eliyahu-sm", "shulchan-hamelech"), ("yitzchak-g0", "avraham-hadarshan")):
+    find(nid)[0]["link"] = f"rabbis/{page}.html"
+
 # --- branches, generations, clean titles --------------------------------------------
 def set_branch(n, b):
     n["branch"] = b

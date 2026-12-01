@@ -20,6 +20,7 @@ NAV = [
     ("diaspora.html", "Diaspora", "diaspora", "תפוצות", "Where the family settled in the 20th century", "yitzchak-family.jpg", True),
     ("hospital.html", "Laniado Hospital", "hospital", "בית החולים לניאדו", "The hospital in Netanya and the Laniados who funded it", "", False),
     ("records.html", "Records", "records", "רשומות", "Nineteen more Laniados, known from their gravestones", "nekudos-hakesef.jpg", False),
+    ("names.html", "Name index", "names", "מפתח שמות", "Every person on the site, A to Z, as in the book's index", "vayizra-yitzchak.jpg", False),
     ("sources.html", "Sources", "sources", "מקורות", "What the site is built from, and what is still missing", "shulchan-hamelech.jpg", False),
 ]
 PREVIEW_CAP = {
@@ -31,6 +32,7 @@ PREVIEW_CAP = {
     "yitzchak-family.jpg": "Hacham Yitzchak's family, about 1914",
     "nekudos-hakesef.jpg": "Nekudos HaKesef, Venice 1618–19",
     "shulchan-hamelech.jpg": "Shulchan HaMelech, Aleppo 1922–23",
+    "vayizra-yitzchak.jpg": "Vayizra Yitzchak, Aleppo 1927–28",
 }
 
 HEB_GEN = {1: "א׳", 2: "ב׳", 3: "ג׳", 4: "ד׳", 5: "ה׳", 6: "ו׳", 7: "ז׳", 8: "ח׳",
@@ -189,6 +191,9 @@ for _n in FAM.NODES.values():
     if _n.get("link", "").startswith("rabbis/"):
         SLUG_NODE.setdefault(_n["link"][7:-5], _n["id"])
 SLUG_NODE["shulchan-hamelech"] = "shulchan-hamelech"
+SLUG_NODE["ovadyah"] = "ovadyah"
+SLUG_NODE["shlomo-hazakein"] = "shlomo-hazaken"
+SLUG_NODE["avraham-hadarshan"] = "avraham-hadarshan"
 SLUG_NODE["sons-in-law"] = "avraham-magen"
 
 
@@ -197,10 +202,30 @@ def _gen_tag(n):
     return "Ancestor" if g < 1 else f"Generation {g}"
 
 
-def spine_html(slug):
+def _toc(body):
+    """Give the profile's section headings ids and return them for the spine."""
+    items, seen = [], set()
+    def add(m):
+        cls, inner = m.group(1), m.group(2)
+        txt = re.sub(r"<[^>]+>", "", inner)
+        sid = re.sub(r"[^a-z0-9]+", "-", txt.lower().replace("'", "").replace("’", "")).strip("-")[:40] or "s"
+        while sid in seen:
+            sid += "-2"
+        seen.add(sid)
+        items.append((sid, txt))
+        return f'<h2 class="{cls}" id="{sid}">{inner}</h2>'
+    body = re.sub(r'<h2 class="(sub-title[^"]*)">(.+?)</h2>', add, body)
+    return body, items
+
+
+def spine_html(slug, toc=()):
     nid = SLUG_NODE.get(slug)
+    here = ""
+    if len(toc) >= 3:
+        here = ('<h2 style="margin-top:22px">On this page</h2><ol class="here">'
+                + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in toc) + "</ol>")
     if not nid:
-        return ""
+        return f'<aside class="spine" aria-label="On this page">{here}</aside>' if here else ""
     me = FAM.NODES[nid]
     chain = FAM.lineage(nid)
     rows = []
@@ -238,6 +263,7 @@ def spine_html(slug):
     <ol>{"".join(rows)}</ol>
     {kid_block}
     <a class="tree-link" href="../family-tree.html#{nid}">See in the family tree →</a>
+    {here}
   </aside>"""
 
 
@@ -256,10 +282,11 @@ def bio(slug, title, folio_html, heb_name, en_name, dates_role, body, sources,
         bl = FAM.BRANCHES[branch]["en"]
         chips = (f'<div class="chips"><a class="chip b-{branch}" href="../family-tree.html#{nid}"><i></i>{bl} · see in the tree</a>'
                  f'<a class="chip" href="index.html">All the rabbis</a></div>')
+    body, toc = _toc(heb(body))
     content = f"""
   <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">{crumb}</a> / {title}</p>
   <div class="bio-layout">
-  {spine_html(slug)}
+  {spine_html(slug, toc)}
   <article class="bio-article">
   <div class="bio-header b-{branch}">
     {folio_html}

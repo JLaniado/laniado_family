@@ -5,7 +5,7 @@ import family as FAM
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pages = ["index.html", "family-tree.html", "anecdotes.html", "sifrei-kodesh.html", "diaspora.html", "places.html",
-         "hospital.html", "records.html", "sources.html"] + sorted("rabbis/" + f for f in os.listdir(ROOT + "/rabbis") if f.endswith(".html"))
+         "hospital.html", "records.html", "names.html", "sources.html"] + sorted("rabbis/" + f for f in os.listdir(ROOT + "/rabbis") if f.endswith(".html"))
 strip = lambda s: H.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 out, seen = [], set()
 

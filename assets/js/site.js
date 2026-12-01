@@ -306,6 +306,14 @@
     if (he) he.style.viewTransitionName = "person";
   });
 
+  /* -------------------------------------------- on-this-page highlight */
+  document.addEventListener("DOMContentLoaded", () => {
+    const links = $$(".spine ol.here a");
+    if (!links.length || !window.Laniado.spy) return;
+    const heads = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+    window.Laniado.spy(heads, (h) => links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + h.id)));
+  });
+
   /* --------------------------------------------------------- scrollspy */
   window.Laniado.spy = function (targets, onChange, opts = {}) {
     let current = null;

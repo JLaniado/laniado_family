@@ -22,11 +22,14 @@ bio("ovadyah", "Ovadyah Laniado",
     to settle in the Land of Israel but never did. That was left to his son. He died in Aleppo in the
     autumn of 1817.
   </p>
-  <blockquote class="pull-quote">
-    "Call for the wailing women, with the sound of weeping and abundant tears, over a man of stature,
-    of a stock of great lineage… a pious man, fearing Hashem, serving Hashem."
-    — from his gravestone
-  </blockquote>
+  <div class="epitaph">
+    <p class="ep-k">His gravestone, Aleppo</p>
+    <p class="ep-en">Call for the wailing women, with the sound of weeping and abundant tears, over a man
+    of stature, of a stock of great lineage from its roots, wise, discerning and upright… a pious man,
+    fearing Hashem, serving Hashem, the complete and all-encompassing sage, the honored R. Ovadyah
+    Laniado. His soul went to rest on 2 Marcheshvan, in the year 5578 from the creation of the
+    world.</p>
+  </div>
 
   <div class="source-note">
     The family document said he was a dayan "in the Land of Israel." The Hebrew it drew on,
@@ -55,15 +58,31 @@ bio("avraham-hamechaven", "Avraham Laniado “HaMechaven”",
     In Jerusalem he joined <strong>Beit El</strong>, the yeshiva of the Kabbalists. It was founded by
     Rabbi Gedaliah Chayon and later shaped by the Rashash, whose siddur sets out the prayers with
     their <em>kavanot</em>. Those who prayed with these intentions were called <em>mechavnim</em>,
-    hence his title. He signed approbations with the rabbis of Aleppo, among them one for
-    <em>Hadar Ezer</em>. He also signed a public appeal for the widow Mercada.
+    hence his title. Before he left Aleppo he signed with its rabbis an approbation for <em>Hadar
+    Ezer</em> by Rabbi Yitzchak son of Yosef Sarim, and a public appeal, "Strengthen the weak hands,"
+    asking communities abroad to support the Rabbanit Mercada. Her husband, Rabbi Eliyahu Paridis, had
+    died in Jerusalem at forty, leaving her and their children with nothing, and she would not take
+    charity.
+  </p>
+  <p>
+    Beit El was the first of Jerusalem's houses of prayer with <em>kavanot</em>, and others grew from
+    it: Rechovot HaNahar, founded by Kabbalists who had also come from Aleppo; Oz VeHadar, inside the
+    Porat Yosef yeshiva; and Shaar HaShamayim. When Jerusalem spread beyond the walls, Rabbi Ovadyah
+    Hadaya founded a new Beit El on Rashi Street, where Kabbalah was still studied when the family
+    history was written, under his son Rabbi Shalom Hadaya.
   </p>
 
   <h2 class="sub-title">A grave dug in his lifetime</h2>
   <p>
-    He bought his own burial plot on the Mount of Olives and engraved it himself: "My grave, which I
-    have dug for myself in my lifetime… I am the servant of Hashem, Avraham Laniado, from Aram Tzova."
-    After 1948, the Jordanian government uprooted many gravestones on the Mount of Olives for roads
+    He bought his own burial plot on the Mount of Olives and engraved the marker himself.
+  </p>
+  <div class="epitaph">
+    <p class="ep-k">The stone he set on his own grave, Mount of Olives</p>
+    <p class="ep-en">My grave, which I have dug for myself in my lifetime, for length of days and years.
+    I am the servant of Hashem, Avraham Laniado, from Aram Tzova.</p>
+  </div>
+  <p>
+    The stone was so small that his descendants ringed it with stones. After 1948, the Jordanian government uprooted many gravestones on the Mount of Olives for roads
     and steps. His inscription survives only because Chacham Dovid Zion Laniado had copied the
     cemetery's stones into <em>LaKedoshim Asher BaAretz</em>. He died on 7 Adar 5642 (1882), leaving an
     only son, <a href="meir-hasofer.html">Rabbi Meir</a>.
@@ -93,14 +112,32 @@ bio("meir-hasofer", "Meir Laniado “HaSofer”",
     <em>melitzah</em>, which is why the modern history built on his manuscript is called <em>Likutei
     HaMelitz</em>. He collected charity, and worked with his own strength and means to supply the poor,
     above all for Purim and Pesach. On 15 Teves 5626 (1865–66) he married Dinah, daughter of Rabbi Shlomo Harari-Raful.
+    In his genealogy he signs himself, after the verse "the pen of a ready scribe": "Tenth generation:
+    I who write with the pen, the scribe Meir, S.T.," the initials of <em>Sephardi tahor</em>, a pure
+    Sephardi. The many forms of legal documents he copied into his notebook show the same love of the
+    well-made phrase.
   </p>
   <p>
     At his father's urging he went up to the Land of Israel. In Jerusalem he lived first near the
     Shechem Gate, then in the new Bukharan quarter, where he joined Rechovot HaNahar,
-    the yeshiva of the Kabbalists. In 1904 he eulogized Rabbi Shlomo Tzafad'yah of Aleppo. In 1907 he
-    signed, with the rabbis of Aleppo living in Jerusalem, an agreement against desecrating Shabbat
-    and eating non-kosher meat, at the initiative of Rabbi Yaakov Shaul Dweck HaKohen. He suffered
-    illness for most of his life, and died on Chol HaMoed Pesach 5671 (1911).
+    the yeshiva of the Kabbalists. He gave an approbation to Rabbi M. Even Tzur's <em>Me'aras Sedeh
+    HaMachpelah</em>.
+  </p>
+  <p>
+    At the end of Av 1904 word reached Jerusalem that Rabbi Shlomo Tzafad'yah, teacher of Torah, head
+    of a yeshiva and deputy to the Chacham Bashi of Aleppo, had died past the age of eighty in the
+    village of Tedef and been buried there beside Rabbi Michael Ashkenazi. Rabbi Meir eulogized him
+    before a large crowd: "How bitter is the news that has come, that the Ark of God has been taken."
+    At twenty-seven, he recalled, Rabbi Shlomo had prayed with Aleppo's congregation of Chasidim
+    beside "the early ones who were like angels," the Kabbalists Rabbi Eliyahu Mishan and Rabbi Nissim
+    Harari-Raful.
+  </p>
+  <p>
+    On 5 Shevat 1907 he signed, with "the great rabbis of Aram Tzova who dwell in the holy city," an
+    agreement "to build a fence and stand in the breach" against desecrating Shabbat and eating
+    non-kosher meat: whoever did so was "to be separated entirely from the congregation of Israel."
+    It was the initiative of his in-law Rabbi Yaakov Shaul Dweck HaKohen. Rabbi Meir suffered severe
+    illness for most of his life, and died on 17 Nisan 5671 (1911), during Chol HaMoed Pesach.
   </p>
 
   <h2 class="sub-title">The genealogy he wrote</h2>
@@ -124,17 +161,45 @@ bio("meir-hasofer", "Meir Laniado “HaSofer”",
     <li>"My precious sons, the four who are stately in their walk": Avraham, <a href="refael-shlomo-porat-yosef.html">Refael Shlomo</a>, Ovadyah and Dovid</li>
   </ol>
   <p>
-    He closed with the Talmud's promise that when three generations in a row are Torah scholars, the
-    Torah never leaves their descendants. His only known daughter married Rabbi Moshe Dweck HaKohen, a
+    The manuscript is dated 11 Shevat 5662 (1902), and calls the Ba'al HaKelim "the first to come
+    from the expulsion from Spain to Aram Tzova, some four hundred and twelve years ago." In his letter
+    of thanks Rabbi Meir closed with the Talmud's promise that when three generations in a row are
+    Torah scholars, the Torah never leaves their descendants. He read Yaakov's words to Yosef in that
+    light: "I had not thought to see your face, and behold, God has shown me your offspring as well."
+    Yaakov's joy, he wrote, was that three generations had seen one another, so the Torah he had
+    handed down would not be forgotten. And "see children of your children; peace upon Israel": where
+    the crown passes from father to son, there are no quarrels over the appointment of judges.
+  </p>
+  <p class="note">The handwritten genealogy itself is lost. It survives in the copy printed at the head of
+    <em>Degel Machaneh Efraim</em>, and in the photocopy on which <em>Likutei HaMelitz</em> is built.</p>
+
+  <h2 class="sub-title">His family</h2>
+  <p> His only known daughter married Rabbi Moshe Dweck HaKohen, a
     physician who treated the poor for free. He was the eldest son of Chacham Yaakov Shaul Dweck
     HaKohen, chief rabbi of Aleppo, and he died about three months after Rabbi Meir. This is probably
     how Rabbi Meir's manuscript ended up stamped with the Dweck name. A grandson assumed it was his
     paternal grandfather's, and only later was it recognized as Rabbi Meir's.
   </p>
   <p>
-    His student Rabbi Yitzchak Laniado eulogized him: "he was to me as a rav who guides his disciple…
-    as a father who loves his son… as a brother who strengthens his brother's heart."
+    Chacham Yaakov Dweck mourned his son in his book <em>Derech Emunah</em>: "My son, O my cherished
+    and precious son, how shall I find rest after you?… one who healed the unfortunate for nothing,
+    who did abundant kindnesses to every person." The same book keeps two of the young man's
+    explanations of verses. His gravestone calls him "the skilled physician, the sweet singer of
+    Israel… pursuer of charity and kindness."
   </p>
+  <p>
+    His student <a href="yitzchak-vayizra-yitzchak.html">Hacham Yitzchak Laniado</a> eulogized him in
+    <em>Vayizra Yitzchak</em>: "he was to me as a rav who guides his disciple… as a father who loves his
+    son… as a brother who strengthens his brother's heart." He took comfort in Rabbi Meir's son Refael
+    Shlomo: "the branches that you raised resemble the roots… since his offspring is alive, he too is
+    alive, for his lips move in the grave through the Torah of his son and his disciples."
+  </p>
+  <div class="epitaph">
+    <p class="ep-k">His gravestone, Jerusalem</p>
+    <p class="ep-en">Burial place of the wondrous Rav, who sought the good of his people, who engaged in
+    Torah and in acts of kindness, son of holy ones, the honored R. Meir Laniado, may he rest in Eden.
+    The seventeenth day of Nisan, in the year 5671.</p>
+  </div>
 """, "pp. 107–118",
     prev=("avraham-hamechaven.html", "Avraham HaMechaven"),
     nxt=("refael-shlomo-porat-yosef.html", "Refael Shlomo of Porat Yosef"))
@@ -147,8 +212,13 @@ bio("refael-shlomo-porat-yosef", "Refael Shlomo Laniado of Porat Yosef",
     """
   <p>
     Rabbi Refael Shlomo, second son of Rabbi Meir, was born in Aleppo in 1875–76. He studied with
-    Rabbi Yosef Yedid HaLevi and Rabbi Ezra Chamui. Rabbi Yosef Yedid recalled him at fourteen,
-    learning Talmud through the night with his study partner and rising at midnight all winter. He
+    Rabbi Yosef Yedid HaLevi and Rabbi Ezra Chamui, both heads of Aleppo's beit din. In his eulogy
+    Rabbi Yosef Yedid recalled him at fourteen: "his hand never moved from my hand." Many nights he
+    studied Talmud from dusk to dawn with his partner, Rabbi Atzlan Adif. When the two kept the
+    <em>tikkun</em> of study for sins of <em>kares</em> they did not sleep by day either, and all winter
+    they rose at midnight to learn. "Although he was the fruit of a goodly tree, with beautiful eyes
+    and goodly to look upon, he merited to become a great sage who arrived at the truth through
+    straight analysis." He
     was one of the founders of the <em>Tzedakah uMarpe</em> society in Aleppo, which cared for the
     sick poor and in time built a hospital. When its funds ran out he covered the costs himself,
     though he was not well off. At his parents' instruction he went up to Jerusalem in 1899–1900. He
@@ -158,9 +228,11 @@ bio("refael-shlomo-porat-yosef", "Refael Shlomo Laniado of Porat Yosef",
   <h2 class="sub-title">Ohel Moed and Porat Yosef</h2>
   <p>
     Rabbi Eliyahu Bechor Chazan, formerly av beit din of Alexandria, and Rabbi Ezra Harari-Raful
-    founded <strong>Ohel Moed</strong>, a yeshiva for young married scholars, and called Rabbi Refael
-    Shlomo to head it. It met upstairs in the Chagi Adoniyahu synagogue in the Bukharan quarter. The
-    Rishon LeTzion Rabbi Nachman Batito and Rabbi Yosef Chayim Sonnenfeld visited and praised it. It
+    founded <strong>Ohel Moed</strong>, to raise young married scholars "complete in Torah and in
+    character," and called Rabbi Refael Shlomo to head it. Its students came from all the lands of the
+    East, most of them from Aleppo. It met upstairs in the Chagi Adoniyahu synagogue in the Bukharan
+    quarter. The Rishon LeTzion Rabbi Nachman Batito, Rabbi Yosef Chayim Sonnenfeld and Rabbi Chayim
+    Berlin, son of the Netziv, visited and praised it. It
     was supported by wealthy Bukharan families, among them Yehudayoff, Tzufioff, Musayoff, Davidoff,
     Aminoff and Simchayoff. When the First World War broke out in 1914, those Russian subjects could
     no longer come, and the yeshiva closed. The Turkish draft threatened him too. After efforts by the
@@ -175,24 +247,52 @@ bio("refael-shlomo-porat-yosef", "Refael Shlomo Laniado of Porat Yosef",
     Rabbi Avraham Ades, and the Harari-Raful brothers. Between terms, for six years, he studied
     Kabbalah with Rabbi Avraham Ades.
   </p>
+  <p>
+    He received everyone with a pleasant face, and drew his students to Torah "with the sweetness of
+    his lips." The history says being near him raised a person up. He studied mostly the plain meaning
+    of the Talmud and its commentators, but he already knew Kabbalah when his father died, and Hacham
+    Yitzchak's eulogy praises him as master "of the hidden and the revealed."
+  </p>
   <blockquote class="pull-quote">
-    "In the place where we find his greatness, there we find his humility."
+    "He was crowned with humility, and in the place where we find his greatness, there we find his
+    humility; and he conducted himself with his students with great humility and with love, and this is
+    something out of the ordinary!"
     — Rabbi Ezra Attia, in his eulogy
   </blockquote>
   <p>
     When his elder son left for abroad, he wrote in his notebook: "My son, with all your acquiring,
     acquire wisdom, and be humble of spirit." He sat on the Assembly of Representatives of the Jews of
-    the Land of Israel, the Jerusalem Community Council and the council of the Sephardi community. His
-    novellae were printed as <em>Chayei Shlomo</em> and <em>Ateres Shlomo</em>. One of his rulings on
-    an <em>agunah</em> appeared in <em>Din uMishpat</em>. He married Zinbul, daughter of Rabbi Avraham
-    Abadi, and they had two sons, <a href="meir-and-avraham.html">Meir and Avraham</a>.
+    the Land of Israel, the internal parliament set up after the British conquest, and on the Jerusalem
+    Community Council and the council of the Sephardi community.
+  </p>
+  <ul class="works-list">
+    <li>[[חיי שלמה]] (<em>Chayei Shlomo</em>), Torah novellae printed at the end of <em>MeChalav HaAretz</em></li>
+    <li>A ruling on an <em>agunah</em>, in the booklet <em>Din uMishpat</em></li>
+    <li>Novellae, derashot and notes in <em>HaMe'asef</em>, edited by Rabbi Ben Tzion Quenca</li>
+    <li>[[עטרת שלמה]] (<em>Ateres Shlomo</em>), found among the papers of Rabbi Ezra Attia and printed with his <em>Aleh Ezra</em>: novellae on the Talmud, derashot and eulogies, including the one for his own father</li>
+  </ul>
+  <p>
+    He married Zinbul, daughter of Rabbi Avraham Abadi, "humble like Hillel," whose father Rabbi
+    Mordechai Abadi wrote <em>Maayan Ganim</em>, <em>Maayan Mayim</em> (in the language of the Zohar),
+    <em>Melitz Naim</em>, <em>Vikuach Naim</em> and <em>Chen Mordechai</em>. They had two sons,
+    <a href="meir-and-avraham.html">Meir and Avraham</a>.
   </p>
   <p>
     He fell ill suddenly, and died on 15 Shevat 5685 (1925), at forty-nine. "On Thursday he was
     learning in the yeshiva and fighting the battle of Torah," Rabbi Ezra Attia said, "and on Shabbat
-    the doctors gave up hope." Rabbi Avraham Ades sensed the illness and the death before the news
-    came; that story is on the <a href="../anecdotes.html">anecdotes page</a>.
+    the doctors gave up hope." Rabbi Yosef Yedid HaLevi eulogized him too, in his <em>Yemei Yosef</em>.
+    Rabbi Avraham Ades sensed the illness and the death before the news came; that story is on the
+    <a href="../anecdotes.html#s-the-forgotten-name">anecdotes page</a>. His sons engraved his stone.
   </p>
+  <div class="epitaph">
+    <p class="ep-k">His gravestone, Jerusalem · from his sons Meir and Avraham</p>
+    <p class="ep-en">For many years you taught Torah, and you raised up students by the hundreds. By the
+    sweat of your brow you ate your bread, and of your money you gave to the poor. Exceedingly,
+    exceedingly humble of spirit you were, and you held the lives of others dearer than your own…
+    Your good name went before you, and your character traits were more precious than fine gold.
+    Suddenly you were called on high, and you were taken from us. Your body lies in the earth, and
+    your spirit hovers over us.</p>
+  </div>
 
   <div class="source-note">
     The family document dated the opening of Porat Yosef to 1922, and said Ohel Moed's building was
@@ -250,9 +350,12 @@ bio("meir-and-avraham", "Meir and Avraham Laniado",
   </p>
   <p>
     When the Chief Rabbinate of the new state was being formed, he urged Rabbi Yitzchak Nissim to
-    stand. Rabbi Nissim answered that had Meir only cared for his outward appearance as well, he
-    himself would have been fit for the seat of Rishon LeTzion. Meir took it as a rebuke and went back
-    to Torah study, and he was grateful for it ever after.
+    stand. Rabbi Nissim answered: "Believe me, more than once I have thought of you and said: had you
+    only taken care of your outward appearance as well, it would then have been fitting for you to sit
+    on the chair of the Rishon LeTzion." Meir wrote to his uncle, his mother's brother Rabbi Shaul
+    Mutlob Abadi, the greatest of the sages of Syria in that generation: "I am not worthy of such
+    esteem… I see them as words of reproof meant to spur me to return to Torah study." He went back to
+    learning, and was grateful to Rabbi Nissim ever after.
   </p>
 """, "pp. 128–130",
     prev=("refael-shlomo-porat-yosef.html", "Refael Shlomo of Porat Yosef"))
@@ -266,45 +369,91 @@ bio("sons-in-law", "The sons-in-law of the Ba'al HaKelim",
     """
   <h2 class="sub-title" style="margin-top:0;">Rabbi Avraham son of Rabbi Yitzchak, “Magen Avraham”</h2>
   <p>
-    The Ba'al HaKelim's brother Yitzchak had a son, Avraham, who married his cousin, the Ba'al
-    HaKelim's daughter. That made Rabbi Shmuel both his uncle and his father-in-law. He grew up in
-    Tzefat "among the sages… companions hearkening to the voice" of the Beit Yosef. After his father
-    died there, he "fulfilled the Torah out of poverty in Tzefat" and taught students for his bread.
-    His father-in-law brought him to Aleppo, supported him, quoted his explanations in his own books,
-    and sent him to Venice to see the books through the press. Rabbi Chayim Vital records a dream in
-    which he stood in the great synagogue of Tzefat with the Beit Yosef "and R. Avraham Lando." The
-    history reads the name as Laniado with a letter dropped.
+    The Ba'al HaKelim's brother Yitzchak, "the outstanding Rav," had a son, Avraham, who married his
+    cousin, the Ba'al HaKelim's daughter. That made Rabbi Shmuel both his uncle and his
+    father-in-law. He grew up in Tzefat and studied in the Beit Yosef's yeshiva: "All my days I grew
+    up among the sages, companions hearkening to the voice of the great luminary… our teacher the
+    Rav, R. Yosef Karo." After his father died there, he "fulfilled the Torah out of poverty in
+    Tzefat" and taught students for his bread.
   </p>
+  <p>
+    Perhaps because he was so poor, his father-in-law called him to Aleppo. "Had Hashem not been with
+    me on my arrival in Aram Tzova," he wrote, "to provide me with a helper, my own bone and flesh…
+    who extended kindness to Avraham and sustained me with grain, bread and food." Rabbi Shmuel
+    supported him, quoted his explanations in his own books ("and my son-in-law, the Rav Avraham,
+    explained…"), and sent him to Venice to see the books through the press.
+  </p>
+  <p>
+    He may have stayed in Tzefat for a time after the Beit Yosef died. Rabbi Chayim Vital records in
+    his <em>Sefer HaChezyonos</em> a dream, dreamt in quarantine at Ein Zeisim, in which he stood in the
+    great synagogue of Tzefat with the Beit Yosef "and R. Avraham Lando, the appointed official." They
+    had come to ask him to repair the soul of the late Rabbi Yitzchak Amigo. The history reads the name
+    as Laniado with a letter dropped.
+  </p>
+
+  <h3 class="sub-title">His books</h3>
   <ul class="works-list">
-    <li>[[מגן אברהם]] (<em>Magen Avraham</em>), seventeen derashot. Venice, 5363 (1602–03), in the house of Daniel Zanetti</li>
-    <li>He then proofread <em>Keli Yakar</em> at the press of Zuan di Gara, Elul 1603, and wrote its introduction</li>
-    <li>[[נקודות הכסף]] (<em>Nekudos HaKesef</em>), on Shir HaShirim, part of his larger <em>Toras Chesed</em>. Printed in Venice in 5379 (1618–19) by his son-in-law Rabbi Moshe Laniado, "a son of martyrs," with an Italian translation of the Targum</li>
+    <li>[[מגן אברהם]] (<em>Magen Avraham</em>), seventeen derashot, written in 5363 (1602–03). The title page gives the number as a sign, "<em>b'tov</em> shall the author's name be remembered," since <em>b'tov</em> adds up to seventeen. Venice, in the house of Daniel Zanetti, proofread by Rabbi Yitzchak Gershon</li>
+    <li>That Elul he proofread his father-in-law's <em>Keli Yakar</em> at another press, Zuan di Gara's, and wrote its introduction</li>
+    <li>[[נקודות הכסף]] (<em>Nekudos HaKesef</em>), on Shir HaShirim, a small part of his larger <em>Toras Chesed</em>. Printed sixteen years later by his son-in-law</li>
+    <li>[[תורת חסד]] (<em>Toras Chesed</em>), derashot and explanations on the Torah, the Megillot, the haftarot and books of the Writings. Mostly lost</li>
   </ul>
   <figure class="portrait float">
     <img src="../assets/images/nekudos-hakesef.jpg" alt="Engraved arch title page of Nekudos HaKesef, printed in Venice" width="640" height="916">
     <figcaption>Title page of <em>Nekudos HaKesef</em>, Venice, 1618–19</figcaption>
   </figure>
   <p>
-    <em>Toras Chesed</em> covered the Torah, the Megillot, the haftarot and books of the Writings. Its
-    manuscripts were kept in the Magen Gibborim study hall in Aleppo. According to Chacham Dovid Zion
-    Laniado, rioters later burned them. One volume of 220 leaves, in the author's own hand, survives in
-    the Benayahu collection. Its pages hold 69 lines each, crowded to save paper. The ink, plain and
-    homemade from gallnuts, shifts from light to dark on a single page.
+    In the introduction to <em>Nekudos HaKesef</em> he explains that he cannot print <em>Toras
+    Chesed</em> all at once. He meant to print the Five Megillot first, then the haftarot, then
+    Tehillim, Mishlei, Iyov and Daniel, which were read on certain Shabbatot. The manuscripts stayed in
+    the Magen Gibborim study hall in Aleppo. Chacham Dovid Zion Laniado writes that rioters burned
+    everything in Magen Gibborim and the other study halls. An old list of the manuscripts of Rabbi
+    Moshe Chamawi HaKohen of Aleppo names an <em>Ahavas Chesed</em> covering the whole Torah, the
+    haftarot and the Megillot, probably the same work.
+  </p>
+  <p>
+    One volume survives, in the Benayahu collection, in his own hand: leaves 368 to 590, from the
+    middle of <em>Shelach Lecha</em> to the end of the Torah. The first volume is lost. Meir Benayahu
+    describes pages 25 centimetres tall holding 69 lines each, "an economy carried to the utmost limit,"
+    which shows how short of money the author was, and plain ink he made himself from gallnuts, which
+    shifts from light to dark on a single page. In almost every verse he quotes his teacher's
+    <em>Keli Chemdah</em> and the Alshich's <em>Toras Moshe</em>, and argues with them. At the end he
+    thanks God for letting him finish, and hopes to write many more books, above all responsa. These
+    too seem to be lost.
   </p>
 
-  <h2 class="sub-title clear">Rabbi Mordechai son of Rabbi Yitzchak HaKohen Ashkenazi</h2>
+  <h2 class="sub-title clear">Rabbi Moshe Laniado, “a son of martyrs”</h2>
+  <p>
+    Rabbi Avraham's own son-in-law, Rabbi Moshe Laniado, was probably also a relative, though the
+    history cannot say how. The title page of <em>Nekudos HaKesef</em> calls him only "a son of
+    martyrs," without naming his father. He printed his father-in-law's commentary in Venice "by order
+    of the excellent and honored noblemen Pietro and Lorenzo Bragadin, in the house of Giovanni Caion,"
+    in the year <em>beshanah tovah</em>, "in a good year" (1618–19). He added the Targum, Rashi and an
+    Italian translation of the Targum, printed on separate leaves, so the book could sell in Italy and
+    cover its costs. He paid with money borrowed from Moshe Altaratz and other men of means, and hoped
+    to publish <em>Keli Paz</em> as well. It waited another forty years.
+  </p>
+
+  <h2 class="sub-title">Rabbi Mordechai son of Rabbi Yitzchak HaKohen Ashkenazi</h2>
   <p>
     The second son-in-law was born in Damascus and studied in Tzefat, mainly with Rabbi Yisrael di
-    Curiel. He then spent ten years at his father-in-law's table in Aleppo, "debating with him in the
-    battle of Torah… He was a father to me, and I a son to him." He wrote <em>Rosh Mor Deror</em>,
-    derashot on the weekly portions, printed in Venice in 5375 (1614–15). He also wrote <em>Siftei
-    Kohen</em>, on the plain and hidden meanings of the Torah, with gematrias.
+    Curiel, and then with his father-in-law. Marrying into the family, he wrote, was "to marry into
+    the family of the king, a king who by justice sustains Aram Tzova." He spent ten years at that
+    table: "In his shelter I lived, in his house, a meeting place for sages… debating with him in the
+    battle of Torah, not for one day or two but for ten years. He was a father to me, and I a son to
+    him." Rabbi Shmuel quotes him in <em>Keli Paz</em> as "my son-in-law HaRaMaH."
   </p>
+  <ul class="works-list">
+    <li>[[ראש מר דרור]] (<em>Rosh Mor Deror</em>), derashot on the weekly portions, printed in Venice by order of Pietro Bragadin, 5375 (1614–15)</li>
+    <li>[[שפתי כהן]] (<em>Siftei Kohen</em>), probably also his: a commentary on the Torah "by way of the plain meaning and the sod," with "novel gematrias, choice insights for wisdom, and secrets for those who know the way of truth." Its title page calls him "the aged chassid… whose Torah shines and rises today in Aram Tzova." Printed in Venice, proofread by Rabbi Yitzchak Gershon</li>
+  </ul>
 
   <div class="source-note">
     The family document adds that Rabbi Avraham co-signed, with the Beit Yosef and Rabbi Moshe
     Alshich, the letter banning the book <em>Me'or Einayim</em>, and that the original letter later
-    sold for $82,000. <em>Likutei HaMelitz</em> does not mention this.
+    sold for $82,000. <em>Likutei HaMelitz</em> does not mention this. It does note, in the name of
+    <em>Otzar Yisrael</em>, that responsa of his were printed in Vienna in 1860, and says the claim
+    needs checking.
   </div>
 """, "pp. 44–50",
     prev=("shmuel-baal-hakelim.html", "Shmuel, the Ba'al HaKelim"))
@@ -318,8 +467,10 @@ bio("shulchan-hamelech", "The Malchi Shuvah branch",
   <p>
     A second branch of the Ba'al HaKelim's descendants is known by the name <em>Malchi Shuvah</em>.
     The name comes from a pizmon that opens with those words ("My King, return"), signed by a Shlomo
-    Laniado. The family used it to tell its rabbis apart from namesakes. Which generation the branch
-    began in is not known. From its founder onward, though, the chain is clear.
+    Laniado; the family history discusses which of the family's Shlomos wrote it. The family used the
+    name to tell its rabbis apart from namesakes. Which generation the branch began in is not known.
+    "If the MaHaRaShal was of the sixth generation," the history suggests, its founder "was more or less
+    of that generation." From him onward the chain is clear.
   </p>
 
   <figure class="portrait float">
@@ -329,12 +480,18 @@ bio("shulchan-hamelech", "The Malchi Shuvah branch",
   <h2 class="sub-title" style="margin-top:0;">Rabbi Shmuel, author of Shulchan HaMelech</h2>
   <p>
     Rabbi Shmuel son of Shlomo was a son-in-law of the MaHaRaShal. He wrote <em>Shulchan
-    HaMelech</em>, a practical gathering of the laws of Orach Chayim "needed at this time." His
-    introduction is dated by chronogram to 5564 (1803–04). The book was printed only in 1922–23, in
+    HaMelech</em>, "a collection and compilation of the laws needed at this time that are scattered in
+    the Shulchan Aruch, Orach Chayim, and in the Acharonim." His introduction, written "here in Tzova,"
+    is dated by the chronogram "My lips shall pour forth praise, for You teach me Your statutes" to 5564
+    (1803–04), and signed "Shmuel son of the honored, enlightened, understanding and wise R. Shlomo
+    Laniado." The title page of the first printing calls him "a pure man, one of the sages and rabbis
+    of Aram Tzova of generations past." The book was printed only in 1922–23, in
     Aleppo, by Rabbi Ezra son of Nissim Lofez. A great-grandson, Rabbi Yitzchak Laniado, gave "a
     handsome sum" toward it. Rabbi Ezra Batzri later reissued it with additions of his own, and it has
-    been translated into English, Spanish and French. Rabbi Avraham Sithon eulogized the author as
-    "head of the city and head of the yeshiva."
+    been translated into English, Spanish and French. It serves as a <em>Kitzur Shulchan Aruch</em>, a
+    short code of daily law. Rabbi Avraham Sithon eulogized the author in his <em>Milel LeAvraham</em>
+    as "Shmuel of Ramah, the crowning glory, head of the city and head of the yeshiva, chief of the
+    watch, who judged with righteousness."
   </p>
 
   <h2 class="sub-title">Rabbi Shlomo, and Rabbi Eliyahu</h2>
@@ -348,7 +505,18 @@ bio("shulchan-hamelech", "The Malchi Shuvah branch",
   <p>
     He signed first, ahead of Rabbi Yosef Mordechai Yedid HaLevi, Rabbi Ben Zion Kuinka and Rabbi
     Shalom Chayim Hadaya, on the approbation of <em>Minchas Yehudah</em> by Rabbi Yehudah Attiyah. He
-    died in Aleppo on Friday, 7 Shevat 5692 (1932), and his son composed the inscription for his grave.
+    died in Aleppo on Friday, 7 Shevat 5692 (1932). His son Dovid composed the inscription for his grave
+    in the way that seemed to him "most correct and good."
+  </p>
+  <div class="epitaph">
+    <p class="ep-k">His gravestone, Aleppo · composed by his son, Chacham Dovid Zion</p>
+    <p class="ep-en">God, full of mercy, who has mercy on all His creatures, may He have mercy on the
+    nefesh, ruach, neshamah, chayah and yechidah of all the dead of Israel, and among them upon the
+    nefesh, ruach, neshamah, chayah and yechidah of Your servant Refael Shlomo Laniado, son of Eliyahu
+    and of Esther, Your maidservant.</p>
+    <p class="ep-src">Below it the stone carries the initials of <em>Ana BeKoach</em>, of “Who is a God like You,” and of the Thirteen Attributes of Mercy, and verses including “The soul is Yours and the body is Your work” and “The Song of Songs, which is Shlomo's.”</p>
+  </div>
+  <p>
     With his wife Sarah he was the father of <a href="dovid-zion.html">Chacham Dovid Zion
     Laniado</a>. His younger brother was <a href="yitzchak-vayizra-yitzchak.html">Rabbi Yitzchak,
     author of <em>Vayizra Yitzchak</em></a>.
@@ -383,10 +551,14 @@ bio("yitzchak-vayizra-yitzchak", "Yitzchak Laniado, Vayizra Yitzchak",
     In Elul 5672 (1912), eleven Aleppo-born sages in Jerusalem signed an approbation for his book of
     derashot, <em>Vayizra Yitzchak</em>. Among them were Chacham Chayim Shaul Dweck HaKohen, Chacham
     Yom Tov Yedid HaLevi and Chacham Shalom Hadayah. They praised how he drew together the Zohar, the
-    Tikkunim and the Ari to explain the opening words of Bereshit. Teaching love of a mitzvah, he
+    Tikkunim and the Ari to explain the opening words of Bereshit, and believed he had been helped from
+    Heaven to reach his conclusions. He wrote for a reader who had spent years in the Zohar, the
+    <em>Tikkunei Zohar</em> and the writings of the Ari, addressed him as a brother, and called himself
+    a poor man. Teaching love of a mitzvah, he
     pictured two men on a Friday afternoon. One puts his work away at sundown and wishes all Shabbat
     that it were over. The other spends on food his family will enjoy, welcomes Shabbat early, and is
-    sorry to see it go.
+    sorry to see it go. He gave his listeners two more pictures to take home: making a feast for a
+    <em>brit milah</em>, and taking trouble to find especially beautiful tefillin for a son.
   </p>
 
   <h2 class="sub-title clear">The journey of 1915</h2>
@@ -394,9 +566,20 @@ bio("yitzchak-vayizra-yitzchak", "Yitzchak Laniado, Vayizra Yitzchak",
     In 1915 he sailed on the <em>Canopic</em>, reaching Boston on 5 August. In New York his daughter
     Jamila married Ezra Dahab. Before the Aleppo congregation there he read a wartime letter
     describing barefoot children in Jerusalem asking for bread, and asked the congregation to decide
-    together what they could do. He then went to Buenos Aires to visit his daughter Mazal-Tov Hannah
+    together what they could do. Rav Meir Vaknin of New York remembered another moment. Hacham
+    Yitzchak had seen congregations in Egypt lift all the Torah scrolls together when two or three were
+    taken out, and asked the gabbaim to do the same, out of respect for each scroll. Local scholars
+    spoke up for the custom they had received, and the question came to Rav Vaknin. He then went to Buenos Aires to visit his daughter Mazal-Tov Hannah
     and her husband Yaakov Sithon. The war closed the roads home. He stayed, taught, and made
     ordinances for the community.
+  </p>
+  <p>
+    He was, says the history, "a great zealot for his Torah, for his people and for his land," and very
+    humble. In his eulogy for his teacher Rabbi Meir he wrote: "Would that a man like me were weighed
+    even against the dust of the soles of their feet… all who know me know faithfully that from my
+    youth until now I have not walked after great things, for I know my worth." In Tammuz 1906 he
+    seems to have been in Aleppo still: he signed, last and probably youngest, an agreement there to
+    strengthen religious observance.
   </p>
   <figure class="portrait" style="max-width:520px;">
     <img src="../assets/images/yitzchak-family.jpg" alt="Family photograph of Hacham Yitzchak Laniado with his wife and children" width="640" height="412">
@@ -410,8 +593,17 @@ bio("yitzchak-vayizra-yitzchak", "Yitzchak Laniado, Vayizra Yitzchak",
     mitzvah to stir people to repentance over such a tzaddik. Rav Meir Vaknin eulogized him in New
     York, and Rabbi Refael Shlomo Laniado of Porat Yosef in Jerusalem. Rabbi Refael Shlomo noted that
     he had bought land and built a house in the Land of Israel, "and it is as though he were buried in
-    Eretz Yisrael."
+    Eretz Yisrael." He had gone abroad, Rabbi Refael Shlomo said, for a great mitzvah, to marry off his
+    daughter, and the closing of the roads kept him there to bring merit to the many.
   </p>
+  <div class="epitaph">
+    <p class="ep-k">His gravestone, Buenos Aires</p>
+    <p class="ep-en">Over this we shall weep and shed a tear, over this great man whom the land now
+    lacks, who spent all his days in suffering, spread Torah among the many, and taught repentance to
+    the wayward… zealous for Hashem and for His Torah, concerned for the keeping of His mitzvos;
+    Hashem is his portion… the Rav, the humble Mekubal, our honored teacher Yitzchak Laniado.</p>
+    <p class="ep-src">An earlier transcription dates the stone 17 Tishrei 5678 (1917). The inscription reproduced in <em>Vayizra Yitzchak</em>, and Rav Vaknin's eulogy, dated 7 Cheshvan, point to 19 Tishrei 5679 (1918).</p>
+  </div>
   <p>
     His son Avraham Kamel printed his surviving derashot as <em>Vayizra Yitzchak</em> in Aleppo in
     1927–28. Chacham Dovid Zion found, in his uncle's hand, a short prayer for weekday Torah readings:
@@ -463,23 +655,28 @@ bio("dovid-zion", "Chacham Dovid Zion Laniado",
   <p>
     In 1928–29 he moved with his wife and two children to Hebron. He learned with the city's sages,
     among them Rabbi Chanoch Chasson, who was murdered in the riots, and Rabbi Yaakov Yosef Slonim.
-    Every day he went down to the Cave of the Patriarchs to pray for the healing of the sick. On
+    Every day he went down to the Cave of the Patriarchs to pray for the success of all Israel, "to
+    raise the Shechinah from the dust," and for the healing of the sick. When someone in his own house
+    fell ill, he would take them to the cave and say Tehillim there, and they would recover. On
     Shabbat, 18 Av 5689 (1929), on his way there, he came upon a group of rioters planning to kill
     him. The great sheikh passed by and stopped them: "Let him be! This is the sage of the Jews." He
-    took his family out of the city and hid in a cave. Rioters were blocking its mouth when British
-    police arrived and took them to the Hebron station, and from there to Jerusalem.
+    took his family out of the city and hid in a cave. Rioters began to block its mouth, shouting, "If you are
+    Jews, you will not leave here alive," when British police arrived and took them to the Hebron station, and from there to Jerusalem.
   </p>
 
   <h2 class="sub-title clear">In Jerusalem</h2>
   <p>
     He held no official post. He looked after the elder Kabbalist Rabbi Shlomo Eliezer Alfandari, the
     <em>Saba Kadisha</em>, who called the sages of the generation by their first names but called
-    him "Chacham Dovid." At the end the Saba Kadisha would take water only from his hand. He trusted
+    him "Chacham Dovid." He looked after him to the last. At the end, with the great men of Jerusalem
+    around his bed, the Saba Kadisha asked for water and would take it only from his hand. He trusted
     no one but Dovid's wife Mazal to prepare his maror. Chacham Dovid was a constant companion of Rabbi
-    Yitzchak Alfiyah in prayer and teaching, traveled to the United States and Europe on mitzvah
-    missions, and in his last years served as rav of Kfar Shalem near Tel Aviv. With little money of
+    Yitzchak Alfiyah, his partner in teaching the public and in the communal prayers of the
+    <em>Shovavim</em> weeks and the rest of the year. He traveled to the United States and Europe on
+    mitzvah missions, and in his last years served as rav of Kfar Shalem near Tel Aviv. With little money of
     his own, he brought out books of earlier sages: Rabbi Chayim Capusi's <em>Be'Or HaChayim</em>,
-    Rabbi Avraham Dayan's <em>Holech Tamim U'Fo'el Tzedek</em>, and the Ben Ish Chai's <em>Leshon
+    Rabbi Yitzchak Antebi's <em>Abir Yaakov</em>, Rabbi Avraham Dayan's <em>Holech Tamim U'Fo'el
+    Tzedek</em>, and the Ben Ish Chai's <em>Leshon
     Chachamim</em>, among others. His library, most of it bound in leather, served as a lending
     library when books were scarce.
   </p>
@@ -491,18 +688,42 @@ bio("dovid-zion", "Chacham Dovid Zion Laniado",
     Great Synagogue and the study halls. He also copied gravestones in Jerusalem, Damascus, Salonika
     and Izmir. <em>LaKedoshim Asher BaAretz</em> was printed in 1933–34, with later editions in
     1951–52 and 1979–80, and became the encyclopedia of Aleppo's rabbis. Rabbi David Sutton's
-    <em>Aleppo: City of Scholars</em> is based on it. In a later edition he mourned the losses of
-    1947–48. The Old City yeshivot, Porat Yosef among them, went up in flames with their Torah scrolls
-    and books. In Aleppo, rioters burned the ancient Great Synagogue.
+    <em>Aleppo: City of Scholars</em> is based on it. The family history calls it "the only living
+    monument of bygone generations." It opens with a "goodly prayer" to be said every day. He also
+    gathered prayers into <em>Melitz Tov</em> (1926), later reprinted by the Ahavas Shalom society.
+  </p>
+  <h2 class="sub-title">1948, counted loss by loss</h2>
+  <p>
+    The later edition opens with a "brief survey." He thanks God for the miracles of the War of
+    Independence, when "all the nations surrounded us," and then counts what was lost: "the chief thing
+    is missing, and our loss is greater than our gain." The Old City and the Western Wall were cut off.
+    Porat Yosef burned, with the Kabbalists' yeshiva Oz VeHadar inside it, more than twenty scholars'
+    dwellings, more than seven Torah scrolls with their silver crowns, a chest of manuscripts and
+    thousands of printed books. So did the Misgav LaDach hospital, with the yeshiva of the <em>Sdei
+    Chemed</em> and its ten Torah scrolls, and the Batei Machseh quarter with its hundreds of homes. In
+    Aleppo rioters set fire to the Great Synagogue, which tradition dated to the days of Yoav son of
+    Tzeruyah, and to Beit Nasi. He describes the old synagogue of Aleppo as it had been, and, in the
+    "Copyist's Introduction," the shelling of the siege and the events of 1929. The family history
+    praises him for refusing to let his generation forget.
   </p>
   <p>
     Confined to bed at the end, he said he wished he could walk to the grave he had dug for himself
     and return his soul there, to spare his family the trouble. "Know, my dear ones, that everything
     is prepared: the burial plot, the shrouds, the tallis, the burial fee and the cost of the
-    gravestone." He asked for no eulogy and no notices, but great crowds came to his funeral. He
+    gravestone." He asked for no eulogy and no notices, but great crowds came to his funeral, many of them people he
+    had helped with money or with advice. They applied to him the verse "Say of the righteous that it is
+    good": good to Heaven and good to people. He
     left nine sons and five daughters, listed on the <a href="../diaspora.html">Diaspora page</a>.
   </p>
 
+  <div class="epitaph">
+    <p class="ep-k">His gravestone, Jerusalem · the grave he dug for himself</p>
+    <p class="ep-en">“And David was successful in all his ways, and Hashem was with him.” My grave, which
+    I dug for myself while I was alive, always for the kindness of the Rock alone… I hope to Hashem's
+    salvation and kindness. Dovid ben Zion Laniado, son of the honored teacher R. Shlomo and of Sarah.
+    9 Marcheshvan 5730.</p>
+    <p class="ep-src">The stone also carries three verses and the initials of <em>Ana BeKoach</em>.</p>
+  </div>
   <div class="source-note">
     The family document also says that some of his books were bound by the Kabbalist Rabbi Yitzchak
     Kaduri. <em>Likutei HaMelitz</em> does not mention this.

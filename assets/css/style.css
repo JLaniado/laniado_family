@@ -1654,3 +1654,54 @@ main.wide > dl.people { max-width: 960px; }
 .atlas-text > .section-title:first-child { margin-top: 24px; }
 
 input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+/* on this page (long profiles) */
+.spine ol.here::before { display: none; }
+.spine ol.here li { display: block; padding: 0; }
+.spine ol.here li::before { display: none; }
+.spine ol.here a { display: block; padding: 4px 0 4px 12px; border-left: 2px solid var(--rule); font-family: var(--sans); font-size: 12.5px; line-height: 1.35; color: var(--ink-3); transition: color 200ms, border-color 300ms; }
+.spine ol.here a:hover { color: var(--ink); }
+.spine ol.here a.on { color: var(--ink); border-left-color: var(--b, var(--accent)); }
+
+/* a gravestone inscription, set like the stone */
+.epitaph {
+  position: relative;
+  max-width: 520px;
+  margin: 36px auto;
+  padding: 44px 36px 30px;
+  text-align: center;
+  background: linear-gradient(#efe9de, #e6dfd2);
+  border: 1px solid rgba(29, 24, 19, 0.16);
+  border-radius: 48% 48% 4px 4px / 64px 64px 4px 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 24px 40px -28px rgba(29, 24, 19, 0.5);
+}
+.epitaph::before { content: ""; position: absolute; top: 10px; right: 10px; bottom: 10px; left: 10px; border: 1px solid rgba(29, 24, 19, 0.1); border-radius: inherit; pointer-events: none; }
+.epitaph .ep-k { font-family: var(--sans); font-size: 11.5px; color: var(--ink-3); margin: 0 0 14px; }
+.epitaph .ep-he { font-family: var(--hebrew); font-size: 21px; line-height: 1.7; color: var(--ink); direction: rtl; margin: 0 0 14px; }
+.epitaph .ep-en { font-size: 16.5px; line-height: 1.65; font-style: italic; color: var(--ink-2); margin: 0; }
+.epitaph .ep-src { font-family: var(--sans); font-size: 11.5px; color: var(--ink-3); margin: 14px 0 0; }
+
+/* ------------------------------------------------------------ name index */
+.ni-tools { position: sticky; top: var(--hh); z-index: 5; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 14px 0; margin: 24px 0 8px; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.ni-tools input { font-family: var(--sans); font-size: 15px; height: 42px; padding: 0 14px; width: min(320px, 100%); background: var(--card); border: 1px solid var(--rule-2); border-radius: 8px; color: var(--ink); }
+.ni-tools input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ni-nav { display: flex; flex-wrap: wrap; gap: 2px; font-family: var(--sans); font-size: 13px; }
+.ni-nav a { display: inline-grid; place-items: center; min-width: 28px; height: 28px; border-radius: 6px; color: var(--ink-2); text-decoration: none; }
+.ni-nav a:hover { background: var(--paper-2); color: var(--accent); }
+.ni { columns: 2; column-gap: 56px; }
+.ni-group { break-inside: avoid-column; margin: 0 0 28px; scroll-margin-top: calc(var(--hh) + 90px); }
+.ni-letter { font-size: 34px; font-weight: 300; color: var(--accent); margin: 0 0 6px; line-height: 1; }
+.ni-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.ni-list li { border-bottom: 1px solid var(--rule); break-inside: avoid; }
+.ni-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 8px 0; color: var(--ink); text-decoration: none; }
+.ni-list .nm { font-size: 17px; line-height: 1.35; }
+.ni-list .heb { grid-column: 2; grid-row: 1; font-size: 15px; color: var(--ink-3); }
+.ni-list .ds { grid-column: 1 / -1; font-family: var(--sans); font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.ni-list .kd { display: none; }
+.ni-list a:hover .nm { color: var(--accent); }
+.ni-list li.out, .ni-group.out { display: none; }
+@media (max-width: 800px) { .ni { columns: 1; } }
+
+/* the book, chapter by chapter */
+.concord td:first-child { min-width: 220px; }
+.concord td .pp { display: block; font-family: var(--sans); font-size: 12px; color: var(--ink-3); }

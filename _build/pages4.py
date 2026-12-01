@@ -176,6 +176,42 @@ sources = """
       <a href="family-tree.html">family tree</a> page.</li>
   </ul>
 
+  <h2 class="section-title">The book, chapter by chapter</h2>
+  <p>
+    Every chapter of <em>Likutei HaMelitz</em> now has a place on this site. The table shows where. Page
+    numbers are those of the illustrated English edition.
+  </p>
+  <div class="table-scroll">
+  <table class="data-table concord">
+    <thead><tr><th scope="col">In the book</th><th scope="col">On this site</th></tr></thead>
+    <tbody>
+      <tr><td>Introduction; Rabbi Shmuel the First<span class=pp>pp. 3–6</span></td><td><a href="rabbis/shmuel-harishon.html">Shmuel HaRishon</a></td></tr>
+      <tr><td>Rabbi Avraham HaDarshan<span class=pp>pp. 7–10</span></td><td><a href="rabbis/avraham-hadarshan.html">Avraham HaDarshan</a></td></tr>
+      <tr><td>First generation: the Ba'al HaKelim, his books and manuscripts<span class=pp>pp. 11–41</span></td><td><a href="rabbis/shmuel-baal-hakelim.html">The Ba'al HaKelim</a></td></tr>
+      <tr><td>Second generation: the Ordained Rav<span class=pp>pp. 42–43</span></td><td><a href="rabbis/avraham-hamusmach.html">Avraham HaMusmach</a></td></tr>
+      <tr><td>The sons-in-law of the Ba'al HaKelim<span class=pp>pp. 44–50</span></td><td><a href="rabbis/sons-in-law.html">The sons-in-law</a></td></tr>
+      <tr><td>Third and fourth generations: Shlomo the Elder, Levi, Yitzchak; Shmuel of Alexandria<span class=pp>pp. 51–60</span></td><td><a href="rabbis/shlomo-hazakein.html">Shlomo HaZaken</a></td></tr>
+      <tr><td>Fifth generation: the Wondrous Rav<span class=pp>pp. 61–71</span></td><td><a href="rabbis/shmuel-hamufla.html">Shmuel HaMufla</a></td></tr>
+      <tr><td>Sixth generation: the MaHaRaShal<span class=pp>pp. 72–91</span></td><td><a href="rabbis/refael-shlomo-beit-dino.html">The MaHaRaShal</a></td></tr>
+      <tr><td>Praises of the MaHaRaShal: eight stories<span class=pp>pp. 79–89</span></td><td><a href="anecdotes.html">Anecdotes</a></td></tr>
+      <tr><td>Seventh generation: Rabbi Efraim<span class=pp>pp. 92–99</span></td><td><a href="rabbis/efraim.html">Efraim Laniado</a></td></tr>
+      <tr><td>Shmuel son of Eliyahu; eighth generation: Ovadyah<span class=pp>pp. 99–101</span></td><td><a href="rabbis/ovadyah.html">Ovadyah Laniado</a></td></tr>
+      <tr><td>Ninth generation: HaMechaven<span class=pp>pp. 102–106</span></td><td><a href="rabbis/avraham-hamechaven.html">Avraham HaMechaven</a></td></tr>
+      <tr><td>Tenth generation: Rabbi Meir; his letter and the genealogy<span class=pp>pp. 107–118</span></td><td><a href="rabbis/meir-hasofer.html">Meir HaSofer</a></td></tr>
+      <tr><td>Eleventh generation: the first head of Porat Yosef<span class=pp>pp. 119–127</span></td><td><a href="rabbis/refael-shlomo-porat-yosef.html">Refael Shlomo of Porat Yosef</a></td></tr>
+      <tr><td>Twelfth generation: the attorneys Meir and Avraham<span class=pp>pp. 128–130</span></td><td><a href="rabbis/meir-and-avraham.html">Meir and Avraham</a></td></tr>
+      <tr><td>The Malchi Shuvah branch, to Refael Shlomo son of Eliyahu<span class=pp>pp. 131–135</span></td><td><a href="rabbis/shulchan-hamelech.html">The Malchi Shuvah branch</a></td></tr>
+      <tr><td>Hacham Yitzchak, his derashot and tefillah, his children<span class=pp>pp. 135–142</span></td><td><a href="rabbis/yitzchak-vayizra-yitzchak.html">Hacham Yitzchak</a></td></tr>
+      <tr><td>Chacham Dovid Zion<span class=pp>pp. 143–151</span></td><td><a href="rabbis/dovid-zion.html">Chacham Dovid Zion</a></td></tr>
+      <tr><td>His children<span class=pp>pp. 148–151</span></td><td><a href="diaspora.html">Diaspora</a></td></tr>
+      <tr><td>Additional sages of the family<span class=pp>pp. 152–156</span></td><td><a href="records.html">Records</a></td></tr>
+      <tr><td>Chronology of the family's sefarim<span class=pp>pp. 157–158</span></td><td><a href="sifrei-kodesh.html">Sifrei Kodesh</a></td></tr>
+      <tr><td>Index of family names and titles<span class=pp>pp. 159–161</span></td><td><a href="names.html">Name index</a></td></tr>
+      <tr><td>Illustrated appendix: portraits, title pages, family charts</td><td><a href="family-tree.html">Family tree, profiles and Sifrei Kodesh</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+
   <h2 class="section-title">What changed when the book arrived</h2>
   <p>
     The first version of this site followed the family document. <em>Likutei HaMelitz</em> corrected

@@ -104,6 +104,17 @@
     if (hb && hb.classList.contains("book")) setTimeout(() => { hb.scrollIntoView({ block: "center" }); open(hb); }, 300);
   }
 
+  /* ------------------------------------------------------- name index */
+  const ni = $("#ni-filter");
+  if (ni) {
+    const items = $$(".ni-list li"), groups = $$(".ni-group");
+    ni.addEventListener("input", () => {
+      const q = ni.value.trim().toLowerCase();
+      items.forEach((li) => li.classList.toggle("out", !!q && !li.dataset.n.includes(q)));
+      groups.forEach((g) => g.classList.toggle("out", !$$("li:not(.out)", g).length));
+    });
+  }
+
   /* ---------------------------------------------------------- records */
   const table = $("#records-table");
   if (table) {
