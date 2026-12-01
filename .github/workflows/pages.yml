@@ -17,17 +17,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Build and deploy are separate jobs, as in GitHub's own Pages template: the deploy job
+  # starts only after the artifact is registered, which avoids a race where deploy-pages
+  # finds no artifact moments after the upload.
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Assemble site (source documents are kept out of the deploy)
+      - name: Assemble site (source documents and build scripts are kept out of the deploy)
         run: |
           mkdir _site
           tar --exclude=./.git --exclude=./.github --exclude=./_site --exclude=./source-documents --exclude=./_build -cf - . | tar -xf - -C _site
@@ -35,6 +35,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
