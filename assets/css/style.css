@@ -840,7 +840,7 @@ figure.portrait img {
   transition: transform 400ms var(--ease), background-color 300ms;
   margin-left: -4.5px;
 }
-.im-pin .lbl { font-size: 14px; line-height: 1.1; color: var(--ink); text-shadow: 0 0 3px #f8f3e8, 0 0 3px #f8f3e8, 0 0 6px #f8f3e8; }
+.im-pin .lbl { font-size: 14px; line-height: 1.1; color: var(--ink); text-shadow: 0 0 3px #f7efdc, 0 0 3px #f7efdc, 0 0 6px #f7efdc; }
 .im-pin .lbl .he { display: block; font-family: var(--hebrew); font-size: 12px; color: var(--ink-3); }
 .im-pin.left { flex-direction: row-reverse; }
 .im-pin.left .dot { margin-left: 0; margin-right: -4.5px; }
@@ -1705,3 +1705,327 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; a
 /* the book, chapter by chapter */
 .concord td:first-child { min-width: 220px; }
 .concord td .pp { display: block; font-family: var(--sans); font-size: 12px; color: var(--ink-3); }
+
+/* ===================================================================
+   Color: Sepharad and Aram Tzova
+   Lapis and gold leaf from the illuminated Haggadot of Spain; the
+   eight-pointed star of Mudéjar azulejos and Aleppan tilework; gilt
+   Córdoba leather; Damascene walnut inlaid with mother-of-pearl.
+   =================================================================== */
+
+:root {
+  --lapis: #1e3a7b;
+  --lapis-2: #2a4f9e;
+  --lapis-d: #142a5c;
+  --lapis-t: #e4e9f3;
+  --gold-leaf: #c49a45;
+  --gold-bright: #e6c372;
+  --gold-deep: #7d5a1c;
+  --gold-grad: linear-gradient(100deg, #8a6420 0%, #c9a04b 22%, #f1d892 42%, #c79a43 58%, #9b7128 78%, #d8b462 100%);
+  --cordovan: #5a2317;
+  --walnut: #2e1f15;
+  --walnut-2: #4a3220;
+  --cedar: #7b4a28;
+  --pearl: #efe7d8;
+  --pearl-2: rgba(239, 231, 216, 0.72);
+  --gold-line: rgba(230, 195, 114, 0.4);
+  --tile-band: url("../images/patterns/tile-band.svg");
+  --tile-dark: url("../images/patterns/tile-dark.svg");
+  --inlay: url("../images/patterns/inlay.svg");
+  --wood: url("../images/patterns/wood.svg");
+  --leather: url("../images/patterns/leather.svg");
+  --rule-gilt: url("../images/patterns/rule-gilt.svg");
+  --seal-lapis: radial-gradient(circle at 35% 30%, #2f56a8, var(--lapis-d) 72%);
+}
+
+::selection { background: var(--lapis); color: var(--pearl); }
+
+/* gold text on a dark ground */
+.gilt-text {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ------------------------------------------------------------ header */
+.brand .mark, .f-brand .mark {
+  background: var(--seal-lapis);
+  color: var(--gold-bright);
+  box-shadow: inset 0 0 0 1.5px var(--gold-leaf), inset 0 0 0 3px var(--lapis-d), 0 1px 3px rgba(20, 42, 92, 0.35);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+.site-header.scrolled { border-bottom-color: rgba(196, 154, 69, 0.45); }
+nav.main-nav a::after { height: 2px; background: var(--gold-grad); }
+.progress span { background: var(--gold-grad); }
+.search-btn kbd { border-color: rgba(196, 154, 69, 0.5); color: var(--gold-deep); }
+
+/* the index: a tiled room in lapis and gold */
+.site-index {
+  background: var(--lapis-d) var(--tile-dark);
+  background-size: 64px 64px;
+  color: var(--pearl);
+}
+.index-open .site-header { background: var(--lapis-d); border-bottom-color: var(--gold-line); }
+.index-open .brand .en { color: var(--pearl); }
+.index-open .brand .he { color: var(--gold-bright); }
+.index-open nav.main-nav a { color: var(--pearl-2); }
+.index-open nav.main-nav a:hover, .index-open nav.main-nav a.active { color: var(--pearl); }
+.index-open .search-btn, .index-open .menu-btn { color: var(--pearl); border-color: var(--gold-line); }
+.index-open .search-btn:hover, .index-open .menu-btn:hover { background: rgba(255, 255, 255, 0.06); }
+.si-list { border-top-color: var(--gold-line); }
+.si-list li { border-bottom-color: rgba(230, 195, 114, 0.18); }
+.si-list a { color: var(--pearl); }
+.si-num { color: var(--gold-bright); }
+.si-desc { color: var(--pearl-2); }
+.si-he { color: var(--gold-bright); opacity: 0.85; }
+.si-list a:hover .si-title, .si-list a:focus-visible .si-title { color: var(--gold-bright); }
+.si-preview {
+  background: var(--lapis-d);
+  box-shadow: 0 0 0 1px var(--gold-leaf), 0 0 0 9px var(--lapis-d), 0 0 0 10px var(--gold-line), 0 40px 70px -20px rgba(0, 0, 0, 0.6);
+}
+
+/* search */
+.search-dialog { border-top: 3px solid var(--gold-leaf); }
+.sd-item[aria-selected="true"] { background: var(--lapis-t); }
+.sd-item[aria-selected="true"] .t { color: var(--lapis); }
+.sd-group { color: var(--gold-deep); }
+
+/* ------------------------------------------------------- type accents */
+.page-he { color: var(--lapis-2); }
+.section-title::before { width: 54px; height: 2px; background: var(--gold-grad); }
+.section-title::after {
+  content: ""; position: absolute; left: 60px; top: -3px; width: 8px; height: 8px;
+  background: var(--lapis); transform: rotate(45deg); box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 2.5px var(--gold-leaf);
+}
+.pull-quote { border-left-color: var(--gold-leaf); }
+.folio .heb { color: var(--gold-deep); }
+
+/* illuminated initials: gold on lapis, as in the Sephardic Haggadot */
+.bio-article > p:first-of-type::first-letter,
+.story p.initial-p::first-letter {
+  float: left;
+  font-size: 3.1em;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--gold-bright);
+  background: var(--b, var(--lapis));
+  border: 3px double var(--gold-leaf);
+  padding: 0.1em 0.17em 0.06em;
+  margin: 0.08em 0.16em 0 0;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+.bio-article > p:first-of-type::first-letter { background: var(--lapis); }
+
+.btn { background: var(--lapis); box-shadow: inset 0 0 0 1px rgba(230, 195, 114, 0); transition: background-color 200ms var(--ease), box-shadow 200ms var(--ease), color 200ms, transform 200ms var(--ease); }
+.btn:hover { background: var(--lapis-d); color: var(--gold-bright); box-shadow: inset 0 0 0 1px var(--gold-leaf); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--gold-leaf); color: var(--lapis); }
+
+/* a frieze of tiles */
+.frieze-band { height: 20px; background: var(--tile-band) repeat-x center / auto 20px; }
+
+/* ------------------------------------------------------------ footer */
+.site-footer {
+  background: var(--walnut) var(--wood);
+  background-size: 480px 160px;
+  color: var(--pearl-2);
+  border-top: 0;
+}
+.site-footer::before {
+  content: ""; display: block; height: 24px;
+  background: var(--inlay) repeat-x center / auto 24px;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+}
+.f-brand p, .f-brand p a { color: var(--pearl-2); }
+.f-map a { color: var(--pearl); }
+.f-map a:hover { color: var(--gold-bright); }
+.f-map .he { color: var(--gold-leaf); }
+.f-end { border-top-color: rgba(230, 195, 114, 0.22); }
+.f-end .tam { color: var(--gold-bright); }
+.f-end .tam em { color: var(--pearl-2); }
+.site-footer kbd { border: 1px solid var(--gold-line); border-radius: 4px; padding: 0 5px; color: var(--gold-bright); font-family: var(--sans); }
+
+/* ================================================================ HOME */
+.kicker .yr { color: var(--gold-deep); }
+.kicker .sep { background: var(--gold-grad); height: 1.5px; }
+.windrose .rh.r { stroke: var(--gold-leaf); opacity: 0.32; }
+.windrose .rh.g { stroke: var(--lapis-2); opacity: 0.18; }
+.windrose .rose { stroke: var(--gold-leaf); opacity: 0.75; stroke-width: 1; }
+.ink-name::after {
+  content: ""; display: block; width: 180px; height: 16px; margin: 18px auto 0;
+  background: var(--rule-gilt) center / contain no-repeat;
+}
+.opening .ink-name::after { opacity: 0; }
+.opening.go .ink-name::after, .no-js .ink-name::after { opacity: 1; transition: opacity 1200ms var(--ease) 2600ms; }
+
+/* the journey: a portolan of gold rhumbs on a blue-washed sea */
+.journey-map, .atlas-map, .map-frame { background: #e3e6e0; }
+.journey { border-top: 0; }
+.step .card { box-shadow: inset 0 3px 0 var(--gold-leaf), 0 30px 60px -30px rgba(29, 24, 19, 0.45); }
+.step .card .j-when { color: var(--gold-deep); }
+.j-year { color: rgba(196, 154, 69, 0.3); }
+.j-dots button.on { background: var(--gold-leaf); border-color: var(--gold-leaf); }
+
+/* the ladder band, framed by tile friezes */
+.band.alt.frieze { position: relative; border: 0; background: #f0e7d5; }
+.band.frieze::before, .band.frieze::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 20px;
+  background: var(--tile-band) repeat-x center / auto 20px;
+}
+.band.frieze::before { top: 0; }
+.band.frieze::after { bottom: 0; }
+.band-head .eyebrow { color: var(--gold-deep); }
+.ladder li.chief .l-n::after { border-color: var(--gold-leaf); opacity: 1; }
+.ladder .ink-line { background: linear-gradient(var(--gold-leaf), var(--oxblood) 18% 52%, var(--lapis) 60% 100%); }
+
+/* the Beit Yosef's words, gilded on lapis */
+.band.lapis {
+  background: var(--lapis-d) var(--tile-dark);
+  background-size: 64px 64px;
+  color: var(--pearl);
+}
+.band.lapis .quote-big {
+  position: relative;
+  padding: 64px 32px 52px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(42, 79, 158, 0.95), var(--lapis-d) 75%);
+  border: 1px solid var(--gold-leaf);
+  outline: 1px solid var(--gold-line);
+  outline-offset: 7px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.6);
+}
+.band.lapis .q-he span {
+  background: var(--gold-grad);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding: 0 0.04em 0.08em;
+}
+.band.lapis .q-tr { color: var(--pearl); }
+.band.lapis .q-tr em { color: var(--gold-bright); }
+.band.lapis .q-src { color: var(--pearl-2); }
+.band.lapis .quote-big::after {
+  content: ""; display: block; width: 180px; height: 16px; margin: 22px auto 0;
+  background: var(--rule-gilt) center / contain no-repeat;
+}
+
+/* the book of the family, bound in tooled Córdoba leather */
+.band.leather {
+  position: relative;
+  background: var(--cordovan) var(--leather);
+  background-size: 320px 320px;
+  color: var(--pearl);
+  border: 0;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+}
+.band.leather::before {
+  content: ""; position: absolute; top: 22px; right: 22px; bottom: 22px; left: 22px; pointer-events: none;
+  border: 1px solid rgba(230, 195, 114, 0.6);
+  box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px rgba(230, 195, 114, 0.35);
+  border-radius: 6px;
+}
+.band.leather .band-head .eyebrow { color: var(--gold-bright); }
+.band.leather .band-head h2 {
+  background: var(--gold-grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+.band.leather .band-head p { color: var(--pearl-2); }
+.band.leather .codex { border-top-color: rgba(230, 195, 114, 0.5); }
+.band.leather .codex li { border-bottom-color: rgba(230, 195, 114, 0.22); }
+.band.leather .codex a { color: var(--pearl); }
+.band.leather .codex a::before { background: rgba(0, 0, 0, 0.2); }
+.band.leather .codex .c-num { color: var(--gold-bright); }
+.band.leather .codex .c-title .heb { color: var(--gold-leaf); }
+.band.leather .codex .c-desc { color: var(--pearl-2); }
+.band.leather .codex .c-arr { color: var(--gold-leaf); }
+.band.leather .codex a:hover .c-arr { color: var(--gold-bright); }
+.band.leather .fleuron { color: var(--gold-bright); }
+@media (max-width: 760px) {
+  .band.leather::before { top: 10px; right: 10px; bottom: 10px; left: 10px; }
+  .band.leather { padding-left: 30px; padding-right: 30px; }
+  .band.lapis .quote-big { padding: 48px 18px 40px; }
+}
+
+/* =========================================================== profiles */
+.bio-header {
+  border-bottom: 0;
+  padding-bottom: 44px;
+  background: var(--tile-band) repeat-x left bottom / auto 16px;
+}
+.spine li.me::before { box-shadow: 0 0 0 3px var(--paper), 0 0 0 4.5px var(--gold-leaf); }
+.spine li.chief::before { border-color: var(--gold-leaf); }
+.toc a::before { width: 3px; }
+.toc li.b-aleppo .t-folio .heb { color: var(--oxblood); }
+.chip:hover { border-color: var(--gold-leaf); }
+
+/* the chronicle's era: a band of gold for the chief rabbinate */
+.ch-era { background: linear-gradient(90deg, transparent, rgba(196, 154, 69, 0.22) 12%) !important; opacity: 1; }
+.ch-era span { color: var(--gold-deep); }
+
+/* ============================================================ the tree */
+.tn.founder .bg { fill: var(--cordovan); stroke: var(--gold-leaf); stroke-width: 1.5; }
+.tn.founder .he, .tn.founder .en { fill: var(--pearl); }
+.tn.founder .ti { fill: var(--gold-bright); }
+.tn.founder .dt { fill: rgba(239, 231, 216, 0.7); }
+.tn.founder .prof { fill: var(--gold-bright); }
+.tn.founder .bar { fill: var(--gold-leaf); }
+.tn.chief .seal { stroke: var(--gold-leaf); stroke-width: 1.8; }
+.tn.chief .seal-t { fill: var(--gold-bright); }
+.ex-title { box-shadow: inset 0 3px 0 var(--gold-leaf), 0 10px 30px -18px rgba(29, 24, 19, 0.45); }
+.ex-axis div b { color: var(--lapis-2); }
+.ex-legend button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--gold-leaf); }
+.ex-drawer { border-top: 0; }
+.dr-folio .heb { color: var(--gold-deep); }
+.ex-mini .vp { stroke: var(--gold-leaf); fill: rgba(196, 154, 69, 0.1); }
+
+/* ====================================================== the bookcase */
+.shelf {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.12) 40%, rgba(0, 0, 0, 0.28)),
+    var(--walnut-2) var(--wood);
+  background-size: auto, 480px 160px;
+  box-shadow: inset 0 16px 26px -12px rgba(0, 0, 0, 0.75), inset 14px 0 18px -12px rgba(0, 0, 0, 0.6), inset -14px 0 18px -12px rgba(0, 0, 0, 0.6);
+  border-left: 12px solid #5b371f;
+  border-right: 12px solid #5b371f;
+  border-radius: 3px 3px 0 0;
+}
+.shelf-board {
+  height: 20px;
+  background: linear-gradient(#b07a48, #8a5a33 30%, #6a4223 70%, #4a2d17), var(--wood);
+  background-blend-mode: multiply;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 190, 0.35), 0 16px 24px -10px rgba(29, 24, 19, 0.6);
+}
+.shelf-cap b { color: var(--ink); }
+.shelf-row.lost .shelf { background: linear-gradient(rgba(75, 58, 40, 0.06), rgba(75, 58, 40, 0.14)); border-color: #cbb79b; box-shadow: inset 0 12px 24px -18px rgba(29, 24, 19, 0.35); }
+.book {
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.38), rgba(255,255,255,.1) 18%, rgba(255,255,255,.18) 34%, rgba(0,0,0,.05) 62%, rgba(0,0,0,.45)),
+    linear-gradient(transparent 9%, rgba(230,195,114,.9) 9% calc(9% + 1.5px), transparent calc(9% + 1.5px) calc(9% + 4px), rgba(230,195,114,.75) calc(9% + 4px) calc(9% + 5px), transparent calc(9% + 5px) 88%, rgba(230,195,114,.75) 88% calc(88% + 1px), transparent calc(88% + 1px) calc(88% + 3.5px), rgba(230,195,114,.9) calc(88% + 3.5px) calc(88% + 5px), transparent calc(88% + 5px)),
+    var(--c);
+  color: #f0d793;
+}
+.book .sp-he { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), 0 0 1px rgba(240, 215, 147, 0.4); }
+.book.lost { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(29,24,19,.05) 6px 7px); color: var(--ink-3); }
+.spread .pg-r { box-shadow: inset 0 3px 0 var(--gold-leaf); }
+.spread .pg-r .bk-k { color: var(--gold-deep); }
+.tp { border-color: var(--gold-leaf); outline-color: rgba(196, 154, 69, 0.45); }
+.tp .tp-rule { background: var(--gold-grad); height: 2px; }
+
+/* tables and records */
+.data-table th { background: var(--lapis-t); color: var(--lapis); }
+.rec-chart .rc-dot.martyr { background: var(--lapis); box-shadow: 0 0 0 1px var(--lapis); }
+
+/* the stories: chapter numerals in gold */
+.story .s-num { color: var(--gold-deep); }
+.story-index a.on { border-left-color: var(--gold-leaf); }
+.story-index a.on .n { color: var(--gold-deep); }
+
+/* name index */
+.ni-letter { color: var(--lapis-2); }
+.ni-nav a:hover { color: var(--lapis); background: var(--lapis-t); }
+
+@media (prefers-reduced-motion: reduce) {
+  .opening .ink-name::after { opacity: 1; }
+}

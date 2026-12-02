@@ -64,7 +64,7 @@ lost = "".join(
     f'data-he="{q(he)}" data-en="{q(en)}" data-who="{q(who)}" data-note="{q(note)}" data-lost="1" '
     f'aria-label="{q(en)}, lost"><span class="sp-he" lang="he">{he}</span><span class="sp-yr">lost</span></button>'
     for i, (he, en, who, note) in enumerate(LOST))
-shelves.append(f"""    <div class="shelf-row">
+shelves.append(f"""    <div class="shelf-row lost">
       <p class="shelf-cap"><b>The lost shelf</b><span>books written and never printed, or burned</span></p>
       <div class="shelf" data-reveal-once>{lost}</div>
       <div class="shelf-board" style="opacity:.55"></div>

@@ -6,6 +6,7 @@
 #                              topojson-simplify@3.0.3 d3-geo@3.1.1 in a folder passed as MAPDEPS)
 set -e
 B="$(cd "$(dirname "$0")" && pwd)"
+python3 "$B/patterns.py"
 for f in bios1 bios2 pages1 pages2 pages3 pages4 home treepage hospital names search; do
   python3 "$B/$f.py" "$B"
 done

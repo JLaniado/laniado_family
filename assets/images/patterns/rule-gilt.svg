@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="16" viewBox="0 0 180 16">
+<defs><linearGradient id="h" x1="0" x2="1"><stop offset="0" stop-color="#c49a45" stop-opacity="0"/><stop offset=".35" stop-color="#c49a45"/>
+<stop offset=".5" stop-color="#e6c372"/><stop offset=".65" stop-color="#c49a45"/><stop offset="1" stop-color="#c49a45" stop-opacity="0"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f6a24"/><stop offset=".45" stop-color="#e6c372"/><stop offset=".7" stop-color="#c49a45"/><stop offset="1" stop-color="#8f6a24"/></linearGradient></defs>
+<path d="M0 8H72M108 8H180" stroke="url(#h)" stroke-width="1.2"/>
+<polygon points="90.00,0.60 92.17,2.77 95.23,2.77 95.23,5.83 97.40,8.00 95.23,10.17 95.23,13.23 92.17,13.23 90.00,15.40 87.83,13.23 84.77,13.23 84.77,10.17 82.60,8.00 84.77,5.83 84.77,2.77 87.83,2.77" fill="url(#g)"/>
+<polygon points="90.00,4.40 91.05,5.45 92.55,5.45 92.55,6.95 93.60,8.00 92.55,9.05 92.55,10.55 91.05,10.55 90.00,11.60 88.95,10.55 87.45,10.55 87.45,9.05 86.40,8.00 87.45,6.95 87.45,5.45 88.95,5.45" fill="#1e3a7b"/>
+<polygon points="76,5.6 78.4,8 76,10.4 73.6,8" fill="#c49a45"/><polygon points="104,5.6 106.4,8 104,10.4 101.6,8" fill="#c49a45"/>
+</svg>

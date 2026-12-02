@@ -136,6 +136,7 @@ for i, s in enumerate(STEPS):
     </article>""")
 
 journey = f"""
+<div class="frieze-band" aria-hidden="true"></div>
 <section class="journey" id="journey" data-journey aria-label="The family's journey, in thirteen stops">
   <div class="journey-map" aria-hidden="true">
     <div class="im-host" style="position:absolute;inset:0"></div>
@@ -169,7 +170,7 @@ for n in line:
     </li>""")
 
 ladder = f"""
-<section class="band alt" aria-labelledby="t-ladder">
+<section class="band alt frieze" aria-labelledby="t-ladder">
   <div class="band-head" data-rv>
     <p class="eyebrow">[[שלשלת היוחסין]] · <em>shalshelet hayuchasin</em>, the chain of descent</p>
     <h2 id="t-ladder">Twelve generations, written down in Jerusalem</h2>
@@ -186,7 +187,7 @@ ladder = f"""
 """
 
 quote = """
-<section class="band" aria-label="The words of the Beit Yosef">
+<section class="band lapis" aria-label="The words of the Beit Yosef">
   <figure class="quote-big" data-reveal-once>
     <blockquote>
       <p class="q-he" lang="he"><span style="--i:0">איש</span> <span style="--i:1">אשר</span> <span style="--i:2">כמוני</span></p>
@@ -204,7 +205,7 @@ for i, (href, label, key, he, desc, img, _p) in enumerate(NAV[1:]):
       <span class="c-title">{label}<span class="heb" lang="he">{he}</span></span>
       <span class="c-desc">{desc}.</span><span class="c-arr" aria-hidden="true">→</span></a></li>""")
 codex = f"""
-<section class="band alt" aria-labelledby="t-codex">
+<section class="band leather" aria-labelledby="t-codex">
   <div class="band-head" data-rv>
     <p class="eyebrow">[[תוכן העניינים]] · <em>tochen ha'inyanim</em>, the contents</p>
     <h2 id="t-codex">The book of the family</h2>

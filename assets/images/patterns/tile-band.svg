@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20" viewBox="0 0 40 20">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f6a24"/><stop offset=".45" stop-color="#e6c372"/><stop offset=".7" stop-color="#c49a45"/><stop offset="1" stop-color="#8f6a24"/></linearGradient></defs>
+<rect width="40" height="20" fill="#efe3c6"/>
+<path d="M0 .6H40M0 19.4H40" stroke="#c49a45" stroke-width="1.2"/>
+<polygon points="20.00,2.40 22.23,4.63 25.37,4.63 25.37,7.77 27.60,10.00 25.37,12.23 25.37,15.37 22.23,15.37 20.00,17.60 17.77,15.37 14.63,15.37 14.63,12.23 12.40,10.00 14.63,7.77 14.63,4.63 17.77,4.63" fill="#1e3a7b" stroke="url(#g)" stroke-width="1"/>
+<polygon points="20.00,6.80 20.94,7.74 22.26,7.74 22.26,9.06 23.20,10.00 22.26,10.94 22.26,12.26 20.94,12.26 20.00,13.20 19.06,12.26 17.74,12.26 17.74,10.94 16.80,10.00 17.74,9.06 17.74,7.74 19.06,7.74" fill="#e6c372" opacity=".9"/>
+<polygon points="0,6.6 3.4,10 0,13.4 -3.4,10" fill="url(#g)"/><polygon points="40,6.6 43.4,10 40,13.4 36.6,10" fill="url(#g)"/>
+<path d="M4 10H12.4M27.6 10H36" stroke="#c49a45" stroke-width=".7"/>
+</svg>

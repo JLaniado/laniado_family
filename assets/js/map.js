@@ -91,21 +91,21 @@
       const [cx, cy, w] = this.view, k = this.vw / w;
       const tx = this.vw / 2 - cx * k, ty = this.vh / 2 - cy * k;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#efe7d6";
+      ctx.fillStyle = "#e3e6e0";
       ctx.fillRect(0, 0, this.vw, this.vh);
       ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * tx, dpr * ty);
       ctx.lineJoin = "round";
       ctx.lineWidth = 0.6 / k;
       ctx.strokeStyle = "rgba(29,24,19,.07)"; ctx.stroke(this.gratP);
-      ctx.strokeStyle = "rgba(122,31,31,.14)"; ctx.stroke(this.rhumbP[0]);
-      ctx.strokeStyle = "rgba(58,90,64,.14)"; ctx.stroke(this.rhumbP[1]);
-      ctx.lineWidth = 0.9 / k; ctx.strokeStyle = "rgba(122,31,31,.4)"; ctx.stroke(this.roseP);
+      ctx.strokeStyle = "rgba(176,128,46,.3)"; ctx.stroke(this.rhumbP[0]);
+      ctx.strokeStyle = "rgba(42,79,158,.16)"; ctx.stroke(this.rhumbP[1]);
+      ctx.lineWidth = 1 / k; ctx.strokeStyle = "rgba(160,112,34,.85)"; ctx.stroke(this.roseP);
       // engraved water lines: two rings outside the coast
-      ctx.lineWidth = 22 / k; ctx.strokeStyle = "rgba(43,63,110,.045)"; ctx.stroke(this.landP);
-      ctx.lineWidth = 9 / k; ctx.strokeStyle = "rgba(43,63,110,.14)"; ctx.stroke(this.landP);
-      ctx.lineWidth = 7 / k; ctx.strokeStyle = "#ede5d3"; ctx.stroke(this.landP);
-      ctx.fillStyle = "#f8f3e8"; ctx.fill(this.landP);
-      ctx.lineWidth = 0.85 / k; ctx.strokeStyle = "rgba(29,24,19,.62)"; ctx.stroke(this.landP);
+      ctx.lineWidth = 22 / k; ctx.strokeStyle = "rgba(30,58,123,.06)"; ctx.stroke(this.landP);
+      ctx.lineWidth = 9 / k; ctx.strokeStyle = "rgba(30,58,123,.2)"; ctx.stroke(this.landP);
+      ctx.lineWidth = 7 / k; ctx.strokeStyle = "#e3e6e0"; ctx.stroke(this.landP);
+      ctx.fillStyle = "#f7efdc"; ctx.fill(this.landP);
+      ctx.lineWidth = 0.9 / k; ctx.strokeStyle = "rgba(74,46,24,.7)"; ctx.stroke(this.landP);
     }
     // a box [x0, y0, x1, y1] in world units -> view, fitted into the free part of the screen
     fit(box, free) {
