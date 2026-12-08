@@ -38,6 +38,11 @@ build and commit the generated files with it.
   and family members. Retell with short quotes and page numbers; never invent facts, dates or Hebrew.
   For the book's generations, the book wins unless a source says otherwise, and disagreements are
   written down, not silently resolved.
+- **Family tradition is kept, labeled.** Stories from the family document ("Copy of Laniado") or from
+  relatives that the books don't record go in `<aside class="tradition">`; where the books tell it
+  otherwise, `<aside class="tradition" data-v="differs">`, with the book's version in the main text and
+  a `source-note` below the box. Never delete a tradition because a book disagrees. The policy is on
+  the Sources page (`_build/pages4.py`).
 - **Living people are private.** They appear on the site by name only. Their dates, places, notes
   and senders' emails live in the private repo `JLaniado/laniado_family-inbox`, never in this
   public repo.

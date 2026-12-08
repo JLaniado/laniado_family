@@ -107,6 +107,18 @@ bio("avraham-hadarshan", "Avraham Laniado “HaDarshan”",
     Rabbi Yitzchak, called "the outstanding Rav." Rabbi Yitzchak's son Avraham married his cousin,
     the Ba'al HaKelim's daughter (see <a href="sons-in-law.html">the sons-in-law</a>).
   </p>
+  <p>
+    Of Rabbi Yitzchak the history says it has no details, except that a responsum of his is found
+    among the writings of Rabbi Tzedakah Chutzin, who answered him as "beloved of my heart, delight of
+    my soul… the perfect and all-encompassing Chacham, our teacher R. Yitzchak Laniado." The family
+    document tells it the same way, as proof that he too was a great rabbi.
+  </p>
+  <div class="source-note">
+    The book gives this letter twice: here, and again for Rabbi Yitzchak son of
+    <a href="shmuel-hamufla.html">Shmuel HaMufla</a> (p. 62, note 149). Its own note dates Rabbi
+    Tzedakah Chutzin to 1698–1773, which fits the later Rabbi Yitzchak, two centuries after this one.
+    This site reports both places and does not decide between them.
+  </div>
 
   <div class="source-note">
     The family document gave Rabbi Avraham's birth as 1586, which cannot be right, since his son
@@ -159,6 +171,13 @@ bio("shmuel-baal-hakelim", "Shmuel Laniado, the Ba'al HaKelim",
     trace their descent to King David. Rabbi Shmuel was accepted as Nasi over both communities, and
     sat as rabbi of Aleppo for close to forty years.
   </p>
+  <aside class="tradition" data-v="differs">
+    <p>The community of Aleppo wrote to the Beit Yosef asking him to be its chief rabbi. He answered
+    that he was too busy (some say he was writing the Shulchan Aruch) and would send "a man who is
+    like me." The old community, there since before the expulsion from Spain, would take as rabbi only
+    a man of the House of David. Rabbi Shmuel was not, but sent with those words he was accepted
+    without reserve, and he led the city for almost forty years.</p>
+  </aside>
 
   <h2 class="sub-title">The rabbi before him</h2>
   <p>
@@ -501,11 +520,13 @@ bio("shlomo-hazakein", "Shlomo Laniado “HaZaken”",
     marks that link as uncertain.
   </p>
 
+  <aside class="tradition">
+    <p>When Shabbtai Tzvi came to Syria, Rabbi Shlomo met him and believed he was the Mashiach. Then,
+    for a reason no one knows, he withdrew his support before others saw through him, and told
+    everyone to stop following him.</p>
+  </aside>
   <div class="source-note">
-    The family document says that when Shabbtai Tzvi passed through Syria, Rabbi Shlomo at first
-    believed in him, then turned away early and told the community to stop following him.
-    <em>Likutei HaMelitz</em> does not mention this. It fits the dates (Shabbtai Tzvi was in Aleppo in
-    1665), but this site has no written source for it beyond the family document.
+    <em>Likutei HaMelitz</em> does not mention this. Shabbtai Tzvi was in Aleppo in 1665.
   </div>
 """, "pp. 51–60",
     prev=("avraham-hamusmach.html", "Avraham HaMusmach"),
@@ -589,6 +610,11 @@ bio("shmuel-hamufla", "Shmuel Laniado “HaMufla”",
     "so that I should not, Heaven forbid, learn to be contentious… and just as I shall receive reward
     for the expounding, so for the withdrawing."
   </p>
+  <aside class="tradition" data-v="differs">
+    <p>The son answered only half of Rabbi Shimon's questions on his father and left the rest
+    unanswered on purpose, so that no one would think Rabbi Shimon was not a Torah scholar, Heaven
+    forbid.</p>
+  </aside>
   <p>
     Aleppo had a custom of calling extra people up to the Torah, with the reader repeating the
     reading. Rabbi Immanuel Chai Riki objected: it burdened the congregation and risked blessings said
@@ -612,14 +638,33 @@ bio("shmuel-hamufla", "Shmuel Laniado “HaMufla”",
     <p class="ep-src">An allusive poem: in the Hebrew its lines end, by turns, on “Mar” and “Rav.” The English is approximate.</p>
   </div>
   <p>
-    He left five sons: <a href="refael-shlomo-beit-dino.html">Rabbi Refael Shlomo</a>, Rabbi Avraham, Rabbi
-    Yitzchak, Rabbi Eliyahu (whose line went on to Jerusalem) and Rabbi Dovid.
+    He left five sons:
   </p>
+  <ul class="works-list">
+    <li><a href="refael-shlomo-beit-dino.html">Rabbi Refael Shlomo</a>, the eldest, who succeeded him.</li>
+    <li>Rabbi Avraham, son-in-law of Rabbi Michael Harari. He died young, in 1746. Two of his responsa
+      are in his brother's <em>Beis Dino shel Shlomo</em>, among them the ruling forbidding the eating
+      of vine leaves.</li>
+    <li>Rabbi Yitzchak. All that is recorded is a responsum of his in the writings of Rabbi Tzedakah
+      Chutzin, who greets him as "the complete and comprehensive sage."</li>
+    <li>Rabbi Eliyahu, a dayan of Aleppo, "a tzaddik and chasid, great in the revealed and the hidden
+      Torah." He signed the introductions to his brother's books. His line went on to Jerusalem.</li>
+    <li>Rabbi Dovid, also a dayan of Aleppo. He died on 21 Kislev 5560 (1799).</li>
+  </ul>
+  <p class="note">The family document makes Rabbi Avraham the father-in-law of Rabbi Michael Harari; the
+  book (p. 62, note 148) makes him his son-in-law.</p>
 
+  <aside class="tradition" data-v="differs">
+    <p>The Shelah HaKadosh, travelling from Poland to the Land of Israel, stopped in Syria for about
+    three weeks over the Yamim Noraim. He wrote that its people learned all day and slept little at
+    night, and that the chief rabbi, Rabbi Shmuel Laniado, was a scholar of the whole revealed and
+    hidden Torah: there was no teaching "that he did not know."</p>
+  </aside>
   <div class="source-note">
-    Two corrections to earlier versions of this page, which followed the family document. The
-    visitor who praised him was Rabbi Mordechai Yafeh Ashkenazi around 1745, not the Shelah
-    HaKadosh, who died in 1630. And the rhymed praise is by Rabbi Tzedakah Chutzin.
+    The Shelah died in 1630, more than a century before Rabbi Shmuel. The book identifies the visitor
+    whose praise is quoted above as Rabbi Mordechai Yafeh Ashkenazi, around 1745. The family document
+    also credits the rhymed praise to "Rabbi Yehuda Tzedaka"; the book gives it to Rabbi Tzedakah
+    Chutzin.
   </div>
 """, "pp. 61–71",
     prev=("shlomo-hazakein.html", "Shlomo HaZaken"),
@@ -687,6 +732,12 @@ bio("refael-shlomo-beit-dino", "Refael Shlomo Laniado, the MaHaRaShal",
     counts it equally to the credit of Aleppo's community, which deferred to its scholars then and, it
     says, still does.
   </p>
+  <aside class="tradition" data-v="differs">
+    <p>Three dangerous men, who fought with everyone and were said to have killed Jews, had a case
+    before him. They warned him that if he did not rule in their favour they would torture and kill
+    him. He answered that he would do whatever it took to uphold the Torah and the halacha, and ruled
+    as the law required. They did not harm him. The family says this happened to him many times.</p>
+  </aside>
 
   <h2 class="sub-title">The Señores Francos</h2>
   <p>
@@ -862,7 +913,8 @@ bio("efraim", "Ezra Efraim Laniado",
   </p>
   <p>
     His father's blessing was not fulfilled: he had no sons, and he did not live long. He died eleven
-    years after his father, on 28 Shevat 5565 (1805). Rabbi Avraham Sithon eulogized him in a sermon
+    years after his father, on 28 Shevat 5565 (1805), after about eighteen years in the rabbinate: he
+    was already serving in 1786–87, seven years before his father's death. Rabbi Avraham Sithon eulogized him in a sermon
     printed in his <em>Melel L'Avraham</em>. The story of the angel at the shofar, told on the
     <a href="../anecdotes.html#s-of-course-they-came">anecdotes page</a>, is the family's measure of his
     holiness.

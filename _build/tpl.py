@@ -14,7 +14,7 @@ NAV = [
     ("index.html", "Home", "home", "בית", "The journey, the twelve generations, and where to begin", "family-tree-manuscript.png", False),
     ("rabbis/index.html", "The rabbis", "rabbis", "רבני המשפחה", "Chief rabbis of Aleppo, the Jerusalem line, and the branches", "degel-machaneh-efraim.jpg", True),
     ("family-tree.html", "Family tree", "tree", "אילן יוחסין", "Ninety people across thirteen generations, to explore", "family-tree-manuscript.png", True),
-    ("anecdotes.html", "Anecdotes", "anecdotes", "מעשיות", "Seventeen stories, from a barrel of gold to Hebron in 1929", "yitzchak-1914.jpg", True),
+    ("anecdotes.html", "Anecdotes", "anecdotes", "מעשיות", "Nineteen stories, from a barrel of gold to Hebron in 1929", "yitzchak-1914.jpg", True),
     ("sifrei-kodesh.html", "Sifrei Kodesh", "sifrei", "ספרי קודש", "The family's books, Venice 1595 to Jerusalem 1933", "keli-yakar-1603.jpg", True),
     ("places.html", "Places", "places", "מקומות", "Aleppo, Tzefat, Venice, Jerusalem, Hebron and the Americas", "great-synagogue-aleppo.jpg", True),
     ("diaspora.html", "Diaspora", "diaspora", "תפוצות", "Where the family settled in the 20th century", "yitzchak-family.jpg", True),
@@ -125,6 +125,24 @@ def _ids(html):
     return re.sub(r'<(h2|h3) class="((?:section|sub)-title[^"]*)">(.+?)</\1>', add, html)
 
 
+# A passage told only in the family document ("Copy of Laniado"), or told there differently from
+# the books, is written as <aside class="tradition"> … </aside> (add data-v="differs" when the books
+# tell it otherwise). The books stay in the main text; the tradition is kept beside them, labeled.
+TRADITION_HEAD = {
+    "": "Told in the family document. The books do not record it.",
+    "differs": "As the family document tells it. The books tell it differently, as above.",
+}
+
+
+def _traditions(html):
+    def head(m):
+        v = m.group(1) or ""
+        return (f'<aside class="tradition{" differs" if v else ""}" aria-label="Family tradition">'
+                f'<p class="tr-k"><span class="tr-seal" lang="he" aria-hidden="true">מסורת</span>'
+                f'<span class="tr-t">Family tradition<em>{TRADITION_HEAD[v]}</em></span></p>')
+    return re.sub(r'<aside class="tradition"(?: data-v="(differs)")?>', head, html)
+
+
 def page(path, title, desc, active, body, footer, main_class="", head_extra="", scripts=(),
          before_main="", progress=True, body_class=""):
     prefix = "../" if path.startswith("rabbis/") else ""
@@ -162,7 +180,7 @@ def page(path, title, desc, active, body, footer, main_class="", head_extra="", 
 {index_html(prefix, active)}
 {heb(before_main)}
 <main id="main"{main_attr}>
-{_ids(heb(body).strip())}
+{_traditions(_ids(heb(body).strip()))}
 </main>
 
 {footer_html(prefix, footer)}

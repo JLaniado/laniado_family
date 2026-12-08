@@ -77,6 +77,11 @@ places = """
     Baghdad. Laniados also lived in Damascus. One of them, Yosef Chayim, died a martyr in the blood
     libel of 1840 (see the <a href="records.html">records</a>).
   </p>
+  <aside class="tradition">
+    <p>Many Laniados travelled to other countries to teach Torah or to learn it. The family's home was
+    Aleppo, but members of the family lived in Egypt, Iraq and Baghdad, the Land of Israel, Turkey,
+    Greece, the Netherlands and Italy.</p>
+  </aside>
 
   <h2 class="section-title" id="p-jerusalem-and-hebron" data-place="jerusalem hebron" data-branch="jerusalem" data-cap="Jerusalem and Hebron" data-s-k="Place" data-s-t="Jerusalem and Hebron" data-s-d="Jerusalem and Hebron" data-s-u="places.html#p-jerusalem-and-hebron">Jerusalem and Hebron</h2>
   <h3 class="sub-title" id="p-beit-el-and-rechovot-hanahar" data-place="jerusalem" data-branch="jerusalem" data-cap="Beit El and Rechovot HaNahar, Jerusalem" data-s-k="Place" data-s-t="Beit El and Rechovot HaNahar" data-s-d="Beit El and Rechovot HaNahar, Jerusalem" data-s-u="places.html#p-beit-el-and-rechovot-hanahar">Beit El and Rechovot HaNahar</h3>
@@ -148,9 +153,46 @@ sources = """
   <div class="lede-block">
     <p>
       Almost everything on this site comes from two family documents and the books they draw on.
-      Where the two disagree, the site follows the more detailed one and says so on the page.
+      The books lead; the family's own telling is kept beside them. See
+      <a href="#how-the-site-weighs-its-sources">how the site weighs its sources</a>.
     </p>
   </div>
+
+  <h2 class="section-title">How the site weighs its sources</h2>
+  <p>
+    The written sources come first: <em>Likutei HaMelitz</em>, Hacham Yitzchak's <em>Vayizra
+    Yitzchak</em>, <em>LaKedoshim Asher BaAretz</em>, <em>Kisei Shlomo</em> and the introductions to the
+    family's own books. They cite letters, responsa and gravestones, and the main text of every page
+    follows them.
+  </p>
+  <p>
+    The family document, "Copy of Laniado," records what the family remembers and tells. Much of it
+    has no written proof, and some of it disagrees with the books on dates or names. None of it is
+    left out. It appears in boxes marked <em>Family tradition</em>, with the seal
+    [[מסורת]] (<em>masoret</em>, tradition):
+  </p>
+  <ul class="works-list">
+    <li><strong>A gold box</strong> holds a story only the family document tells. The books are silent,
+      not contrary.</li>
+    <li><strong>A red-brown box</strong> holds the family's version where the books tell it otherwise.
+      The book's version stays in the main text, and a note under the box says where they differ.</li>
+  </ul>
+  <p>Where the family remembers:</p>
+  <ul class="works-list">
+    <li>The House of David and the Beit Yosef's letter: <a href="rabbis/shmuel-baal-hakelim.html">the Ba'al HaKelim</a></li>
+    <li>The ban on <em>Me'or Einayim</em>: <a href="rabbis/sons-in-law.html">the sons-in-law</a></li>
+    <li>Shabbtai Tzvi: <a href="rabbis/shlomo-hazakein.html">Shlomo HaZaken</a></li>
+    <li>The half-answered objections, and the Shelah's visit: <a href="rabbis/shmuel-hamufla.html">Shmuel HaMufla</a></li>
+    <li>The three men who threatened him: <a href="rabbis/refael-shlomo-beit-dino.html">the MaHaRaShal</a></li>
+    <li>Ohel Moed and the Turkish draft: <a href="rabbis/refael-shlomo-porat-yosef.html">Refael Shlomo of Porat Yosef</a></li>
+    <li>Rabbi Kaduri's bindings: <a href="rabbis/dovid-zion.html">Chacham Dovid Zion</a></li>
+    <li>Where the family travelled: <a href="places.html#p-alexandria-baghdad-and-damascus">Places</a></li>
+    <li>Two stories marked on the <a href="anecdotes.html">anecdotes</a> page</li>
+  </ul>
+  <p>
+    Everything else in the family document, its other stories, the children of Chacham Dovid Zion and
+    the list of other sages, agrees with the books and is told in the main text of each page.
+  </p>
 
   <h2 class="section-title">Primary sources</h2>
   <ul class="works-list">
@@ -233,8 +275,8 @@ sources = """
     <li><strong>Records.</strong> Nine rows in the genealogical records were corrected (listed on that page).</li>
   </ul>
   <p>
-    A few details remain that only the family document gives, such as Shlomo the Elder's meeting with
-    Shabbtai Tzvi. They are kept and labeled as such on their pages.
+    The family document's own versions of these passages are still on the site, in its
+    <em>Family tradition</em> boxes (see above).
   </p>
 
   <h2 class="section-title">What's still missing</h2>

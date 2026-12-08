@@ -46,7 +46,9 @@ webhook call is lost.
 3. **The book comes first for the old generations.** For the rabbis and the generations in
    *Likutei HaMelitz*, the tree follows the book. A suggestion that contradicts it is not merged as
    is: ask for the source, and if it holds up, record the disagreement in the person's `desc` or
-   profile page instead of silently replacing the book's version.
+   profile page instead of silently replacing the book's version. A family story with no written
+   source is still welcome: it goes on the person's profile in a *Family tradition* box
+   (`<aside class="tradition">` in `_build/`, see `CLAUDE.md`), never in place of the book.
 4. **Don't invent.** Write only what the sender or a source says. Fixing the form (splitting a
    name and a place, a typo) is fine. Adding facts is not, and that includes guessing the Hebrew
    spelling of a name the sender wrote in English letters, unless the same name is already on the

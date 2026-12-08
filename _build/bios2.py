@@ -294,10 +294,16 @@ bio("refael-shlomo-porat-yosef", "Refael Shlomo Laniado of Porat Yosef",
     your spirit hovers over us.</p>
   </div>
 
+  <aside class="tradition" data-v="differs">
+    <p>The Turkish government ruling the Land of Israel drafted all men, the yeshiva's students among
+    them; anyone who did not serve would be deported. Through the efforts of the Rishon LeZion, the
+    Turks agreed to cancel the draft if Ohel Moed's property were sold, and it was sold. The students
+    moved to the Doresh Zion study hall, but it was not the same: many had already fled to Egypt or
+    Bukhara. Porat Yosef opened in 1922 and took in Ohel Moed.</p>
+  </aside>
   <div class="source-note">
-    The family document dated the opening of Porat Yosef to 1922, and said Ohel Moed's building was
-    sold to cancel the Turkish draft. <em>Likutei HaMelitz</em> dates the dedication to Rosh Chodesh
-    Iyar 1923, and says the yeshiva was recognized by the authorities, which exempted its students.
+    <em>Likutei HaMelitz</em> dates Porat Yosef's dedication to Rosh Chodesh Iyar 1923, and says Ohel
+    Moed was recognized by the authorities, which exempted its students.
   </div>
 """, "pp. 119–127",
     prev=("meir-hasofer.html", "Meir HaSofer"),
@@ -448,12 +454,14 @@ bio("sons-in-law", "The sons-in-law of the Ba'al HaKelim",
     <li>[[שפתי כהן]] (<em>Siftei Kohen</em>), probably also his: a commentary on the Torah "by way of the plain meaning and the sod," with "novel gematrias, choice insights for wisdom, and secrets for those who know the way of truth." Its title page calls him "the aged chassid… whose Torah shines and rises today in Aram Tzova." Printed in Venice, proofread by Rabbi Yitzchak Gershon</li>
   </ul>
 
+  <aside class="tradition">
+    <p>Toward the end of his life the Beit Yosef, too weak to write, dictated a letter banning the book
+    <em>Me'or Einayim</em>. It was signed by the Beit Yosef, Rabbi Moshe Alshich, Rabbi Avraham Laniado
+    and other great men of Tzefat. The original letter was recently sold for $82,000.</p>
+  </aside>
   <div class="source-note">
-    The family document adds that Rabbi Avraham co-signed, with the Beit Yosef and Rabbi Moshe
-    Alshich, the letter banning the book <em>Me'or Einayim</em>, and that the original letter later
-    sold for $82,000. <em>Likutei HaMelitz</em> does not mention this. It does note, in the name of
-    <em>Otzar Yisrael</em>, that responsa of his were printed in Vienna in 1860, and says the claim
-    needs checking.
+    <em>Likutei HaMelitz</em> does note, in the name of <em>Otzar Yisrael</em>, that responsa of his were
+    printed in Vienna in 1860, and says the claim needs checking.
   </div>
 """, "pp. 44–50",
     prev=("shmuel-baal-hakelim.html", "Shmuel, the Ba'al HaKelim"))
@@ -724,9 +732,9 @@ bio("dovid-zion", "Chacham Dovid Zion Laniado",
     9 Marcheshvan 5730.</p>
     <p class="ep-src">The stone also carries three verses and the initials of <em>Ana BeKoach</em>.</p>
   </div>
-  <div class="source-note">
-    The family document also says that some of his books were bound by the Kabbalist Rabbi Yitzchak
-    Kaduri. <em>Likutei HaMelitz</em> does not mention this.
-  </div>
+  <aside class="tradition">
+    <p>He loved books and kept a large library, many of its volumes bound by the Kabbalist Rabbi
+    Yitzchak Kaduri.</p>
+  </aside>
 """, "pp. 143–151",
     prev=("yitzchak-vayizra-yitzchak.html", "Rabbi Yitzchak, Vayizra Yitzchak"))

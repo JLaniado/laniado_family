@@ -24,6 +24,11 @@ stories = [
     Land of Israel and stopped in Aleppo. He found men who studied Talmud and Kabbalah "nights and
     days, summer and winter alike… at midnight they rise." At their head, he wrote, stood Rabbi Shmuel
     Laniado: "no secret is hidden from him." """),
+("Half an answer", "rabbis/shmuel-hamufla.html", "Rabbi Shmuel HaMufla", """
+    Rabbi Shmuel HaMufla and Rabbi Shimon Dweck HaKohen argued over halacha for years, and Rabbi
+    Shimon put his objections in writing. When Rabbi Shmuel's son came to answer them, he answered
+    only half and left the rest on purpose. He did not want anyone to think, Heaven forbid, that Rabbi
+    Shimon was not a Torah scholar.""", "tradition"),
 ("The funeral of a simple man", "rabbis/refael-shlomo-beit-dino.html", "the MaHaRaShal", """
     The MaHaRaShal's custom was to walk four cubits behind a bier and go back to his studies. When a
     poor water-carrier died, he walked all the way to the cemetery in pouring rain, ignoring everyone
@@ -71,6 +76,12 @@ stories = [
     MaHaRaShal sent the burial society to dig his grave. He eulogized him with the verse "I did not
     heed the voice of my teachers," and taught the lesson of Kohelet: "He who breaches a fence, a
     snake shall bite him." """),
+("“Whatever it takes”", "rabbis/refael-shlomo-beit-dino.html", "the MaHaRaShal", """
+    Three men who fought with everyone, and who were said to have killed Jews, had a case before the
+    MaHaRaShal. They told him that unless he ruled for them, they would torture and kill him. "I will
+    do whatever it takes to uphold the Torah and the halacha," he answered, and ruled as the law
+    required. They did not touch him. The family says it happened to him many times, and he never
+    gave way.""", "tradition"),
 ("“Be very, very humble of spirit”", "rabbis/refael-shlomo-beit-dino.html", "the MaHaRaShal", """
     A childless man was told in a dream to go to "Rabbi Levitas of Yavneh," the sage of the Mishnah
     who taught "be very, very humble of spirit." Puzzled, he went to the MaHaRaShal. The rabbi sent
@@ -116,7 +127,10 @@ BRANCH = {"shmuel-baal-hakelim": "aleppo", "shlomo-hazakein": "aleppo", "shmuel-
           "efraim": "aleppo", "avraham-hamechaven": "jerusalem", "refael-shlomo-porat-yosef": "jerusalem", "dovid-zion": "malchi"}
 slug = lambda t: _re.sub(r"[^a-z0-9]+", "-", t.lower().replace("’", "").replace("'", "")).strip("-")
 index, body = [], []
-for i, (title, href, who, text) in enumerate(stories):
+WORDS = {17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty", 21: "Twenty-one", 22: "Twenty-two"}
+TRAD = ' <span class="s-trad" title="Told in the family document; the books do not record it">Family tradition</span>'
+for i, (title, href, who, text, *kind) in enumerate(stories):
+    trad = bool(kind) and kind[0] == "tradition"
     sid = "s-" + slug(title.strip("“”"))
     b = BRANCH.get(href[7:-5], "aleppo")
     plain = _re.sub(r"<[^>]+>", "", text).strip().replace('"', "&quot;")
@@ -126,14 +140,14 @@ for i, (title, href, who, text) in enumerate(stories):
       <p class="s-num" lang="he">{gershayim(i + 1)}<span class="n" lang="en">{i + 1} of {len(stories)}</span></p>
       <h2>{title}</h2>
       <p class="initial-p">{text.strip()}</p>
-      <p class="s-who">From the life of <a href="{href}">{who}</a></p>
+      <p class="s-who">From the life of <a href="{href}">{who}</a>{TRAD if trad else ""}</p>
     </article>""")
 
 content = f"""
   <p class="crumbs"><a href="index.html">Home</a> / Anecdotes and teachings</p>
   <div class="stories-layout">
     <nav class="story-index" aria-label="The stories">
-      <h2>Seventeen stories</h2>
+      <h2>{WORDS.get(len(stories), len(stories))} stories</h2>
       <ol>
 {chr(10).join(index)}
       </ol>
@@ -145,8 +159,9 @@ content = f"""
         <p>
           These are the stories the family and the city of Aleppo kept telling about its rabbis. Most
           come from the “Praises of the Rabbis of Aram Tzova” at the end of <em>LaKedoshim Asher
-          BaAretz</em>, and from <em>Likutei HaMelitz</em>. They are told here in order of time, and each
-          links to the life of the rabbi it belongs to.
+          BaAretz</em>, and from <em>Likutei HaMelitz</em>. A few are known only from the family's own
+          telling; they are marked <em>Family tradition</em>. They are told here in order of time, and
+          each links to the life of the rabbi it belongs to.
         </p>
       </div>
 {"".join(body)}
