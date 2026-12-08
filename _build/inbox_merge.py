@@ -45,7 +45,11 @@ def api(path, method="GET", data=None):
 
 
 def approved_issues():
-    out = api(f"/repos/{INBOX}/issues?state=open&labels=approved&per_page=50&sort=created&direction=asc") or []
+    out = api(f"/repos/{INBOX}/issues?state=open&labels=approved&per_page=50&sort=created&direction=asc")
+    if out is None:
+        raise SystemExit(f"Cannot read the inbox {INBOX}: INBOX_TOKEN needs access to that repository, "
+                         "with the permission Issues: Read and write.")
+    print(f"Read the inbox {INBOX}: {len(out)} approved suggestion(s) waiting.")
     return [i for i in out if "pull_request" not in i]
 
 
