@@ -11,3 +11,4 @@ for f in bios1 bios2 pages1 pages2 pages3 pages4 home treepage contribute hospit
   python3 "$B/$f.py" "$B"
 done
 if [ "$1" = "--map" ]; then node "$B/mapbuild.mjs" "${MAPDEPS:?set MAPDEPS}" "$B/.."; fi
+python3 "$B/stamp.py"   # last: version tags on every page's css and js links
