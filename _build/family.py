@@ -4,7 +4,7 @@ This module loads those files, checks them, and derives everything else the site
 the nested tree the explorer draws, each person's line of descent, and family-data.js.
 
 A person file holds (all optional except id and en):
-  id, en, he, title, dates (as displayed), born {year, place}, died {year, place}, desc,
+  id, en, he (Hebrew letters), heLatin (the Hebrew name in English letters), title, dates (as displayed), born {year, place}, died {year, place}, desc,
   parents        [id or {"id": .., "certainty": "uncertain"}], at most two
   spouses        [id]  (kept symmetric)
   marriedChildOf {"id": .., "label": .., "fromLabel": ..}  married a child of this person,
@@ -30,7 +30,7 @@ def _heb_num(n):
 HEB_NUM = {n: _heb_num(n) for n in range(1, 100)}
 
 BRANCHES = json.load(open(os.path.join(DATA, "branches.json"), encoding="utf-8"))
-CORE = ("he", "title", "dates", "desc", "link", "gen", "chief", "founder", "collapsed")
+CORE = ("he", "heLatin", "title", "dates", "desc", "link", "gen", "chief", "founder", "collapsed")
 
 
 def load_people():

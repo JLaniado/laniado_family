@@ -16,8 +16,9 @@ def flat():
         n = FAM.NODES[pid]
         p = {"id": pid, "en": r["en"]}
         living = r.get("privacy") == "living"
-        if r.get("he"):
-            p["he"] = r["he"]
+        for k in ("he", "heLatin"):
+            if r.get(k):
+                p[k] = r[k]
         if not living:
             for k in ("title", "dates", "desc"):
                 if r.get(k):

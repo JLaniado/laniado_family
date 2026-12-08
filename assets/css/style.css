@@ -2265,3 +2265,21 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
   .ct-grid { grid-template-columns: 1fr; }
   .ct-chosen { padding: 14px; }
 }
+
+/* Hebrew names in either script, and the on-screen Hebrew keyboard */
+.ct-he { position: relative; display: block; }
+.ct-form .ct-he input { padding-right: 50px; font-family: var(--serif), var(--hebrew); }
+.ct-kb-btn {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 34px; border-radius: 6px;
+  border: 1px solid var(--rule-2); background: var(--card); font-family: var(--hebrew); font-size: 17px; color: var(--lapis); cursor: pointer;
+}
+.ct-kb-btn:hover, .ct-kb-btn[aria-expanded="true"] { background: var(--lapis); color: var(--gold-bright); border-color: var(--lapis); }
+.ct-kb { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 6px; padding: 8px; border-radius: 8px; background: var(--paper-2); border: 1px solid var(--rule); direction: rtl; }
+.ct-kb button { height: 36px; border: 1px solid var(--rule-2); border-radius: 5px; background: var(--card); font-family: var(--hebrew); font-size: 18px; color: var(--ink); cursor: pointer; padding: 0; }
+.ct-kb button:hover { border-color: var(--lapis); color: var(--lapis); }
+.ct-kb button:active { background: var(--lapis-t); }
+.ct-kb button.wide { grid-column: span 2; font-family: var(--sans); font-size: 12.5px; color: var(--ink-2); direction: ltr; }
+.tn .hel { font-family: var(--serif); font-style: italic; font-size: 13.5px; fill: var(--ink-2); }
+.dr-hel { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); margin: 0 0 6px; }
+.dr-hel em { font-family: var(--serif); font-size: 17px; color: var(--ink-2); }
+@media (max-width: 600px) { .ct-kb { grid-template-columns: repeat(8, 1fr); } }

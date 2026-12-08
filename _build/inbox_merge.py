@@ -27,7 +27,7 @@ INBOX = os.environ.get("INBOX_REPO", "JLaniado/laniado_family-inbox")
 SITE_REPO = os.environ.get("SITE_REPO", "JLaniado/laniado_family")
 SITE_URL = os.environ.get("SITE_URL", "https://jlaniado.github.io/laniado_family")
 THIS_YEAR = datetime.date.today().year
-FIELDS = ("en", "he", "title", "dates", "desc", "born", "died")
+FIELDS = ("en", "he", "heLatin", "title", "dates", "desc", "born", "died")
 
 
 # ------------------------------------------------------------------ GitHub
@@ -102,7 +102,7 @@ def load(pid):
         return json.load(f)
 
 
-ORDER = ["id", "en", "he", "title", "dates", "born", "died", "desc", "parents", "spouses", "marriedChildOf",
+ORDER = ["id", "en", "he", "heLatin", "title", "dates", "born", "died", "desc", "parents", "spouses", "marriedChildOf",
          "descendsFrom", "order", "branch", "gen", "chief", "founder", "collapsed", "link", "privacy", "sources"]
 
 
@@ -136,6 +136,11 @@ def is_living(q):
     return bool(y and y > THIS_YEAR - 100)
 
 
+def he_field(value):
+    """A Hebrew name goes in `he` when written in Hebrew letters, in `heLatin` when written in English letters."""
+    return "he" if re.search(r"[\u0590-\u05FF]", value) else "heLatin"
+
+
 def clean_life(d):
     if not isinstance(d, dict):
         return None
@@ -163,8 +168,10 @@ def create(ctx, q, parents=(), spouses=(), src=""):
     """A new person record from a submitted description. Living people are published by name only."""
     pid = ctx.new_id(q["en"])
     rec = {"id": pid, "en": q["en"].strip()}
-    if (q.get("he") or "").strip():
-        rec["he"] = q["he"].strip()
+    for k in ("he", "heLatin"):
+        v = (q.get(k) or "").strip()
+        if v:
+            rec[he_field(v)] = v
     living = is_living(q)
     born, died = clean_life(q.get("born")), clean_life(q.get("died"))
     if living:
@@ -212,6 +219,8 @@ def apply_correction(ctx, p, src):
                 continue
         else:
             to = (to or "").strip() if isinstance(to, str) else to
+            if k in ("he", "heLatin") and to:
+                k = he_field(to)
         if to in (None, "", {}):
             rec.pop(k, None)
         else:
@@ -289,7 +298,8 @@ def apply_line(ctx, p, src):
         pid = create(ctx, q, parents=[parent], src=src)
         sp = q.get("spouse") or {}
         if (sp.get("en") or "").strip():
-            create(ctx, {"en": sp["en"], "he": sp.get("he", ""), "living": is_living(q)}, spouses=[pid], src=src)
+            create(ctx, {"en": sp["en"], "he": sp.get("he", ""), "heLatin": sp.get("heLatin", ""), "living": is_living(q)},
+                   spouses=[pid], src=src)
         parent = pid
 
 
@@ -388,8 +398,8 @@ def review_notes(p):
         if not isinstance(q, dict):
             return
         if q.get("he") and not HEBREW.search(q["he"]):
-            notes.append(f"{where}: the Hebrew name \u201c{q['he']}\u201d is not in Hebrew letters. Write it in Hebrew, "
-                         "or move it into the note.")
+            notes.append(f"{where}: the Hebrew name \u201c{q['he']}\u201d is in English letters, and will be shown that way. "
+                         "If you know the Hebrew spelling, put it in \"he\" and move this to \"heLatin\" to show both.")
         b, d = year_of(q.get("born")), year_of(q.get("died"))
         if b and d and d < b:
             notes.append(f"{where}: the death year is before the birth year.")
@@ -430,7 +440,8 @@ def review_notes(p):
             notes.append(f"There is no person `{p.get('person')}` on the tree.")
         ch = p.get("changes") or {}
         if "he" in ch and ch["he"].get("to") and not HEBREW.search(ch["he"]["to"]):
-            notes.append(f"The new Hebrew name \u201c{ch['he']['to']}\u201d is not in Hebrew letters.")
+            notes.append(f"The Hebrew name \u201c{ch['he']['to']}\u201d is in English letters: it is kept as how the name "
+                         "sounds (heLatin), and any Hebrew spelling already on the tree stays.")
         if "en" in ch:
             notes.append(f"The name changes from \u201c{ch['en'].get('from')}\u201d to \u201c{ch['en'].get('to')}\u201d. "
                          "Check that it is a correction and not a different person.")

@@ -161,8 +161,9 @@
       const st = el("text", { class: "seal-t", x: 22, y: 25 }, inner);
       st.textContent = HEB[n.gen];
     }
-    const hasHe = !!n.he;
-    if (hasHe) fit(el("text", { class: "he", x: W - 12, y: 26, "text-anchor": "end" }, inner), n.he, n.gen ? W - 52 : W - 26);
+    const hasHe = !!(n.he || n.heLatin);
+    if (n.he) fit(el("text", { class: "he", x: W - 12, y: 26, "text-anchor": "end" }, inner), n.he, n.gen ? W - 52 : W - 26);
+    else if (n.heLatin) fit(el("text", { class: "hel", x: W - 12, y: 26, "text-anchor": "end" }, inner), n.heLatin, n.gen ? W - 52 : W - 26);
     fit(el("text", { class: "en", x: 14, y: hasHe ? 49 : 36 }, inner), label(n), W - 26);
     if (n.title) fit(el("text", { class: "ti", x: 14, y: hasHe ? 65 : 52 }, inner), n.title, W - 26);
     if (n.dates) fit(el("text", { class: "dt", x: 14, y: H - 10 }, inner), n.dates, n.link ? W - 90 : W - 26);
@@ -448,6 +449,7 @@
     drBody.innerHTML = `
       <p class="dr-folio">${n.row >= 2 ? `<span class="heb" lang="he">דור ${HEB[n.row - 1]}</span>` : `<span class="heb" lang="he">שורש</span>`}<span>${genText(n)}</span><span class="br"><i></i>${esc(B.en)}</span></p>
       ${n.he ? `<p class="dr-he" lang="he" dir="rtl" data-vt-name>${esc(n.he)}</p>` : ""}
+      ${n.heLatin ? `<p class="dr-hel"><em>${esc(n.heLatin)}</em> · Hebrew name</p>` : ""}
       <h2 class="dr-en">${esc(label(n))}</h2>
       ${n.title ? `<p class="dr-title">${esc(n.title)}</p>` : ""}
       ${n.dates ? `<p class="dr-dates">${esc(n.dates)}</p>` : ""}
@@ -638,7 +640,7 @@
   const sList = host.querySelector(".ex-results");
   const fold = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[̀-֑ͯ-ׇ’'"“”״׳().]/g, "");
   const skel = (s) => fold(s).replace(/ch|kh/g, "h").replace(/tz|ts/g, "z").replace(/v/g, "b").replace(/k/g, "c").replace(/(\w)[aeiouy]+/g, "$1");
-  const people = [...byId.values()].map((n) => ({ n, t: fold(`${label(n)} ${n.title || ""}`), h: n.he || "", d: fold(n.desc), s: skel(`${label(n)} ${n.title || ""}`) }));
+  const people = [...byId.values()].map((n) => ({ n, t: fold(`${label(n)} ${n.title || ""} ${n.heLatin || ""}`), h: n.he || "", d: fold(n.desc), s: skel(`${label(n)} ${n.title || ""}`) }));
   let sItems = [], sSel = 0;
   function sRender() {
     const q = fold(sInput.value.trim());
@@ -654,7 +656,7 @@
       return [s, p.n];
     }).filter((x) => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 12).map((x) => x[1]);
     sSel = 0;
-    sList.innerHTML = sItems.length ? sItems.map((n, i) => `<button type="button" role="option" class="b-${n.branch}" data-i="${i}" aria-selected="${i === 0}"><i></i><span>${esc(label(n))}</span><span class="h" lang="he">${esc(n.he)}</span><small>${esc([n.title, n.dates, genText(n)].filter(Boolean).join(" · "))}</small></button>`).join("")
+    sList.innerHTML = sItems.length ? sItems.map((n, i) => `<button type="button" role="option" class="b-${n.branch}" data-i="${i}" aria-selected="${i === 0}"><i></i><span>${esc(label(n))}</span><span class="h" lang="he">${esc(n.he || n.heLatin)}</span><small>${esc([n.title, n.dates, genText(n)].filter(Boolean).join(" · "))}</small></button>`).join("")
       : `<p class="note" style="padding:8px 10px;margin:0">No one by that name in the tree. The <a href="records.html">records</a> list more Laniados.</p>`;
     sList.classList.add("on");
   }

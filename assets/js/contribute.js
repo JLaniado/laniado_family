@@ -41,8 +41,47 @@
     return out;
   };
 
+  /* ------------------------------------------- Hebrew names, either script */
+  // A Hebrew-name box takes Hebrew or English letters (dir=auto follows what is typed), with an
+  // on-screen Hebrew keyboard for people without one.
+  const KEYS = "א ב ג ד ה ו ז ח ט י כ ך ל מ ם נ ן ס ע פ ף צ ץ ק ר ש ת ׳ ״".split(" ");
+  const heInput = (attrs) => `<span class="ct-he"><input ${attrs} dir="auto" maxlength="160" autocomplete="off">` +
+    `<button type="button" class="ct-kb-btn" aria-expanded="false" aria-label="Type in Hebrew letters" title="Hebrew keyboard">א</button></span>`;
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  form.addEventListener("click", (e) => {
+    const t = e.target.closest(".ct-kb-btn, .ct-kb button");
+    if (!t) return;
+    e.preventDefault();
+    if (t.classList.contains("ct-kb-btn")) {
+      const wrap = t.closest(".ct-he");
+      let kb = wrap.nextElementSibling && wrap.nextElementSibling.classList.contains("ct-kb") ? wrap.nextElementSibling : null;
+      if (kb) { kb.remove(); t.setAttribute("aria-expanded", "false"); return; }
+      kb = document.createElement("div");
+      kb.className = "ct-kb";
+      kb.setAttribute("role", "group");
+      kb.setAttribute("aria-label", "Hebrew letters");
+      kb.innerHTML = KEYS.map((k) => `<button type="button" lang="he" data-k="${k}">${k}</button>`).join("") +
+        `<button type="button" class="wide" data-k=" ">space</button><button type="button" class="wide" data-k="back" aria-label="Delete">⌫</button>`;
+      wrap.after(kb);
+      t.setAttribute("aria-expanded", "true");
+      return;
+    }
+    const input = t.closest(".ct-kb").previousElementSibling.querySelector("input");
+    const a = input.selectionStart ?? input.value.length, b = input.selectionEnd ?? a;
+    if (t.dataset.k === "back") {
+      const from = a === b ? Math.max(0, a - 1) : a;
+      input.value = input.value.slice(0, from) + input.value.slice(b);
+      input.setSelectionRange(from, from);
+    } else {
+      input.value = input.value.slice(0, a) + t.dataset.k + input.value.slice(b);
+      input.setSelectionRange(a + 1, a + 1);
+    }
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    if (!coarse) input.focus();
+  });
+
   /* ------------------------------------------------------------ search */
-  const index = PEOPLE.map((p) => ({ p, hay: norm([p.en, p.he, p.title, p.dates, p.id].join(" ")) }));
+  const index = PEOPLE.map((p) => ({ p, hay: norm([p.en, p.he, p.heLatin, p.title, p.dates, p.id].join(" ")) }));
   function find(q, exclude) {
     const words = norm(q).split(/\s+/).filter(Boolean);
     if (!words.length) return [];
@@ -75,7 +114,7 @@
       box.setAttribute("aria-expanded", String(!list.hidden));
       list.innerHTML = items.length
         ? items.map((p, i) => `<button type="button" role="option" id="ct-o-${n}-${i}" class="b-${p.b}" data-i="${i}" aria-selected="${i === 0}">
-            <i></i><span class="n">${esc(label(p))}${p.he ? ` <span lang="he" dir="rtl">${esc(p.he)}</span>` : ""}</span><small>${esc(meta(p))}</small></button>`).join("")
+            <i></i><span class="n">${esc(label(p))}${p.he || p.heLatin ? ` <span dir="auto">${esc(p.he || p.heLatin)}</span>` : ""}</span><small>${esc(meta(p))}</small></button>`).join("")
         : `<p class="ct-none">No one on the tree matches “${esc(input.value)}”. Try another spelling, or the Hebrew name.</p>`;
       if (items.length) input.setAttribute("aria-activedescendant", `ct-o-${n}-0`);
     };
@@ -104,7 +143,7 @@
   function card(p, change) {
     const bits = [p.title, p.dates, genText(p), relOf(p)].filter(Boolean).map(esc).join(" · ");
     return `<div class="ct-chosen b-${p.b}">
-      <div><p class="ct-cn">${esc(label(p))}${p.he ? ` <span lang="he" dir="rtl">${esc(p.he)}</span>` : ""}</p>
+      <div><p class="ct-cn">${esc(label(p))}${p.he || p.heLatin ? ` <span dir="auto">${esc(p.he || p.heLatin)}</span>` : ""}</p>
       <p class="ct-cm">${bits}${p.living ? " · living" : ""}</p></div>
       <div class="ct-ca"><a href="family-tree.html#${esc(p.id)}" target="_blank" rel="noopener">See in the tree ↗</a>
       ${change ? `<button type="button" data-change>Choose someone else</button>` : ""}</div></div>`;
@@ -137,7 +176,7 @@
   const cPanel = panels.correct;
   const FIELDS = [
     ["en", "Name", "As it should read on the tree, in English letters."],
-    ["he", "Hebrew name", "In Hebrew letters, for example חיים.", "rtl"],
+    ["he", "Hebrew name", "In Hebrew letters, or as it sounds in English letters (Haim). The א button types Hebrew.", "he"],
     ["title", "Title, or what they were known as", "For example, a rabbinic title or the name of their book."],
     ["dates", "Dates as the tree shows them", "Only if they read wrongly. Otherwise use born and died below."],
     ["born", "Born"],
@@ -160,9 +199,10 @@
           ${p.living ? `<span class="ct-hint">Kept private: the site never shows dates or places of living people.</span>` : ""}
           <span class="ct-was" hidden></span></fieldset>`;
       }
-      const v = esc(p[k] || "");
+      const v = esc(k === "he" ? p.he || p.heLatin || "" : p[k] || "");
       const ctl = how === "textarea" ? `<textarea name="c-${k}" rows="3" maxlength="2000">${v}</textarea>`
-        : `<input name="c-${k}" value="${v}" maxlength="160"${how === "rtl" ? ' dir="rtl" lang="he"' : ""}>`;
+        : how === "he" ? heInput(`name="c-he" value="${v}"`)
+        : `<input name="c-${k}" value="${v}" maxlength="160">`;
       return `<label class="ct-field${how === "textarea" ? " wide" : ""}" data-k="${k}"><span class="ct-l">${l}</span>${ctl}${hint ? `<span class="ct-hint">${hint}</span>` : ""}<span class="ct-was" hidden></span></label>`;
     }).join("");
     drawRels();
@@ -188,7 +228,7 @@
       } else {
         const el = form.elements["c-" + k];
         if (!el) continue;
-        const to = el.value.trim(), from = p[k] || "";
+        const to = el.value.trim(), from = (k === "he" ? p.he || p.heLatin : p[k]) || "";
         if (to !== from) out[k] = { from: from || null, to };
       }
     }
@@ -212,7 +252,7 @@
       if (k === "born" || k === "died") {
         form.elements[`c-${k}-year`].value = (p[k] || {}).year || "";
         form.elements[`c-${k}-place`].value = (p[k] || {}).place || "";
-      } else form.elements["c-" + k].value = p[k] || "";
+      } else form.elements["c-" + k].value = (k === "he" ? p.he || p.heLatin : p[k]) || "";
       form.elements[k === "born" || k === "died" ? `c-${k}-year` : "c-" + k].dispatchEvent(new Event("input", { bubbles: true }));
       return;
     }
@@ -278,7 +318,7 @@
   function newPersonForm(host, { title, onAdd, spouse }) {
     host.innerHTML = `<div class="ct-new"><p class="ct-l">${esc(title)}</p><div class="ct-grid">
       <label class="ct-field"><span class="ct-l">Name</span><input data-n="en" maxlength="160"></label>
-      <label class="ct-field"><span class="ct-l">Hebrew name</span><input data-n="he" dir="rtl" lang="he" maxlength="160"><span class="ct-hint">Optional. In Hebrew letters, for example חיים.</span></label>
+      <label class="ct-field"><span class="ct-l">Hebrew name</span>${heInput('data-n="he"')}<span class="ct-hint">Optional. In Hebrew letters, or as it sounds in English letters (Haim). The א button types Hebrew.</span></label>
       <fieldset class="ct-life"><legend class="ct-l">Born</legend><input data-n="born.year" placeholder="Year" maxlength="40"><input data-n="born.place" placeholder="Place" maxlength="160"></fieldset>
       <fieldset class="ct-life"><legend class="ct-l">Died</legend><input data-n="died.year" placeholder="Year" maxlength="40"><input data-n="died.place" placeholder="Place" maxlength="160"></fieldset>
       ${spouse ? `<label class="ct-field"><span class="ct-l">Married to</span><input data-n="spouse.en" maxlength="160"><span class="ct-hint">Optional. Their husband or wife.</span></label>` : ""}
@@ -406,7 +446,7 @@
         <button type="button" class="ct-gen-x" aria-label="Remove this generation">remove</button></div>
       <div class="ct-grid">
         <label class="ct-field"><span class="ct-l">Name</span><input data-n="en" maxlength="160"></label>
-        <label class="ct-field"><span class="ct-l">Hebrew name</span><input data-n="he" dir="rtl" lang="he" maxlength="160"><span class="ct-hint">Optional. In Hebrew letters, for example חיים.</span></label>
+        <label class="ct-field"><span class="ct-l">Hebrew name</span>${heInput('data-n="he"')}<span class="ct-hint">Optional. In Hebrew letters, or as it sounds in English letters (Haim). The א button types Hebrew.</span></label>
         <fieldset class="ct-life"><legend class="ct-l">Born</legend><input data-n="born.year" placeholder="Year" maxlength="40" aria-label="Born: year"><input data-n="born.place" placeholder="Place" maxlength="160" aria-label="Born: place"></fieldset>
         <fieldset class="ct-life"><legend class="ct-l">Died</legend><input data-n="died.year" placeholder="Year" maxlength="40" aria-label="Died: year"><input data-n="died.place" placeholder="Place" maxlength="160" aria-label="Died: place"></fieldset>
         <label class="ct-field"><span class="ct-l">Married to</span><input data-n="spouse.en" maxlength="160"><span class="ct-hint">Optional</span></label>

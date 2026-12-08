@@ -47,8 +47,10 @@ webhook call is lost.
    *Likutei HaMelitz*, the tree follows the book. A suggestion that contradicts it is not merged as
    is: ask for the source, and if it holds up, record the disagreement in the person's `desc` or
    profile page instead of silently replacing the book's version.
-4. **Don't invent.** Write only what the sender or a source says. Fixing the form (spelling a Hebrew
-   name in Hebrew letters, splitting a name and a place) is fine. Adding facts is not.
+4. **Don't invent.** Write only what the sender or a source says. Fixing the form (splitting a
+   name and a place, a typo) is fine. Adding facts is not, and that includes guessing the Hebrew
+   spelling of a name the sender wrote in English letters, unless the same name is already on the
+   tree or the family confirms it.
 5. **`source-documents/` is never published.** Use it to check facts. The Pages deploy leaves it out,
    along with `data/`, `_build/`, `inbox-worker/`, `docs/` and every dot-folder.
 6. **Senders are answered by email, by a person.** Agents draft replies; they do not send them
@@ -84,7 +86,7 @@ python3 _build/inbox_merge.py preview 12
 
 This changes nothing. It prints:
 
-- **Review notes**: automatic warnings worth a look. Hebrew names not in Hebrew letters, impossible
+- **Review notes**: automatic warnings worth a look. Hebrew names written in English letters, impossible
   dates, a child born less than 12 or more than 65 years after the parent, a possible duplicate
   (the parent already has a child with that first name), living spouses who will appear by name,
   contact details inside a note or memory, a correction to someone with a profile page, no source.
@@ -107,7 +109,7 @@ page N). Cite page numbers when you rely on it.
 | Situation | Action |
 |---|---|
 | Correct and complete | Approve as is |
-| Right in substance, wrong in form (Hebrew in Latin letters, name and place in one field, a typo) | Edit the data, then approve |
+| Right in substance, wrong in form (name and place in one field, a typo) | Edit the data, then approve |
 | Partly right | Edit out the doubtful part, approve the rest, and tell the sender what was left out and why |
 | Plausible but unsourced, and it touches the book's generations or changes an established fact | Label `needs-info` and ask the sender for a source |
 | The ancestor could not be found (`"anchor": ""`) | Find them on the tree, put their id in `anchor`; if they are not on the tree, `needs-info` |
@@ -181,7 +183,7 @@ cloud agent sessions where other `gh` commands may be unavailable.
 - [ ] Is it the right person? Open them on the tree. A changed **name** may really be a different person.
 - [ ] **Dates:** born before died, plausible against parents and children. Years like "about 1850"
       are fine. Places in the place field, not in the year.
-- [ ] **Hebrew name** in Hebrew letters.
+- [ ] **Hebrew name**: Hebrew or English letters are both fine (recipe below).
 - [ ] **Parents:** at most two. Removing a parent must not cut a branch off (the merge refuses it if it does).
 - [ ] **New people** in the relationships: not already on the tree under another spelling? Living or not?
 - [ ] **Profile pages:** if the person has a page in `rabbis/`, the merge changes the tree, not the
@@ -206,7 +208,7 @@ cloud agent sessions where other `gh` commands may be unavailable.
       anchor the line on that child and drop the first generation (recipe below).
 - [ ] **Generations:** each one is a child of the one before. Birth years should step down
       20–40 years at a time.
-- [ ] **Hebrew names** in Hebrew letters.
+- [ ] **Hebrew names**: Hebrew or English letters are both fine (recipe below).
 - [ ] **Living people** (most of a new line): they appear by name only. Spouses appear by name too.
       Confirm the sender is happy with that if they are someone else's living spouse.
 - [ ] **Sender's relationship** matches the line (for example "great-grandson of X" means three
@@ -227,7 +229,9 @@ Only `source` is used, in the new person's `sources`.
 ```
 
 `spouse` only exists in a line. `note` becomes the public `desc`, unless the person is living, in
-which case it goes to the private records.
+which case it goes to the private records. `he` can be written in Hebrew or English letters: the
+merge files it as `he` (Hebrew letters) or `heLatin` (English letters, shown in italics as how
+the name sounds). A person may have both, as `"he"` and `"heLatin"`.
 
 **Correction:**
 
@@ -241,7 +245,7 @@ which case it goes to the private records.
     "parents":  { "remove": [ "someone-id" ] } } }
 ```
 
-Fields that can change: `en`, `he`, `title`, `dates` (the text the tree shows, like "1899–1969"),
+Fields that can change: `en`, `he` (either script, filed as above), `heLatin`, `title`, `dates` (the text the tree shows, like "1899–1969"),
 `born`, `died`, `desc`. An empty `to` removes the field.
 
 **Memory:**
@@ -265,9 +269,12 @@ New people get ids like `jaime-laniado-cohen-1-3` (name, issue number, order).
 
 ## 7. Recipes
 
-**Hebrew name typed in Latin letters.** Replace it with the Hebrew spelling. If the same name is
-already on the tree, use that spelling (`grep -l "Haviv" data/people/*.json`). If you are not sure of
-the spelling, leave `he` empty and ask the sender.
+**Hebrew name in English letters.** Many relatives can't type Hebrew, so this is accepted as is:
+it is published as `heLatin`, in italics ("Haim · Hebrew name"). The form also has an on-screen
+Hebrew keyboard (the א button) for those who want Hebrew letters. If you know the Hebrew spelling
+for certain (the same name is already on the tree: `grep -l "Haviv" data/people/*.json`, or the
+family confirms it), add it: put the Hebrew in `"he"` and the English-letter form in `"heLatin"`,
+and both are shown. Never guess a spelling.
 
 **The first generation of a line is already on the tree.** Set `"anchor"` to that person's id and
 delete the first entry of `people`. If the submission adds facts about them, approve those as a
@@ -314,13 +321,15 @@ here on purpose: this repository is public.)
 
 1. **Read.** Enrique Laniado Seade, married Linda Cohen; his son Jaime Laniado Cohen, married
    Liann Tussie. All living, with birth years and places. No source: the sender's own family.
-2. **Preview.** `preview 1` flagged both Hebrew names as not in Hebrew letters ("Haviv Ben
+2. **Preview.** `preview 1` flagged both Hebrew names as written in English letters ("Haviv Ben
    Tziyyon", "Haim"), noted that all four were living and that both spouses would appear by name,
    and showed four new person files and two private records. The merge would succeed.
 3. **Check.** Isaac had no children on the tree, so no duplicates. "Great-grandson of Jacobo"
    matched Jacobo → Isaac → Enrique → Jaime. The tree already spells the name Haviv Ben Tziyyon,
    for Jacobo's brother (`y6`), as חביב בן ציון.
-4. **Decide.** The editor chose Hebrew letters (חביב בן ציון and חיים) and to show the spouses by name.
+4. **Decide.** The editor chose Hebrew letters (חביב בן ציון and חיים), confirmed for their own family,
+   and to show the spouses by name. (Since then, names in English letters are also published as
+   they are; at the time they would have shown in the Hebrew slot.)
 5. **Edit.** The two `he` values in the data were replaced, then previewed again: no warnings left
    except the ones already decided.
 6. **Record.** A comment on the issue listed the checks and the edits.
