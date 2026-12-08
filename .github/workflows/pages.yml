@@ -26,10 +26,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Assemble site (source documents and build scripts are kept out of the deploy)
+      - name: Assemble site (sources, data, build scripts, docs and dot-folders are kept out of the deploy)
         run: |
           mkdir _site
-          tar --exclude=./.git --exclude=./.github --exclude=./_site --exclude=./source-documents --exclude=./_build --exclude=./inbox-worker --exclude=./data -cf - . | tar -xf - -C _site
+          tar --exclude='./.*' --exclude=./_site --exclude=./source-documents --exclude=./_build --exclude=./inbox-worker \
+              --exclude=./data --exclude=./docs --exclude=./CLAUDE.md -cf - . | tar -xf - -C _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

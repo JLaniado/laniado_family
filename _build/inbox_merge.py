@@ -5,12 +5,18 @@
   python3 _build/inbox_merge.py finalize <sha>   report back on each issue, close the merged ones,
                                                  and file private details in the inbox repository
   python3 _build/inbox_merge.py apply --issues f.json   test with issues read from a file
+  python3 _build/inbox_merge.py preview 12              show what approving inbox issue #12 would change,
+                                                 with review notes; changes nothing
+  python3 _build/inbox_merge.py preview --issues f.json the same for an issue saved in a file
+  python3 _build/inbox_merge.py data 12 > d.json        print the data of inbox issue #12, to edit
+  python3 _build/inbox_merge.py set-data 12 d.json      put the edited data back into the issue
 
 Environment: INBOX_REPO (owner/name), INBOX_TOKEN, SITE_REPO, SITE_URL (for links in comments).
+Without INBOX_TOKEN, `preview`, `data` and `set-data` use the GitHub CLI (`gh api`) instead.
 People marked living are published with their name and place in the tree only; their dates and
 places go to records/<id>.json in the inbox repository, which is private.
 """
-import base64, datetime, json, os, re, shutil, subprocess, sys, urllib.request, urllib.error
+import base64, datetime, difflib, json, os, re, shutil, subprocess, sys, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -42,6 +48,26 @@ def api(path, method="GET", data=None):
         if e.code == 404 and method == "GET":
             return None
         raise SystemExit(f"GitHub {method} {path}: {e.code} {e.read()[:300]}")
+
+
+def gh_get(path):
+    """GET from GitHub with INBOX_TOKEN, or with the GitHub CLI when there is no token (local review)."""
+    if os.environ.get("INBOX_TOKEN"):
+        return api(path)
+    out = subprocess.run(["gh", "api", path.lstrip("/")], capture_output=True, text=True)
+    if out.returncode:
+        raise SystemExit(f"GitHub GET {path}: {out.stderr.strip()}")
+    return json.loads(out.stdout)
+
+
+def gh_patch(path, data):
+    if os.environ.get("INBOX_TOKEN"):
+        return api(path, "PATCH", data)
+    out = subprocess.run(["gh", "api", "-X", "PATCH", path.lstrip("/"), "--input", "-"],
+                         input=json.dumps(data), capture_output=True, text=True)
+    if out.returncode:
+        raise SystemExit(f"GitHub PATCH {path}: {out.stderr.strip()}")
+    return json.loads(out.stdout)
 
 
 def approved_issues():
@@ -292,8 +318,13 @@ def check_tree():
     return r.returncode == 0, (r.stdout + r.stderr).strip()
 
 
+def load_issues(issues_file):
+    data = json.load(open(issues_file, encoding="utf-8"))
+    return [data] if isinstance(data, dict) else data
+
+
 def cmd_apply(issues_file=None):
-    issues = json.load(open(issues_file)) if issues_file else approved_issues()
+    issues = load_issues(issues_file) if issues_file else approved_issues()
     results = []
     for issue in issues:
         snap_dir = os.path.join(HERE, ".snapshot")
@@ -334,6 +365,191 @@ def cmd_apply(issues_file=None):
     if gh_out:
         with open(gh_out, "a") as f:
             f.write(f"merged={len(merged)}\nissues={' '.join('#' + str(r['issue']) for r in merged)}\n")
+
+
+# ------------------------------------------------------------------ review
+HEBREW = re.compile(r"[\u0590-\u05FF]")
+CONTACT = re.compile(r"[^\s@]+@[^\s@]+\.[a-z]{2,}|\+?\d[\d ().-]{7,}\d", re.I)
+
+
+def review_notes(p):
+    """Things a reviewer should look at before approving. Warnings only; nothing here blocks a merge."""
+    people = {f[:-5]: json.load(open(os.path.join(PEOPLE, f), encoding="utf-8")) for f in os.listdir(PEOPLE)}
+    kids = {}
+    for r in people.values():
+        for e in r.get("parents", []):
+            kids.setdefault(e if isinstance(e, str) else e["id"], []).append(r)
+    notes = []
+
+    def first(name):
+        return slug(name or "").split("-")[0]
+
+    def person(q, where, parent=None):
+        if not isinstance(q, dict):
+            return
+        if q.get("he") and not HEBREW.search(q["he"]):
+            notes.append(f"{where}: the Hebrew name \u201c{q['he']}\u201d is not in Hebrew letters. Write it in Hebrew, "
+                         "or move it into the note.")
+        b, d = year_of(q.get("born")), year_of(q.get("died"))
+        if b and d and d < b:
+            notes.append(f"{where}: the death year is before the birth year.")
+        if b and b > THIS_YEAR:
+            notes.append(f"{where}: born in the future ({b}).")
+        if parent is not None:
+            pb = year_of(parent.get("born"))
+            if b and pb and not 12 <= b - pb <= 65:
+                notes.append(f"{where}: born {b - pb} years after their parent ({pb}). Check the generations.")
+            same = [k["en"] for k in kids.get(parent.get("id"), []) if first(k["en"]) == first(q.get("en"))]
+            if same:
+                notes.append(f"{where}: {parent.get('en')} already has a child called {', '.join(same)} on the tree. "
+                             "Same person? If so, anchor the line on them instead.")
+        sp = q.get("spouse") or {}
+        if sp.get("en") and is_living(q):
+            notes.append(f"{where}: their husband or wife, {sp['en']}, will appear on the site by name (as living, without dates).")
+        if q.get("note") and CONTACT.search(q["note"]):
+            notes.append(f"{where}: the note seems to contain an email address or phone number.")
+
+    t = p.get("type")
+    if t == "line":
+        line = p.get("line") or {}
+        anchor = people.get(line.get("anchor") or "")
+        if not anchor:
+            notes.append("No ancestor on the tree yet: set \"anchor\" to their tree id before approving.")
+        elif anchor.get("privacy") == "living":
+            notes.append(f"The line hangs from {anchor['en']}, who is living.")
+        parent = anchor
+        for i, q in enumerate(line.get("people") or []):
+            person(q, f"Generation {i + 1} ({q.get('en', '?')})", parent)
+            parent = dict(q, id=None)
+            if is_living(q):
+                notes.append(f"Generation {i + 1} ({q.get('en', '?')}) is living: published by name only; "
+                             "dates and notes go to the private records.")
+    elif t == "correction":
+        rec = people.get(p.get("person") or "")
+        if not rec:
+            notes.append(f"There is no person `{p.get('person')}` on the tree.")
+        ch = p.get("changes") or {}
+        if "he" in ch and ch["he"].get("to") and not HEBREW.search(ch["he"]["to"]):
+            notes.append(f"The new Hebrew name \u201c{ch['he']['to']}\u201d is not in Hebrew letters.")
+        if "en" in ch:
+            notes.append(f"The name changes from \u201c{ch['en'].get('from')}\u201d to \u201c{ch['en'].get('to')}\u201d. "
+                         "Check that it is a correction and not a different person.")
+        for kind, r in (p.get("relations") or {}).items():
+            for ref in r.get("add") or []:
+                if ref.get("new"):
+                    person(ref["new"], f"New {kind[:-1] if kind != 'children' else 'child'} ({ref['new'].get('en', '?')})",
+                           rec if kind == "children" else None)
+            if r.get("remove"):
+                notes.append(f"Removes {kind}: {', '.join(r['remove'])}. Removing a link can cut people off; the merge "
+                             "refuses it if it does.")
+        if rec and rec.get("link") and set(ch) & {"en", "he", "dates", "born", "died"}:
+            notes.append(f"{rec['en']} has a profile page ({rec['link']}). Its text is not changed by the merge; "
+                         "update the page in _build/ if the correction affects it.")
+    elif t == "memory":
+        text = (p.get("memory") or {}).get("text") or ""
+        if CONTACT.search(text):
+            notes.append("The memory seems to contain an email address or phone number.")
+        if len(text) > 1500:
+            notes.append(f"The memory is long ({len(text)} characters). Consider shortening it, or a page of its own.")
+    if not (p.get("from") or {}).get("source"):
+        notes.append("No source given. Fine for the sender's own family; ask for one when it touches the book's generations.")
+    return notes
+
+
+def cmd_preview(issues_file=None, number=None):
+    if number:
+        issue = gh_get(f"/repos/{INBOX}/issues/{number}")
+        if not issue:
+            raise SystemExit(f"There is no inbox issue #{number}.")
+        tmp = os.path.join(HERE, ".preview-issue.json")
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(issue, f)
+        issues_file = tmp
+    data = os.path.join(ROOT, "data")
+    orig = os.path.join(HERE, ".preview")
+    shutil.rmtree(orig, ignore_errors=True)
+    shutil.copytree(data, orig)
+    try:
+        for issue in load_issues(issues_file):
+            print(f"== #{issue['number']}: {issue.get('title', '')}")
+            try:
+                notes = review_notes(payload_of(issue))
+            except ValueError as e:
+                notes = [str(e)]
+            print("Review notes:" if notes else "Review notes: none.")
+            for n in notes:
+                print("  - " + n)
+        print()
+        cmd_apply(issues_file)
+        results = json.load(open(RESULT))
+        print("\nWhat would change in data/ (public):")
+        before = set(os.listdir(os.path.join(orig, "people")))
+        after = set(os.listdir(os.path.join(data, "people")))
+        for name in sorted(after - before):
+            print(f"\n+ new person data/people/{name}")
+            print(open(os.path.join(data, "people", name), encoding="utf-8").read().rstrip())
+        for name in sorted(after & before):
+            a = open(os.path.join(orig, "people", name), encoding="utf-8").read().splitlines()
+            b = open(os.path.join(data, "people", name), encoding="utf-8").read().splitlines()
+            if a != b:
+                print(f"\n~ changed data/people/{name}")
+                print("\n".join(l for l in difflib.unified_diff(a, b, lineterm="", n=1) if not l.startswith(("---", "+++"))))
+        for name in sorted(before - after):
+            print(f"\n- removed data/people/{name}")
+        mdir_a, mdir_b = os.path.join(orig, "memories"), os.path.join(data, "memories")
+        for name in sorted(os.listdir(mdir_b)) if os.path.isdir(mdir_b) else []:
+            old = open(os.path.join(mdir_a, name), encoding="utf-8").read() if os.path.exists(os.path.join(mdir_a, name)) else ""
+            new = open(os.path.join(mdir_b, name), encoding="utf-8").read()
+            if old != new:
+                print(f"\n~ memories for {name[:-5]}:\n{new.rstrip()}")
+        for r in results:
+            for rec in (r.get("private") or {}).values():
+                kept = {k: v for k, v in rec.items() if v and k not in ("id", "en", "issue")}
+                if kept:
+                    print(f"\nKept private in the inbox's records/{rec['id']}.json: {json.dumps(kept, ensure_ascii=False)}")
+    finally:
+        shutil.rmtree(data)
+        shutil.copytree(orig, data)
+        shutil.rmtree(orig, ignore_errors=True)
+        for f in (RESULT, os.path.join(HERE, ".preview-issue.json")):
+            if os.path.exists(f):
+                os.remove(f)
+    print("\nPreview only: nothing was changed.")
+
+
+BLOCK = re.compile(r"(`{3,}json\s*\n)(.*?)(\n`{3,})", re.S)
+EDITED = "_Edited by the reviewer: the data below is what will be merged, where it differs from the summary above._"
+
+
+def cmd_data(number):
+    """Print the data block of inbox issue N, ready to edit."""
+    print(json.dumps(payload_of(gh_get(f"/repos/{INBOX}/issues/{number}")), ensure_ascii=False, indent=2))
+
+
+def cmd_set_data(number, path):
+    """Put edited data back into inbox issue N, keeping the rest of the issue as it was."""
+    try:
+        p = json.load(open(path, encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"{path} is not valid JSON: {e}")
+    if p.get("v") != 1 or p.get("type") not in ("correction", "memory", "line"):
+        raise SystemExit('The data needs "v": 1 and a "type" of correction, memory or line.')
+    issue = gh_get(f"/repos/{INBOX}/issues/{number}")
+    body = issue.get("body") or ""
+    blocks = list(BLOCK.finditer(body))
+    if not blocks:
+        raise SystemExit(f"Inbox issue #{number} has no data block.")
+    m = blocks[-1]
+    dump = json.dumps(p, ensure_ascii=False, indent=2).replace("```", "``")
+    body = body[:m.start(2)] + dump + body[m.end(2):]
+    if EDITED not in body:
+        body = body.replace("<details><summary>Data for the merge</summary>", EDITED + "\n\n<details><summary>Data for the merge</summary>", 1)
+    gh_patch(f"/repos/{INBOX}/issues/{number}", {"body": body})
+    print(f"Updated the data of inbox issue #{number}.")
+    notes = review_notes(p)
+    print("Review notes:" if notes else "Review notes: none.")
+    for n in notes:
+        print("  - " + n)
 
 
 def put_record(rec):
@@ -379,6 +595,17 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "apply":
         f = sys.argv[sys.argv.index("--issues") + 1] if "--issues" in sys.argv else None
         cmd_apply(f)
+    elif len(sys.argv) > 1 and sys.argv[1] == "preview":
+        if "--issues" in sys.argv:
+            cmd_preview(issues_file=sys.argv[sys.argv.index("--issues") + 1])
+        elif len(sys.argv) > 2 and sys.argv[2].lstrip("#").isdigit():
+            cmd_preview(number=sys.argv[2].lstrip("#"))
+        else:
+            print(__doc__)
+    elif len(sys.argv) > 2 and sys.argv[1] == "data":
+        cmd_data(sys.argv[2].lstrip("#"))
+    elif len(sys.argv) > 3 and sys.argv[1] == "set-data":
+        cmd_set_data(sys.argv[2].lstrip("#"), sys.argv[3])
     elif len(sys.argv) > 1 and sys.argv[1] == "finalize":
         cmd_finalize(sys.argv[2] if len(sys.argv) > 2 else "")
     else:

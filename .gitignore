@@ -3,3 +3,5 @@ _build/.merge-result.json
 _build/.snapshot/
 inbox-worker/node_modules/
 inbox-worker/.wrangler/
+_build/.preview/
+_build/.preview-issue.json
