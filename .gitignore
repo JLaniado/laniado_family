@@ -1,1 +1,5 @@
 __pycache__/
+_build/.merge-result.json
+_build/.snapshot/
+inbox-worker/node_modules/
+inbox-worker/.wrangler/

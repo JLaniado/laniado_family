@@ -1,0 +1,71 @@
+name: Merge approved suggestions
+
+# Reads the issues labelled "approved" in the private inbox, applies them to data/people,
+# rebuilds and republishes the site, then reports back on each issue.
+# Started by the inbox when a suggestion is approved, and every 30 minutes as a backstop.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: inbox-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    env:
+      INBOX_TOKEN: ${{ secrets.INBOX_TOKEN }}
+      INBOX_REPO: JLaniado/laniado_family-inbox
+      SITE_REPO: ${{ github.repository }}
+      SITE_URL: https://jlaniado.github.io/laniado_family
+    steps:
+      - name: Check the token
+        id: ready
+        run: |
+          if [ -z "$INBOX_TOKEN" ]; then
+            echo "::notice::INBOX_TOKEN is not set yet, so there is nothing to merge."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          ref: main
+
+      - name: Apply approved suggestions
+        id: apply
+        if: steps.ready.outputs.ok == 'true'
+        run: python3 _build/inbox_merge.py apply
+
+      - name: Rebuild the site
+        if: steps.ready.outputs.ok == 'true' && steps.apply.outputs.merged != '0'
+        run: ./_build/build.sh
+
+      - name: Commit
+        id: commit
+        if: steps.ready.outputs.ok == 'true' && steps.apply.outputs.merged != '0'
+        run: |
+          git config user.name "Family tree inbox"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data assets/js assets/images ./*.html rabbis
+          git commit -m "Merge suggestions ${{ steps.apply.outputs.issues }} from the inbox"
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Report back on each suggestion
+        if: steps.ready.outputs.ok == 'true'
+        run: python3 _build/inbox_merge.py finalize "${{ steps.commit.outputs.sha }}"
+
+      - name: Publish the site
+        if: steps.commit.outputs.sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

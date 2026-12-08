@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - claude/laniado-family-website-iq9mjx
   workflow_dispatch:
 
 permissions:
@@ -30,7 +29,7 @@ jobs:
       - name: Assemble site (source documents and build scripts are kept out of the deploy)
         run: |
           mkdir _site
-          tar --exclude=./.git --exclude=./.github --exclude=./_site --exclude=./source-documents --exclude=./_build -cf - . | tar -xf - -C _site
+          tar --exclude=./.git --exclude=./.github --exclude=./_site --exclude=./source-documents --exclude=./_build --exclude=./inbox-worker --exclude=./data -cf - . | tar -xf - -C _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

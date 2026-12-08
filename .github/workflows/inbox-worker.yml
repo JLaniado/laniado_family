@@ -1,0 +1,116 @@
+name: Deploy the suggestions inbox
+
+# Deploys inbox-worker/ to Cloudflare Workers, gives it its secrets, connects the private inbox's
+# webhook to it, and points the website's forms at it (assets/js/inbox-config.js).
+# Needs the repository secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID and INBOX_TOKEN.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "inbox-worker/**"
+      - ".github/workflows/inbox-worker.yml"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: inbox-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      INBOX_TOKEN: ${{ secrets.INBOX_TOKEN }}
+      INBOX_REPO: JLaniado/laniado_family-inbox
+    steps:
+      - name: Check the secrets
+        id: ready
+        run: |
+          missing=""
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          [ -n "$INBOX_TOKEN" ] || missing="$missing INBOX_TOKEN"
+          if [ -n "$missing" ]; then
+            echo "::notice::Not deploying yet. Missing repository secrets:$missing"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          node-version: 20
+
+      - name: Turnstile (the robot check on the forms)
+        id: turnstile
+        if: steps.ready.outputs.ok == 'true'
+        run: node inbox-worker/scripts/turnstile.mjs
+
+      - name: Deploy the worker
+        id: deploy
+        if: steps.ready.outputs.ok == 'true'
+        working-directory: inbox-worker
+        run: |
+          npx --yes wrangler@4 deploy | tee "$RUNNER_TEMP/deploy.log"
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.log" | head -1)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Connect the inbox's webhook
+        if: steps.ready.outputs.ok == 'true' && steps.deploy.outputs.url != ''
+        env:
+          WORKER_URL: ${{ steps.deploy.outputs.url }}
+        run: node inbox-worker/scripts/webhook.mjs
+
+      - name: Give the worker its secrets
+        if: steps.ready.outputs.ok == 'true'
+        working-directory: inbox-worker
+        env:
+          SITEKEY: ${{ steps.turnstile.outputs.sitekey }}
+        run: |
+          printf '%s' "$INBOX_TOKEN" | npx --yes wrangler@4 secret put INBOX_TOKEN
+          if [ "${{ steps.turnstile.outputs.ready }}" = "true" ]; then
+            npx --yes wrangler@4 secret put TURNSTILE_SECRET < "$RUNNER_TEMP/turnstile-secret"
+            printf '%s' "$SITEKEY" | npx --yes wrangler@4 secret put TURNSTILE_SITEKEY
+          fi
+          if [ -s "$RUNNER_TEMP/hook-secret" ]; then
+            npx --yes wrangler@4 secret put HOOK_SECRET < "$RUNNER_TEMP/hook-secret"
+          fi
+          rm -f "$RUNNER_TEMP/turnstile-secret" "$RUNNER_TEMP/hook-secret"
+
+      - name: Check the deployment
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          sleep 5
+          curl -fsS "${{ steps.deploy.outputs.url }}/health"
+          echo
+          echo "::notice::The inbox is live at ${{ steps.deploy.outputs.url }}"
+
+      - name: Point the website's forms at the inbox
+        if: steps.ready.outputs.ok == 'true' && steps.deploy.outputs.url != ''
+        env:
+          WORKER_URL: ${{ steps.deploy.outputs.url }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=assets/js/inbox-config.js
+          printf '%s\n' "/* Where the contribution forms send suggestions: the Cloudflare Worker in inbox-worker/." \
+            "   Written by the \"Deploy the suggestions inbox\" workflow. */" \
+            "window.LANIADO_INBOX = { url: \"$WORKER_URL\" };" > "$f"
+          if git diff --quiet -- "$f"; then echo "The forms already send to $WORKER_URL"; exit 0; fi
+          git config user.name "Family tree inbox"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$f"
+          git commit -m "Point the contribution forms at the inbox"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main
