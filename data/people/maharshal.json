@@ -1,0 +1,19 @@
+{
+  "id": "maharshal",
+  "en": "Refael Shlomo Laniado",
+  "he": "ר׳ רפאל שלמה לניאדו",
+  "title": "MaHaRaShal",
+  "dates": "d. 1794",
+  "desc": "Señor Chacham. Dayan and leader of Aleppo for fifty-four years; author of Beis Dino shel Shlomo.",
+  "parents": [
+    "shmuel-hamufla"
+  ],
+  "order": 1,
+  "branch": "aleppo",
+  "gen": 6,
+  "chief": true,
+  "link": "rabbis/refael-shlomo-beit-dino.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "y2",
+  "en": "Jamila",
+  "he": "ג׳מילה",
+  "desc": "Married Ezra Dahab in New York, 1915. Eight children.",
+  "parents": [
+    "yitzchak-vy"
+  ],
+  "order": 2,
+  "branch": "malchi",
+  "collapsed": true,
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

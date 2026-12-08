@@ -1,0 +1,13 @@
+{
+  "id": "y4-1",
+  "en": "Yitzhak",
+  "desc": "Child of Avraham Kamel Laniado.",
+  "parents": [
+    "y4"
+  ],
+  "order": 1,
+  "branch": "malchi",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

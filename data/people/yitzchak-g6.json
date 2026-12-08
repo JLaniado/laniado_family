@@ -1,0 +1,14 @@
+{
+  "id": "yitzchak-g6",
+  "en": "Yitzchak",
+  "he": "ר׳ יצחק",
+  "desc": "Son of Shmuel HaMufla.",
+  "parents": [
+    "shmuel-hamufla"
+  ],
+  "order": 3,
+  "branch": "aleppo",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

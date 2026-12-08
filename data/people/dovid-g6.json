@@ -1,0 +1,14 @@
+{
+  "id": "dovid-g6",
+  "en": "Dovid",
+  "he": "ר׳ דוד",
+  "desc": "Youngest son of Shmuel HaMufla; sat on the beit din of Aleppo.",
+  "parents": [
+    "shmuel-hamufla"
+  ],
+  "order": 5,
+  "branch": "aleppo",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

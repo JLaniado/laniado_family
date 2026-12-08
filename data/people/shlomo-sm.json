@@ -1,0 +1,15 @@
+{
+  "id": "shlomo-sm",
+  "en": "Shlomo Laniado",
+  "he": "ר׳ שלמה לניאדו",
+  "desc": "'The sweet singer of Israel, who pursued charity and kindness.'",
+  "parents": [
+    "shulchan-hamelech"
+  ],
+  "order": 1,
+  "branch": "malchi",
+  "link": "rabbis/shulchan-hamelech.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

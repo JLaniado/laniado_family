@@ -1,0 +1,19 @@
+{
+  "id": "shmuel-hamufla",
+  "en": "Shmuel Laniado",
+  "he": "ר׳ שמואל לניאדו ״הרב המופלא״",
+  "title": "HaMufla",
+  "dates": "d. 1750",
+  "desc": "The Wondrous Rav. Judged Aleppo for about forty years; sent his student Tzedakah Chutzin to Baghdad.",
+  "parents": [
+    "avraham-gen4"
+  ],
+  "order": 1,
+  "branch": "aleppo",
+  "gen": 5,
+  "chief": true,
+  "link": "rabbis/shmuel-hamufla.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "y5",
+  "en": "Eliyahu Hayyim",
+  "he": "אליהו חיים",
+  "desc": "Son of Hacham Yitzchak.",
+  "parents": [
+    "yitzchak-vy"
+  ],
+  "order": 5,
+  "branch": "malchi",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

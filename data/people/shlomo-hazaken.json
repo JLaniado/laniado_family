@@ -1,0 +1,19 @@
+{
+  "id": "shlomo-hazaken",
+  "en": "Shlomo Laniado",
+  "he": "ר׳ שלמה לניאדו ״הזקן״",
+  "title": "HaZaken",
+  "dates": "17th c.",
+  "desc": "The Elder Rav, Mar Kashisha. His papers were scattered and lost.",
+  "parents": [
+    "avraham-hamusmach"
+  ],
+  "order": 1,
+  "branch": "aleppo",
+  "gen": 3,
+  "chief": true,
+  "link": "rabbis/shlomo-hazakein.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

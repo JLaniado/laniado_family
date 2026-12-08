@@ -1,0 +1,16 @@
+{
+  "id": "avraham-attorney",
+  "en": "Avraham Laniado",
+  "he": "אברהם",
+  "desc": "Joined the Jewish Legion at sixteen; later at the Jewish Agency's Arab Bureau.",
+  "parents": [
+    "refael-shlomo-py"
+  ],
+  "order": 2,
+  "branch": "jerusalem",
+  "gen": 12,
+  "link": "rabbis/meir-and-avraham.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

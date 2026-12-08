@@ -1,0 +1,19 @@
+{
+  "id": "shmuel-baal-hakelim",
+  "en": "Shmuel Laniado",
+  "he": "ר׳ שמואל לניאדו ״בעל הכלים״",
+  "title": "Ba’al HaKelim",
+  "dates": "d. 1604–05 or 1609–10",
+  "desc": "Sent to Aleppo by the Beit Yosef. Chief Rabbi for close to forty years; author of Keli Chemdah, Keli Yakar and Keli Paz.",
+  "parents": [
+    "avraham-hadarshan"
+  ],
+  "order": 1,
+  "branch": "aleppo",
+  "gen": 1,
+  "chief": true,
+  "link": "rabbis/shmuel-baal-hakelim.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

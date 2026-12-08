@@ -1,0 +1,17 @@
+{
+  "id": "levi",
+  "en": "Levi Laniado",
+  "he": "ר׳ לוי לניאדו",
+  "title": "Alexandria",
+  "desc": "Printed Keli Paz in Venice with his brother; rav and head of the yeshiva of Alexandria.",
+  "parents": [
+    "avraham-hamusmach"
+  ],
+  "order": 2,
+  "branch": "aleppo",
+  "gen": 3,
+  "link": "rabbis/shlomo-hazakein.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

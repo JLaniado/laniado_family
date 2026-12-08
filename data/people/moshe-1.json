@@ -1,0 +1,14 @@
+{
+  "id": "moshe-1",
+  "en": "Moshe",
+  "he": "ר׳ משה",
+  "desc": "Named in the family's chart as a son of Shmuel HaRishon, linked to the 1537 deed to settle in the Land of Israel.",
+  "parents": [
+    "shmuel-harishon"
+  ],
+  "order": 1,
+  "branch": "root",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

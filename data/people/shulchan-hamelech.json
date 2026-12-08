@@ -1,0 +1,22 @@
+{
+  "id": "shulchan-hamelech",
+  "en": "Shmuel Laniado",
+  "he": "ר׳ שמואל בן שלמה",
+  "title": "Shulchan HaMelech · son-in-law",
+  "dates": "c. 1804",
+  "desc": "Son of R. Shlomo and son-in-law of the MaHaRaShal. A descendant of the Ba'al HaKelim, but by which line the book cannot say. Head of the Malchi Shuvah branch.",
+  "spouses": [
+    "maharshal-daughter"
+  ],
+  "descendsFrom": {
+    "id": "shmuel-baal-hakelim",
+    "label": "Descended from the Ba'al HaKelim, by a line the book cannot trace.",
+    "fromLabel": "Shmuel son of Shlomo, author of Shulchan HaMelech, descends from him by a line the book cannot trace."
+  },
+  "order": 3,
+  "branch": "malchi",
+  "link": "rabbis/shulchan-hamelech.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "refael-shlomo-py",
+  "en": "Refael Shlomo Laniado",
+  "he": "ר׳ רפאל שלמה לניאדו",
+  "title": "Porat Yosef",
+  "dates": "1876–1925",
+  "desc": "First Rosh Yeshiva of Porat Yosef.",
+  "parents": [
+    "meir-hasofer"
+  ],
+  "order": 2,
+  "branch": "jerusalem",
+  "gen": 11,
+  "link": "rabbis/refael-shlomo-porat-yosef.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

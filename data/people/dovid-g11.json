@@ -1,0 +1,14 @@
+{
+  "id": "dovid-g11",
+  "en": "Dovid",
+  "he": "דוד",
+  "desc": "Son of Rabbi Meir.",
+  "parents": [
+    "meir-hasofer"
+  ],
+  "order": 4,
+  "branch": "jerusalem",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

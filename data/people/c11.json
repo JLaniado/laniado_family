@@ -1,0 +1,15 @@
+{
+  "id": "c11",
+  "en": "Shmuel Meir",
+  "he": "שמואל מאיר",
+  "dates": "b. 1944",
+  "desc": "Brooklyn, New York.",
+  "parents": [
+    "dovid-zion"
+  ],
+  "order": 11,
+  "branch": "malchi",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

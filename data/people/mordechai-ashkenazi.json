@@ -1,0 +1,16 @@
+{
+  "id": "mordechai-ashkenazi",
+  "en": "Mordechai HaKohen",
+  "he": "ר׳ מרדכי הכהן אשכנזי",
+  "title": "son-in-law",
+  "desc": "Married a daughter of the Ba'al HaKelim; author of Rosh Mor Deror.",
+  "marriedChildOf": {
+    "id": "shmuel-baal-hakelim"
+  },
+  "order": 2,
+  "branch": "magen",
+  "link": "rabbis/sons-in-law.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

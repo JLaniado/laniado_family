@@ -1,0 +1,16 @@
+{
+  "id": "shmuel-muvhak",
+  "en": "Shmuel Laniado",
+  "he": "ר׳ שמואל בן ר׳ לוי",
+  "title": "the Outstanding Rav",
+  "desc": "Succeeded his father as rav of Alexandria.",
+  "parents": [
+    "levi"
+  ],
+  "order": 1,
+  "branch": "aleppo",
+  "link": "rabbis/shlomo-hazakein.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

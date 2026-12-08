@@ -1,0 +1,16 @@
+{
+  "id": "moshe-son-in-law",
+  "en": "Moshe Laniado",
+  "he": "ר׳ משה לניאדו",
+  "title": "son-in-law",
+  "desc": "'A son of martyrs.' Printed his father-in-law's Nekudos HaKesef in Venice, 1618–19.",
+  "marriedChildOf": {
+    "id": "avraham-magen"
+  },
+  "order": 1,
+  "branch": "magen",
+  "link": "rabbis/sons-in-law.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

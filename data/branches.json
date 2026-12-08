@@ -1,0 +1,27 @@
+{
+  "root": {
+    "en": "From Spain",
+    "he": "שורש",
+    "desc": "The exile from Spain and his son in Tzefat"
+  },
+  "aleppo": {
+    "en": "Chief rabbis of Aleppo",
+    "he": "ארם צובא",
+    "desc": "The Ba'al HaKelim and the line that led Aleppo until 1805"
+  },
+  "jerusalem": {
+    "en": "The Jerusalem line",
+    "he": "ירושלים",
+    "desc": "From Eliyahu the Kabbalist to Porat Yosef"
+  },
+  "malchi": {
+    "en": "Malchi Shuvah",
+    "he": "מלכי שובה",
+    "desc": "From the author of Shulchan HaMelech to the Americas"
+  },
+  "magen": {
+    "en": "Sons-in-law",
+    "he": "חתנים",
+    "desc": "Magen Avraham and the sons-in-law of the Ba'al HaKelim"
+  }
+}

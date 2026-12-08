@@ -1,0 +1,14 @@
+{
+  "id": "ovadyah-g11",
+  "en": "Ovadyah",
+  "he": "עובדיה",
+  "desc": "Son of Rabbi Meir.",
+  "parents": [
+    "meir-hasofer"
+  ],
+  "order": 3,
+  "branch": "jerusalem",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

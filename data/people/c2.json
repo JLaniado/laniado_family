@@ -1,0 +1,15 @@
+{
+  "id": "c2",
+  "en": "Yitzchak Eliezer",
+  "he": "יצחק אליעזר",
+  "dates": "b. 1929",
+  "desc": "Bank of Israel, Jerusalem.",
+  "parents": [
+    "dovid-zion"
+  ],
+  "order": 2,
+  "branch": "malchi",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

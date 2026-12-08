@@ -1,0 +1,16 @@
+{
+  "id": "eliyahu-mekubal",
+  "en": "Eliyahu",
+  "he": "ר׳ אליהו",
+  "title": "the Kabbalist",
+  "desc": "The MaHaRaShal's brother; wrote an introduction to Beis Dino shel Shlomo.",
+  "parents": [
+    "shmuel-hamufla"
+  ],
+  "order": 4,
+  "branch": "jerusalem",
+  "link": "rabbis/ovadyah.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

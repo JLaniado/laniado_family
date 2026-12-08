@@ -1,0 +1,15 @@
+{
+  "id": "eliyahu-sm",
+  "en": "Eliyahu Laniado",
+  "he": "ר׳ אליהו לניאדו",
+  "desc": "Died young, at about thirty. Married Esther.",
+  "parents": [
+    "shlomo-sm"
+  ],
+  "order": 1,
+  "branch": "malchi",
+  "link": "rabbis/shulchan-hamelech.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

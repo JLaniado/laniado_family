@@ -1,0 +1,19 @@
+{
+  "id": "avraham-hamusmach",
+  "en": "Avraham Laniado",
+  "he": "רב אברהם לניאדו ״הרב המוסמך״",
+  "title": "HaMusmach",
+  "dates": "d. 1644–45",
+  "desc": "The Ordained Rav. Led Aleppo for forty years from 1604–05. Six sons.",
+  "parents": [
+    "shmuel-baal-hakelim"
+  ],
+  "order": 1,
+  "branch": "aleppo",
+  "gen": 2,
+  "chief": true,
+  "link": "rabbis/avraham-hamusmach.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

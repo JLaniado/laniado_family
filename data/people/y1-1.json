@@ -1,0 +1,13 @@
+{
+  "id": "y1-1",
+  "en": "Abraham",
+  "desc": "Son of Yaakov and Mazal-Tov Hannah Sithon, Buenos Aires.",
+  "parents": [
+    "y1"
+  ],
+  "order": 1,
+  "branch": "malchi",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

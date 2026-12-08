@@ -1,0 +1,14 @@
+{
+  "id": "y6",
+  "en": "Haviv Ben Tziyyon",
+  "he": "חביב בן ציון",
+  "desc": "Son of Hacham Yitzchak.",
+  "parents": [
+    "yitzchak-vy"
+  ],
+  "order": 6,
+  "branch": "malchi",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

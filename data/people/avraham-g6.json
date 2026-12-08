@@ -1,0 +1,14 @@
+{
+  "id": "avraham-g6",
+  "en": "Avraham",
+  "he": "ר׳ אברהם",
+  "desc": "Son of Shmuel HaMufla; signed a ruling in Beis Dino shel Shlomo.",
+  "parents": [
+    "shmuel-hamufla"
+  ],
+  "order": 2,
+  "branch": "aleppo",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

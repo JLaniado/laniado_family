@@ -1,0 +1,15 @@
+{
+  "id": "y1",
+  "en": "Mazal-Tov Hannah",
+  "he": "מזל טוב חנה",
+  "desc": "Married Yaakov Sithon; Buenos Aires. Twelve children.",
+  "parents": [
+    "yitzchak-vy"
+  ],
+  "order": 1,
+  "branch": "malchi",
+  "collapsed": true,
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

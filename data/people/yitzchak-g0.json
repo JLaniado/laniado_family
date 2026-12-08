@@ -1,0 +1,16 @@
+{
+  "id": "yitzchak-g0",
+  "en": "Yitzchak Laniado",
+  "he": "ר׳ יצחק",
+  "title": "the Outstanding Rav",
+  "desc": "Brother of the Ba'al HaKelim; died in Tzefat.",
+  "parents": [
+    "avraham-hadarshan"
+  ],
+  "order": 2,
+  "branch": "magen",
+  "link": "rabbis/avraham-hadarshan.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

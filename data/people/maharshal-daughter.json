@@ -1,0 +1,17 @@
+{
+  "id": "maharshal-daughter",
+  "en": "(daughter)",
+  "he": "בת",
+  "desc": "Married Rabbi Shmuel son of Shlomo, author of Shulchan HaMelech.",
+  "parents": [
+    "maharshal"
+  ],
+  "spouses": [
+    "shulchan-hamelech"
+  ],
+  "order": 2,
+  "branch": "aleppo",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

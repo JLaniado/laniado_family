@@ -1,0 +1,22 @@
+{
+  "id": "avraham-magen",
+  "en": "Avraham Laniado",
+  "he": "ר׳ אברהם בן ר׳ יצחק",
+  "title": "Magen Avraham · son-in-law",
+  "dates": "c. 1545 – after 1620",
+  "desc": "Married his cousin, the Ba'al HaKelim's daughter. Author of Magen Avraham and Nekudos HaKesef.",
+  "parents": [
+    "yitzchak-g0"
+  ],
+  "marriedChildOf": {
+    "id": "shmuel-baal-hakelim",
+    "label": "Married the Ba'al HaKelim's daughter, his cousin.",
+    "fromLabel": "His daughter married her cousin Avraham son of Yitzchak, author of Magen Avraham."
+  },
+  "order": 1,
+  "branch": "magen",
+  "link": "rabbis/sons-in-law.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

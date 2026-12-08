@@ -1,0 +1,18 @@
+{
+  "id": "meir-hasofer",
+  "en": "Meir Laniado",
+  "he": "ר׳ מאיר לניאדו ״הרב הסופר״",
+  "title": "HaSofer",
+  "dates": "d. 1911",
+  "desc": "The Scribe. Wrote the family genealogy in 1902.",
+  "parents": [
+    "avraham-hamechaven"
+  ],
+  "order": 1,
+  "branch": "jerusalem",
+  "gen": 10,
+  "link": "rabbis/meir-hasofer.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

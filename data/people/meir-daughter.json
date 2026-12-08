@@ -1,0 +1,14 @@
+{
+  "id": "meir-daughter",
+  "en": "(daughter)",
+  "he": "בת",
+  "desc": "Married Rabbi Moshe Dweck HaKohen, a physician who treated the poor for free.",
+  "parents": [
+    "meir-hasofer"
+  ],
+  "order": 5,
+  "branch": "jerusalem",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

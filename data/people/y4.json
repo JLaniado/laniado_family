@@ -1,0 +1,15 @@
+{
+  "id": "y4",
+  "en": "Avraham Kamel",
+  "he": "אברהם כמאל",
+  "desc": "Printed Vayizra Yitzchak in Aleppo, 1927–28. Six children.",
+  "parents": [
+    "yitzchak-vy"
+  ],
+  "order": 4,
+  "branch": "malchi",
+  "collapsed": true,
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

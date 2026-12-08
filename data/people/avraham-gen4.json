@@ -1,0 +1,19 @@
+{
+  "id": "avraham-gen4",
+  "en": "Avraham",
+  "he": "ר׳ אברהם",
+  "title": "per R. Meir's record",
+  "desc": "Rabbi Meir Laniado's 1902 genealogy places a Rabbi Avraham here. Rabbi Shmuel HaMufla signed himself 'son of R. Shlomo', so the link is uncertain.",
+  "parents": [
+    {
+      "id": "shlomo-hazaken",
+      "certainty": "uncertain"
+    }
+  ],
+  "order": 1,
+  "branch": "aleppo",
+  "gen": 4,
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

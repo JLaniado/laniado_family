@@ -1,0 +1,19 @@
+{
+  "id": "efraim",
+  "en": "Ezra Efraim Laniado",
+  "he": "ר׳ עזרא אפרים לניאדו",
+  "title": "The Rav the Dayan",
+  "dates": "d. 1805",
+  "desc": "The last Laniado chief rabbi of Aleppo. Had no sons.",
+  "parents": [
+    "maharshal"
+  ],
+  "order": 1,
+  "branch": "aleppo",
+  "gen": 7,
+  "chief": true,
+  "link": "rabbis/efraim.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

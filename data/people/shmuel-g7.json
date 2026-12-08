@@ -1,0 +1,16 @@
+{
+  "id": "shmuel-g7",
+  "en": "Shmuel Laniado",
+  "he": "ר׳ שמואל",
+  "desc": "Cousin of Rabbi Efraim. The family line continues through him.",
+  "parents": [
+    "eliyahu-mekubal"
+  ],
+  "order": 1,
+  "branch": "jerusalem",
+  "gen": 7,
+  "link": "rabbis/ovadyah.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

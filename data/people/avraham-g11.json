@@ -1,0 +1,14 @@
+{
+  "id": "avraham-g11",
+  "en": "Avraham",
+  "he": "אברהם",
+  "desc": "Eldest son of Rabbi Meir.",
+  "parents": [
+    "meir-hasofer"
+  ],
+  "order": 1,
+  "branch": "jerusalem",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}

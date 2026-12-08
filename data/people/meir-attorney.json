@@ -1,0 +1,18 @@
+{
+  "id": "meir-attorney",
+  "en": "Meir Laniado",
+  "he": "מאיר",
+  "title": "Attorney",
+  "dates": "b. 1898",
+  "desc": "President of Jerusalem's Sephardi community from 1932.",
+  "parents": [
+    "refael-shlomo-py"
+  ],
+  "order": 1,
+  "branch": "jerusalem",
+  "gen": 12,
+  "link": "rabbis/meir-and-avraham.html",
+  "sources": [
+    "Likutei HaMelitz"
+  ]
+}
