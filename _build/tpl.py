@@ -1,5 +1,5 @@
 """Shared page template for the Laniado family site (build helper, not part of the site)."""
-import os, re
+import os, re, html as H
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -20,6 +20,7 @@ NAV = [
     ("diaspora.html", "Diaspora", "diaspora", "תפוצות", "Where the family settled in the 20th century", "yitzchak-family.jpg", True),
     ("hospital.html", "Laniado Hospital", "hospital", "בית החולים לניאדו", "The hospital in Netanya and the Laniados who funded it", "", False),
     ("records.html", "Records", "records", "רשומות", "Nineteen more Laniados, known from their gravestones", "nekudos-hakesef.jpg", False),
+    ("contribute.html", "Help build the tree", "contribute", "הוסיפו ענף", "Correct a date, share a memory, or add your family's line", "", False),
     ("names.html", "Name index", "names", "מפתח שמות", "Every person on the site, A to Z, as in the book's index", "vayizra-yitzchak.jpg", False),
     ("sources.html", "Sources", "sources", "מקורות", "What the site is built from, and what is still missing", "shulchan-hamelech.jpg", False),
 ]
@@ -106,7 +107,7 @@ def footer_html(prefix, text):
   </div>
   <div class="f-end">
     <span class="tam" lang="he">תם ונשלם<em>Tam venishlam: “finished and complete,” as a sefer ends</em></span>
-    <span>Press <kbd>/</kbd> to search the site · Corrections from the family are welcome</span>
+    <span>Press <kbd>/</kbd> to search the site · <a href="{prefix}contribute.html">Corrections and memories from the family are welcome</a></span>
   </div>
 </footer>"""
 
@@ -281,7 +282,17 @@ def bio(slug, title, folio_html, heb_name, en_name, dates_role, body, sources,
     if nid:
         bl = FAM.BRANCHES[branch]["en"]
         chips = (f'<div class="chips"><a class="chip b-{branch}" href="../family-tree.html#{nid}"><i></i>{bl} · see in the tree</a>'
-                 f'<a class="chip" href="index.html">All the rabbis</a></div>')
+                 f'<a class="chip" href="index.html">All the rabbis</a>'
+                 f'<a class="chip" href="../contribute.html?person={nid}#correct">Suggest a correction</a></div>')
+    mems = FAM.MEMORIES.get(nid) or [] if nid else []
+    if nid:
+        quotes = "".join(
+            f'<blockquote><p>{H.escape(m["text"])}</p><footer>{H.escape(m.get("by") or "A family member")}'
+            f'{", " + H.escape(m["date"]) if m.get("date") else ""}</footer></blockquote>' for m in mems)
+        body += (f'\n<h2 class="sub-title">Memories from the family</h2>\n<div class="memories">{quotes}</div>' if mems else "")
+        body += (f'\n<p class="note" style="margin-top:40px">Do you know something about {H.escape(FAM.NODES[nid]["en"])} that belongs here? '
+                 f'<a href="../contribute.html?person={nid}#memory">Share a memory</a> or '
+                 f'<a href="../contribute.html?person={nid}#correct">suggest a correction</a>.</p>')
     body, toc = _toc(heb(body))
     content = f"""
   <p class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">{crumb}</a> / {title}</p>

@@ -435,6 +435,7 @@
     if (n.uncertain) notes.push("The sources are not certain of this link, so it is drawn dashed.");
     ex.forEach((e) => notes.push(e.from === n.id ? e.fromLabel || e.label : e.label));
     const kids = n.children;
+    const mems = (F.memories || {})[n.id] || [];
     drBody.innerHTML = `
       <p class="dr-folio">${n.row >= 2 ? `<span class="heb" lang="he">דור ${HEB[n.row - 1]}</span>` : `<span class="heb" lang="he">שורש</span>`}<span>${genText(n)}</span><span class="br"><i></i>${esc(B.en)}</span></p>
       ${n.he ? `<p class="dr-he" lang="he" dir="rtl" data-vt-name>${esc(n.he)}</p>` : ""}
@@ -444,8 +445,10 @@
       ${n.desc ? `<p class="dr-desc">${esc(n.desc)}</p>` : ""}
       ${notes.length ? `<p class="dr-note">${notes.map(esc).join(" ")}</p>` : ""}
       ${n.link ? `<a class="btn dr-btn" href="${esc(n.link)}">Read the full profile <span class="arr">→</span></a>` : ""}
+      ${mems.length ? `<p class="dr-h">From the family · ${mems.length}</p>${mems.map((m) => `<blockquote class="dr-mem"><p>${esc(m.text)}</p><footer>${esc(m.by || "A family member")}${m.date ? `, ${esc(m.date)}` : ""}</footer></blockquote>`).join("")}` : ""}
       ${chain.length > 1 ? `<p class="dr-h">Line of descent, from Spain</p><ol class="dr-chain">${chain.map((x) => `<li class="b-${x.branch}${x === n ? " me" : ""}">${x === n ? `<strong>${esc(label(x))}</strong>` : `<button type="button" data-go="${x.id}">${esc(label(x))}</button>`}${x.title && x !== n ? ` <span class="t">${esc(x.title.split(" · ")[0])}</span>` : ""}${x.rel === "in-law" ? "<em>by marriage</em>" : ""}${x.uncertain ? "<em>link uncertain</em>" : ""}</li>`).join("")}</ol>` : ""}
       ${kids.length ? `<p class="dr-h">${kids.length === 1 ? "Child" : "Children"}${kids.some((k) => k.rel === "in-law") ? " and sons-in-law" : ""} · ${kids.length}</p><div class="dr-kids">${kids.map((k) => `<button type="button" class="b-${k.branch}" data-go="${k.id}"><i></i>${esc(label(k))}</button>`).join("")}</div>` : ""}
+      <p class="dr-help"><a href="contribute.html?person=${encodeURIComponent(n.id)}#correct">Suggest a correction</a><a href="contribute.html?person=${encodeURIComponent(n.id)}#memory">Share a memory</a><a href="contribute.html?anchor=${encodeURIComponent(n.id)}#line">My family comes from here</a></p>
     `;
     drBody.scrollTop = 0;
     live.textContent = `${label(n)}${n.title ? ", " + n.title : ""}. ${genText(n)}. ${n.desc || ""}`;

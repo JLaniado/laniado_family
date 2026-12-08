@@ -93,6 +93,17 @@ below = f"""
   <h2 class="section-title" id="outline">The whole tree as a list</h2>
   <p class="note">The same family, as an outline. Open a name to see the next generation.</p>
   <nav class="outline" aria-label="Family tree outline"><ul>{outline(FAM.tree)}</ul></nav>
+
+  <div class="invite">
+    <div>
+      <h2>Help build the tree</h2>
+      <p>Is a date wrong, a marriage missing, or your own family not here yet? Send it to the family's editor.
+      Every suggestion is checked before it joins the tree.</p>
+    </div>
+    <div class="ct-row"><a class="btn" href="contribute.html#line">Add your line <span class="arr">→</span></a>
+    <a class="btn ghost" href="contribute.html#correct">Suggest a correction</a>
+    <a class="btn ghost" href="contribute.html#memory">Share a memory</a></div>
+  </div>
 </div>
 """
 

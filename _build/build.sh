@@ -7,7 +7,7 @@
 set -e
 B="$(cd "$(dirname "$0")" && pwd)"
 python3 "$B/patterns.py"
-for f in bios1 bios2 pages1 pages2 pages3 pages4 home treepage hospital names search; do
+for f in bios1 bios2 pages1 pages2 pages3 pages4 home treepage contribute hospital names search; do
   python3 "$B/$f.py" "$B"
 done
 if [ "$1" = "--map" ]; then node "$B/mapbuild.mjs" "${MAPDEPS:?set MAPDEPS}" "$B/.."; fi
