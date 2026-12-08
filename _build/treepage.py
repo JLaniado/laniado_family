@@ -58,6 +58,7 @@ explorer = f"""
     <div class="dr-top"></div>
     <button class="dr-x" type="button" aria-label="Close details">✕</button>
     <div class="dr-body"></div>
+    <div class="dr-foot" aria-label="Help build the tree"></div>
   </aside>
   <p class="ex-live visually-hidden" aria-live="polite"></p>
 </section>

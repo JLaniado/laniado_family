@@ -137,7 +137,7 @@
   const cPanel = panels.correct;
   const FIELDS = [
     ["en", "Name", "As it should read on the tree, in English letters."],
-    ["he", "Hebrew name", "", "rtl"],
+    ["he", "Hebrew name", "In Hebrew letters, for example חיים.", "rtl"],
     ["title", "Title, or what they were known as", "For example, a rabbinic title or the name of their book."],
     ["dates", "Dates as the tree shows them", "Only if they read wrongly. Otherwise use born and died below."],
     ["born", "Born"],
@@ -278,7 +278,7 @@
   function newPersonForm(host, { title, onAdd, spouse }) {
     host.innerHTML = `<div class="ct-new"><p class="ct-l">${esc(title)}</p><div class="ct-grid">
       <label class="ct-field"><span class="ct-l">Name</span><input data-n="en" maxlength="160"></label>
-      <label class="ct-field"><span class="ct-l">Hebrew name</span><input data-n="he" dir="rtl" lang="he" maxlength="160"><span class="ct-hint">Optional</span></label>
+      <label class="ct-field"><span class="ct-l">Hebrew name</span><input data-n="he" dir="rtl" lang="he" maxlength="160"><span class="ct-hint">Optional. In Hebrew letters, for example חיים.</span></label>
       <fieldset class="ct-life"><legend class="ct-l">Born</legend><input data-n="born.year" placeholder="Year" maxlength="40"><input data-n="born.place" placeholder="Place" maxlength="160"></fieldset>
       <fieldset class="ct-life"><legend class="ct-l">Died</legend><input data-n="died.year" placeholder="Year" maxlength="40"><input data-n="died.place" placeholder="Place" maxlength="160"></fieldset>
       ${spouse ? `<label class="ct-field"><span class="ct-l">Married to</span><input data-n="spouse.en" maxlength="160"><span class="ct-hint">Optional. Their husband or wife.</span></label>` : ""}
@@ -406,7 +406,7 @@
         <button type="button" class="ct-gen-x" aria-label="Remove this generation">remove</button></div>
       <div class="ct-grid">
         <label class="ct-field"><span class="ct-l">Name</span><input data-n="en" maxlength="160"></label>
-        <label class="ct-field"><span class="ct-l">Hebrew name</span><input data-n="he" dir="rtl" lang="he" maxlength="160"><span class="ct-hint">Optional</span></label>
+        <label class="ct-field"><span class="ct-l">Hebrew name</span><input data-n="he" dir="rtl" lang="he" maxlength="160"><span class="ct-hint">Optional. In Hebrew letters, for example חיים.</span></label>
         <fieldset class="ct-life"><legend class="ct-l">Born</legend><input data-n="born.year" placeholder="Year" maxlength="40" aria-label="Born: year"><input data-n="born.place" placeholder="Place" maxlength="160" aria-label="Born: place"></fieldset>
         <fieldset class="ct-life"><legend class="ct-l">Died</legend><input data-n="died.year" placeholder="Year" maxlength="40" aria-label="Died: year"><input data-n="died.place" placeholder="Place" maxlength="160" aria-label="Died: place"></fieldset>
         <label class="ct-field"><span class="ct-l">Married to</span><input data-n="spouse.en" maxlength="160"><span class="ct-hint">Optional</span></label>

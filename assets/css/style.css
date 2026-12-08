@@ -2206,9 +2206,34 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
 .ct-steps b { display: block; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
 
 /* invitations to contribute, elsewhere on the site */
-.dr-help { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 12.5px; }
-.dr-help a { color: var(--lapis); text-decoration: none; }
-.dr-help a:hover { text-decoration: underline; }
+/* the tree drawer's invitation, always in view at the foot of the panel */
+.dr-foot {
+  flex: none; padding: 14px 18px 16px; border-top: 2px solid var(--gold-leaf); border-radius: 0 0 12px 12px;
+  background: linear-gradient(#f3ead8, #eee3cd); box-shadow: 0 -10px 18px -14px rgba(29, 24, 19, 0.35);
+}
+.dr-foot:empty { display: none; }
+.df-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0 0 10px; font-size: 16px; line-height: 1.2; color: var(--ink); }
+.df-h span { font-family: var(--sans); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-deep); }
+.dr-foot a { display: flex; align-items: center; gap: 8px; font-family: var(--sans); font-weight: 500; text-decoration: none; border-radius: 999px; transition: background-color 180ms, color 180ms, box-shadow 180ms, transform 180ms var(--ease); }
+.dr-foot a:active { transform: scale(0.98); }
+.dr-foot a:focus-visible { outline: 2px solid var(--lapis); outline-offset: 2px; }
+.dr-foot svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.df-line {
+  height: 44px; padding: 0 18px; font-size: 14.5px; color: var(--lapis-d);
+  background: linear-gradient(180deg, #f1d892, var(--gold-leaf)); box-shadow: inset 0 0 0 1px rgba(125, 90, 28, 0.55), 0 6px 14px -8px rgba(125, 90, 28, 0.8);
+}
+.df-line .arr { margin-left: auto; transition: transform 300ms var(--ease); }
+.df-line:hover { background: linear-gradient(180deg, #f6e2a8, #d3ad5c); }
+.df-line:hover .arr { transform: translateX(4px); }
+.df-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.df-row a { justify-content: center; height: 40px; padding: 0 10px; font-size: 13px; color: var(--lapis); background: var(--card); box-shadow: inset 0 0 0 1px rgba(30, 58, 123, 0.45); white-space: nowrap; }
+.df-row a:hover { background: var(--lapis); color: var(--pearl); box-shadow: inset 0 0 0 1px var(--lapis); }
+@media (max-width: 760px) {
+  .dr-foot { padding: 10px 14px 12px; border-radius: 0; }
+  .df-h { display: none; }
+  .df-line { height: 40px; font-size: 14px; }
+  .df-row a { height: 36px; font-size: 12.5px; }
+}
 .dr-mem { margin: 0 0 10px; padding: 10px 12px 10px 14px; border-left: 2px solid var(--gold-leaf); background: var(--paper-2); border-radius: 0 6px 6px 0; font-size: 15px; line-height: 1.55; color: var(--ink-2); }
 .dr-mem p { margin: 0; white-space: pre-line; }
 .dr-mem footer { font-family: var(--sans); font-size: 11.5px; color: var(--ink-3); margin-top: 6px; }

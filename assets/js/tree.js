@@ -13,7 +13,15 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const NS = "http://www.w3.org/2000/svg";
   const W = 212, H = 86, HG = 24, VG = 150, RG = 18, GRID = 7, PAD = 12;
-  const HEB = ["", "א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ז׳", "ח׳", "ט׳", "י׳", "י״א", "י״ב", "י״ג"];
+  // Hebrew numerals 1 to 99, as generations are counted: א׳ … י״ד, ט״ו, ט״ז … כ׳
+  const HEB = (() => {
+    const ones = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"], tens = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"];
+    return Array.from({ length: 100 }, (_, n) => {
+      if (!n) return "";
+      const s = n === 15 ? "טו" : n === 16 ? "טז" : tens[Math.floor(n / 10)] + ones[n % 10];
+      return s.length === 1 ? s + "׳" : s.slice(0, -1) + "״" + s.slice(-1);
+    });
+  })();
   const ease = (t) => 1 - Math.pow(1 - t, 3);
   const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const el = (tag, attrs = {}, parent) => {
@@ -54,6 +62,7 @@
   const axis = host.querySelector(".ex-axis");
   const drawer = host.querySelector(".ex-drawer");
   const drBody = drawer.querySelector(".dr-body");
+  const drFoot = drawer.querySelector(".dr-foot");
   const live = host.querySelector(".ex-live");
   const hint = host.querySelector(".ex-hint");
   const mini = host.querySelector(".ex-mini");
@@ -448,8 +457,15 @@
       ${mems.length ? `<p class="dr-h">From the family · ${mems.length}</p>${mems.map((m) => `<blockquote class="dr-mem"><p>${esc(m.text)}</p><footer>${esc(m.by || "A family member")}${m.date ? `, ${esc(m.date)}` : ""}</footer></blockquote>`).join("")}` : ""}
       ${chain.length > 1 ? `<p class="dr-h">Line of descent, from Spain</p><ol class="dr-chain">${chain.map((x) => `<li class="b-${x.branch}${x === n ? " me" : ""}">${x === n ? `<strong>${esc(label(x))}</strong>` : `<button type="button" data-go="${x.id}">${esc(label(x))}</button>`}${x.title && x !== n ? ` <span class="t">${esc(x.title.split(" · ")[0])}</span>` : ""}${x.rel === "in-law" ? "<em>by marriage</em>" : ""}${x.uncertain ? "<em>link uncertain</em>" : ""}</li>`).join("")}</ol>` : ""}
       ${kids.length ? `<p class="dr-h">${kids.length === 1 ? "Child" : "Children"}${kids.some((k) => k.rel === "in-law") ? " and sons-in-law" : ""} · ${kids.length}</p><div class="dr-kids">${kids.map((k) => `<button type="button" class="b-${k.branch}" data-go="${k.id}"><i></i>${esc(label(k))}</button>`).join("")}</div>` : ""}
-      <p class="dr-help"><a href="contribute.html?person=${encodeURIComponent(n.id)}#correct">Suggest a correction</a><a href="contribute.html?person=${encodeURIComponent(n.id)}#memory">Share a memory</a><a href="contribute.html?anchor=${encodeURIComponent(n.id)}#line">My family comes from here</a></p>
     `;
+    const q = encodeURIComponent(n.id);
+    drFoot.innerHTML = `
+      <p class="df-h">Know this family? <span>Help build the tree</span></p>
+      <a class="df-line" href="contribute.html?anchor=${q}#line"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 4 4h4M6 3v14M14 13l-2.5-2.5M14 13l-2.5 2.5"/></svg>My family comes from here<span class="arr">→</span></a>
+      <div class="df-row">
+        <a href="contribute.html?person=${q}#correct"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3z"/></svg>Suggest a correction</a>
+        <a href="contribute.html?person=${q}#memory"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12v8H9l-4 3v-3H4z"/></svg>Share a memory</a>
+      </div>`;
     drBody.scrollTop = 0;
     live.textContent = `${label(n)}${n.title ? ", " + n.title : ""}. ${genText(n)}. ${n.desc || ""}`;
   }

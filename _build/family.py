@@ -21,8 +21,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA = os.path.join(ROOT, "data")
 
-HEB_NUM = {1: "א׳", 2: "ב׳", 3: "ג׳", 4: "ד׳", 5: "ה׳", 6: "ו׳", 7: "ז׳", 8: "ח׳",
-           9: "ט׳", 10: "י׳", 11: "י״א", 12: "י״ב", 13: "י״ג", 14: "י״ד", 15: "ט״ו", 16: "ט״ז"}
+def _heb_num(n):
+    ones, tens = "\0אבגדהוזחט", "\0יכלמנסעפצ"
+    s = {15: "טו", 16: "טז"}.get(n) or (tens[n // 10] + ones[n % 10]).replace("\0", "")
+    return s + "׳" if len(s) == 1 else s[:-1] + "״" + s[-1]
+
+
+HEB_NUM = {n: _heb_num(n) for n in range(1, 100)}
 
 BRANCHES = json.load(open(os.path.join(DATA, "branches.json"), encoding="utf-8"))
 CORE = ("he", "title", "dates", "desc", "link", "gen", "chief", "founder", "collapsed")
