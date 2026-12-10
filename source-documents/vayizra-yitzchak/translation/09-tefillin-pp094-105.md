@@ -397,7 +397,8 @@ according to the law. Not so; my father was with me [cf. Bereshis 31:5]. But
 he is a beginner [lit. “asleep”] in the Talmud and the decisors, and acquired only a little, for he woke
 himself against his will. And he gathered for me sayings from the Zohar of Rabbi Shimon bar Yochai, may
 his soul rest in Eden, that speak of the matter of the day; and he neither touched them nor changed them,
-and their honor rests in its place. And in passing, on the saying … (?), he explained these verses, and
+and their honor rests in its place. And in passing, on the saying that stands at the opening of the gate [the Midrash on Koheles
+quoted at the start], he explained these verses, and
 relied on the teaching of our master, my teacher and rabbi, the gaon of our strength, “Sinai and uprooter
 of mountains” [Berachos 64a], **the Rav, the author of the book *Ma'ayan Mayim***, of blessed and holy
 memory, who wrote in his introduction, and these are his words: “For one may not read *vediglo*, ‘and his
