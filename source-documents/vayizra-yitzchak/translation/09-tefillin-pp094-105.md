@@ -20,9 +20,12 @@ for my beloved son **Avraham Kamel**, may Hashem keep him and grant him life: wo
 to say before a large congregation on the day he completed thirteen years. And this was here in
 Jerusalem, may it be built and established, on the day on which “that it was good” was doubled [Tuesday],
 the fourteenth of the month of Teves, in the year “So my soul longs [*ta'arog*] for You, O God” [Tehillim
-42:2] [the marked letters ת־ע־ר־ו־ג total 679, that is, 5679: Tuesday 14 Teves 5679 = 17 December
-1918. Without the *vav*, which the verse does not have, they total 673: Tuesday 14 Teves 5673 = 24
-December 1912]. May He raise him to Torah and to wisdom; Amen, so may it be His will.
+42:2] [the year is given by the marked letters ת־ע־ר־ו־ג. With the *vav*, which the verse itself does
+not have, they total 679, that is, 5679: Tuesday 14 Teves 5679 = 17 December 1918, after the author's
+death in Buenos Aires in Tishrei 1917 or 1918. Without it they total 673: **Tuesday 14 Teves 5673 = 24
+December 1912**, the only reading that fits, and a time when other dates in the book place him in
+Jerusalem (Nissan 5671 and Elul 5672). *Likutei HaMelitz* puts the bar mitzvah in 1914; 14 Teves
+5674 fell on a Monday]. May He raise him to Torah and to wisdom; Amen, so may it be His will.
 
 And the speaker comes — with permission.
 

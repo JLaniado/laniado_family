@@ -2,7 +2,8 @@
 
 *The running head returns to “Vayizra Yitzchak.” This sermon, on charity, was preached to the Aleppo
 community of New York during the First World War. Most of it is a chain of passages from the Zohar on
-giving to the poor.*
+giving to the poor. It ends with an appeal for the poor of the Aleppo community in Jerusalem: the author
+reads out a letter they had sent to New York (pp. 127–129) and asks for a collection on the spot.*
 
 ## [p. 123 · folio קטו]
 
