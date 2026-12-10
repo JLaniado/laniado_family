@@ -139,6 +139,18 @@ bio("meir-hasofer", "Meir Laniado “HaSofer”",
     It was the initiative of his in-law Rabbi Yaakov Shaul Dweck HaKohen. Rabbi Meir suffered severe
     illness for most of his life, and died on 17 Nisan 5671 (1911), during Chol HaMoed Pesach.
   </p>
+  <p>
+    That day was a Shabbos, 15 April 1911. His kinsman <a href="yitzchak-vayizra-yitzchak.html">Hacham
+    Yitzchak Laniado</a> eulogized him, and the eulogy survives in <em>Vayizra Yitzchak</em>. It fills
+    in his last years: for ten years he went "from illness to illness"; two years before his death he
+    was taken to the Bikur Cholim hospital, and a year before, with a fracture, to Sha'arei Tzedek. All
+    his days, it says, he collected the half-shekel money to buy matzos for the poor at Pesach, and
+    clothes for them in the cold. Hacham Yitzchak called him "my own flesh and blood… like a rabbi who
+    guides his student, like a father who loves his children, like a brother, like a friend," and
+    remembered that even from his sickbed, hearing his step at the door, Rabbi Meir would sit up to talk
+    with him. The eulogy names his four sons, Avraham, Shlomo, David and Ovadyah, and praises Rabbi
+    Shlomo as a scholar "in the hidden and the revealed."
+  </p>
 
   <h2 class="sub-title">The genealogy he wrote</h2>
   <p>
@@ -552,9 +564,18 @@ bio("yitzchak-vayizra-yitzchak", "Yitzchak Laniado, Vayizra Yitzchak",
     Hacham Yitzchak, son of Eliyahu and Esther, was born in Aleppo around 1869. He was the younger
     brother of Refael Shlomo and the uncle of Chacham Dovid Zion. He went up to Jerusalem as a young
     man, studied with <a href="meir-hasofer.html">Rabbi Meir Laniado</a>, and learned Kabbalah among
-    the sages of Beit El and Rechovot HaNahar. In 1914 his son Avraham Kamel became bar mitzvah, and
-    his father wrote him a derashah to deliver.
+    the sages of Beit El and Rechovot HaNahar. His master in Kabbalah, he wrote, was Rabbi Mordechai
+    Yaakov Abadi, author of <em>Ma'ayan Mayim</em>, "the divine Mekubal." On a Tuesday, 14 Teves, his
+    son Avraham Kamel became bar mitzvah in Jerusalem, and his father wrote him a derashah to deliver:
+    a poem in rhymed prose that puts the good and evil inclinations on trial over who holds the stronger
+    claim to the boy, then a sermon on tefillin. In it the boy blesses his parents, "my brothers, those
+    who are here and those travelling in another city," and "my uncle, King Shlomo."
   </p>
+  <div class="source-note">
+    <em>Likutei HaMelitz</em> dates the bar mitzvah to 1914. The heading in <em>Vayizra Yitzchak</em>
+    (scan p. 94) gives the year in the letters of a verse; the only reading that falls on a Tuesday
+    before his death is 14 Teves 5673, 24 December 1912.
+  </div>
   <p>
     In Elul 5672 (1912), eleven Aleppo-born sages in Jerusalem signed an approbation for his book of
     derashot, <em>Vayizra Yitzchak</em>. Among them were Chacham Chayim Shaul Dweck HaKohen, Chacham
@@ -577,9 +598,18 @@ bio("yitzchak-vayizra-yitzchak", "Yitzchak Laniado, Vayizra Yitzchak",
     together what they could do. Rav Meir Vaknin of New York remembered another moment. Hacham
     Yitzchak had seen congregations in Egypt lift all the Torah scrolls together when two or three were
     taken out, and asked the gabbaim to do the same, out of respect for each scroll. Local scholars
-    spoke up for the custom they had received, and the question came to Rav Vaknin. He then went to Buenos Aires to visit his daughter Mazal-Tov Hannah
+    spoke up for the custom they had received, and the question came to Rav Vaknin. The letter he read
+    said: "for eight months now we have been buying roasted barley, ground in its husks, to drink in
+    place of coffee, without sugar." He then went to Buenos Aires to visit his daughter Mazal-Tov Hannah
     and her husband Yaakov Sithon. The war closed the roads home. He stayed, taught, and made
-    ordinances for the community.
+    ordinances for the community. There he wrote a second bar-mitzvah sermon on tefillin, for a boy
+    who thanks "the gentlemen, my brothers," Eliezer, Avraham, Eliyahu and Mordechai; the book does
+    not say whose son he was.
+  </p>
+  <p>
+    Other pieces in the book show him at work in those years: a eulogy for Rabbi Michael Mishaan on
+    18 Av 5673 (August 1913), and an appeal to found a "society of the Torah of truth" that would
+    support four or five scholars to study the Kabbalah.
   </p>
   <p>
     He was, says the history, "a great zealot for his Torah, for his people and for his land," and very
