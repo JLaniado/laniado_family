@@ -109,6 +109,26 @@ def footer_html(prefix, text):
     <span class="tam" lang="he">תם ונשלם<em>Tam venishlam: “finished and complete,” as a sefer ends</em></span>
     <span>Press <kbd>/</kbd> to search the site · <a href="{prefix}contribute.html">Corrections and memories from the family are welcome</a></span>
   </div>
+  <p class="f-credit">Site designed and created by
+    <a href="https://www.linkedin.com/in/jaimelan/" rel="noopener" target="_blank">Jaime Laniado Cohen</a>
+    from family documents, anecdotes and Sifrei Kodesh. Site maintained by
+    <button type="button" class="f-contact" data-contact>Avi and Jaime Laniado</button>.</p>
+  <dialog class="contact-box" aria-labelledby="cb-title">
+    <form class="cb-form" novalidate>
+      <h2 id="cb-title">Contact us</h2>
+      <p class="cb-note">Your message goes to Avi and Jaime Laniado. Your email is used only to reply.</p>
+      <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>Comments<textarea name="message" rows="6" required maxlength="10000"></textarea></label>
+      <input name="website" class="cb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cb-turnstile"></div>
+      <p class="cb-status" role="status"></p>
+      <div class="cb-actions">
+        <button type="button" class="cb-cancel">Close</button>
+        <button type="submit" class="cb-send">Send</button>
+      </div>
+    </form>
+  </dialog>
 </footer>"""
 
 
@@ -187,6 +207,8 @@ def page(path, title, desc, active, body, footer, main_class="", head_extra="", 
 
 <script src="{prefix}assets/js/search-index.js" defer></script>
 <script src="{prefix}assets/js/site.js" defer></script>
+<script src="{prefix}assets/js/inbox-config.js" defer></script>
+<script src="{prefix}assets/js/contact.js" defer></script>
 {script_tags}
 </body>
 </html>

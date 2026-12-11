@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..600&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2efd51bec7">
+<link rel="stylesheet" href="assets/css/style.css?v=090fadebd5">
 </head>
 <body data-page="home" data-root="">
 <a class="skip" href="#main">Skip to content</a>
@@ -397,10 +397,32 @@
     <span class="tam" lang="he">תם ונשלם<em>Tam venishlam: “finished and complete,” as a sefer ends</em></span>
     <span>Press <kbd>/</kbd> to search the site · <a href="contribute.html">Corrections and memories from the family are welcome</a></span>
   </div>
+  <p class="f-credit">Site designed and created by
+    <a href="https://www.linkedin.com/in/jaimelan/" rel="noopener" target="_blank">Jaime Laniado Cohen</a>
+    from family documents, anecdotes and Sifrei Kodesh. Site maintained by
+    <button type="button" class="f-contact" data-contact>Avi and Jaime Laniado</button>.</p>
+  <dialog class="contact-box" aria-labelledby="cb-title">
+    <form class="cb-form" novalidate>
+      <h2 id="cb-title">Contact us</h2>
+      <p class="cb-note">Your message goes to Avi and Jaime Laniado. Your email is used only to reply.</p>
+      <label>Name<input name="name" autocomplete="name" required maxlength="200"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>Comments<textarea name="message" rows="6" required maxlength="10000"></textarea></label>
+      <input name="website" class="cb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="cb-turnstile"></div>
+      <p class="cb-status" role="status"></p>
+      <div class="cb-actions">
+        <button type="button" class="cb-cancel">Close</button>
+        <button type="submit" class="cb-send">Send</button>
+      </div>
+    </form>
+  </dialog>
 </footer>
 
 <script src="assets/js/search-index.js?v=8aa41a8856" defer></script>
 <script src="assets/js/site.js?v=f20373194f" defer></script>
+<script src="assets/js/inbox-config.js?v=bf991e52fa" defer></script>
+<script src="assets/js/contact.js?v=bd110c0ec7" defer></script>
 <script src="assets/js/map-data.js?v=1cde454fc3" defer></script>
 <script src="assets/js/map.js?v=fe4f276b73" defer></script>
 <script src="assets/js/pages.js?v=3b320ff5c2" defer></script>

@@ -2304,3 +2304,22 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
 .tradition.differs .tr-t { color: var(--cordovan); }
 .tr-t em { display: block; font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 13px; color: var(--ink-2); margin-top: 2px; }
 .s-trad { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans); font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold-deep); background: #f6ebd3; border: 1px solid rgba(196, 154, 69, 0.55); border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: middle; }
+
+/* footer credit and contact box */
+.f-credit { max-width: 72rem; margin: 1rem auto 0; padding: 0 16px; font-size: .85rem; opacity: .85; text-align: center; }
+.f-credit a, .f-contact { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.f-contact { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.contact-box { width: min(32rem, calc(100vw - 32px)); border: 1px solid rgba(0,0,0,.2); border-radius: 10px;
+  padding: 1.5rem; background: var(--paper, #fbf8f1); color: var(--ink, #222); }
+.contact-box::backdrop { background: rgba(20,15,10,.45); }
+.cb-form h2 { margin: 0 0 .25rem; }
+.cb-note { margin: 0 0 1rem; font-size: .9rem; opacity: .8; }
+.cb-form label { display: block; margin-bottom: .8rem; font-size: .9rem; }
+.cb-form input, .cb-form textarea { display: block; width: 100%; box-sizing: border-box; margin-top: .25rem;
+  padding: .55rem .6rem; font: inherit; border: 1px solid rgba(0,0,0,.25); border-radius: 6px; background: #fff; }
+.cb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.cb-status { min-height: 1.2em; font-size: .9rem; }
+.cb-actions { display: flex; justify-content: flex-end; gap: .6rem; }
+.cb-actions button { padding: .5rem 1.1rem; font: inherit; border-radius: 6px; cursor: pointer;
+  border: 1px solid rgba(0,0,0,.3); background: transparent; }
+.cb-send { background: var(--ink, #222) !important; color: #fff; }

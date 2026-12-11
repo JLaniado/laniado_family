@@ -2,6 +2,7 @@
    The Laniado Family: suggestions inbox (Cloudflare Worker).
 
    POST /submit       a visitor's suggestion -> an issue in the private inbox repository
+   POST /contact      a message from the footer's contact box -> an issue labelled "contact"
    GET  /config       public settings for the website (the Turnstile site key)
    POST /github-hook  GitHub tells us an issue was labelled "approved" -> start the merge
    GET  /health       for checking the deployment
@@ -31,6 +32,7 @@ export default {
       return json({ ok: true, turnstile: env.TURNSTILE_SITEKEY || "" }, 200, { ...cors, "Cache-Control": "public, max-age=300" });
     }
     if (url.pathname === "/github-hook" && request.method === "POST") return githubHook(request, env);
+    if (url.pathname === "/contact" && request.method === "POST") return contact(request, env, okOrigin, cors);
     if (url.pathname !== "/submit" || request.method !== "POST") return json({ ok: false, error: "Not found" }, 404, cors);
     if (!okOrigin) return json({ ok: false, error: "This inbox only accepts suggestions from the family website." }, 403, cors);
 
@@ -270,3 +272,40 @@ async function signed(secret, raw, header) {
 }
 
 export { check, render };
+
+/* A message from the contact box in the site footer. It becomes an issue in the private inbox,
+   labelled "contact", so it reaches everyone who watches that repository by GitHub's own email,
+   and neither the sender's address nor the editors' addresses are ever shown on the public site. */
+async function contact(request, env, okOrigin, cors) {
+  if (!okOrigin) return json({ ok: false, error: "Messages are only accepted from the family website." }, 403, cors);
+  const raw = await request.text();
+  if (raw.length > 20000) return json({ ok: false, error: "That message is too long." }, 413, cors);
+  let b;
+  try { b = JSON.parse(raw); } catch { return json({ ok: false, error: "Could not read the form." }, 400, cors); }
+  if (b.website) return json({ ok: true, ref: 0 }, 200, cors);
+  if (typeof b.elapsed === "number" && b.elapsed < 3000) {
+    return json({ ok: false, error: "That was very fast. Please check the form and send it again." }, 400, cors);
+  }
+  if (env.TURNSTILE_SECRET) {
+    const ok = await turnstile(env.TURNSTILE_SECRET, b.turnstile, request.headers.get("CF-Connecting-IP"));
+    if (!ok) return json({ ok: false, error: "The check that you are not a robot did not pass. Please try again." }, 400, cors);
+  }
+  const name = String(b.name || "").trim(), email = String(b.email || "").trim(), msg = String(b.message || "").trim();
+  if (!name || name.length > 200) return json({ ok: false, error: "Please give your name." }, 400, cors);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+    return json({ ok: false, error: "Please give an email address we can reply to." }, 400, cors);
+  }
+  if (msg.length < 2 || msg.length > 10000) return json({ ok: false, error: "Please write a message." }, 400, cors);
+  const quote = (t) => t.split("\n").map((l) => "> " + l).join("\n");
+  const issue = {
+    title: `Contact: ${name.slice(0, 80)}`,
+    labels: ["contact"],
+    body: `**From:** ${name}\n**Reply to:** ${email}\n**Page:** ${String(b.page || "").slice(0, 300)}\n\n${quote(msg)}\n`,
+  };
+  const res = await gh(env, `/repos/${env.INBOX_REPO}/issues`, { method: "POST", body: JSON.stringify(issue) });
+  if (!res.ok) {
+    console.log("GitHub refused the contact message", res.status, await res.text());
+    return json({ ok: false, error: "The message could not be sent right now. Please try again later." }, 502, cors);
+  }
+  return json({ ok: true }, 200, cors);
+}
