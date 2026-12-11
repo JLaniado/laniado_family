@@ -2323,3 +2323,5 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
 .cb-actions button { padding: .5rem 1.1rem; font: inherit; border-radius: 6px; cursor: pointer;
   border: 1px solid rgba(0,0,0,.3); background: transparent; }
 .cb-send { background: var(--ink, #222) !important; color: #fff; }
+.f-credit span { display: block; }
+.f-credit span + span { margin-top: .25rem; }

@@ -109,10 +109,10 @@ def footer_html(prefix, text):
     <span class="tam" lang="he">תם ונשלם<em>Tam venishlam: “finished and complete,” as a sefer ends</em></span>
     <span>Press <kbd>/</kbd> to search the site · <a href="{prefix}contribute.html">Corrections and memories from the family are welcome</a></span>
   </div>
-  <p class="f-credit">Site designed and created by
-    <a href="https://www.linkedin.com/in/jaimelan/" rel="noopener" target="_blank">Jaime Laniado Cohen</a>
-    from family documents, anecdotes and Sifrei Kodesh. Site maintained by
-    <button type="button" class="f-contact" data-contact>Avi and Jaime Laniado</button>.</p>
+  <p class="f-credit">
+    <span>Designed and built by <a href="https://www.linkedin.com/in/jaimelan/" rel="noopener" target="_blank">Jaime Laniado Cohen</a>, from family documents, family memories and the Sifrei Kodesh.</span>
+    <span>Maintained by Avi and Jaime Laniado · <button type="button" class="f-contact" data-contact>Contact us</button></span>
+  </p>
   <dialog class="contact-box" aria-labelledby="cb-title">
     <form class="cb-form" novalidate>
       <h2 id="cb-title">Contact us</h2>
