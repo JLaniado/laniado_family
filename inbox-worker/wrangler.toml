@@ -8,5 +8,5 @@ workers_dev = true
 [vars]
 INBOX_REPO = "JLaniado/laniado_family-inbox"
 SITE_REPO = "JLaniado/laniado_family"
-SITE_URL = "https://jlaniado.github.io/laniado_family"
-ALLOWED_ORIGINS = "https://jlaniado.github.io"
+SITE_URL = "https://laniadofamily.com"
+ALLOWED_ORIGINS = "https://laniadofamily.com,https://www.laniadofamily.com,https://jlaniado.github.io"

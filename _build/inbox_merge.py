@@ -25,7 +25,7 @@ MEMORIES = os.path.join(ROOT, "data", "memories")
 RESULT = os.path.join(HERE, ".merge-result.json")
 INBOX = os.environ.get("INBOX_REPO", "JLaniado/laniado_family-inbox")
 SITE_REPO = os.environ.get("SITE_REPO", "JLaniado/laniado_family")
-SITE_URL = os.environ.get("SITE_URL", "https://jlaniado.github.io/laniado_family")
+SITE_URL = os.environ.get("SITE_URL", "https://laniadofamily.com")
 THIS_YEAR = datetime.date.today().year
 FIELDS = ("en", "he", "heLatin", "title", "dates", "desc", "born", "died")
 

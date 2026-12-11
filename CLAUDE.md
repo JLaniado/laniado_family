@@ -2,7 +2,7 @@
 
 A static site about the Laniado family: exiles from Spain, chief rabbis of Aleppo, a Jerusalem line,
 and descendants in Israel and the Americas. It is built from Python sources in `_build/` and the
-family data in `data/`, and published with GitHub Pages at https://jlaniado.github.io/laniado_family/
+family data in `data/`, and published with GitHub Pages at https://laniadofamily.com/
 from `main`.
 
 ## Layout
