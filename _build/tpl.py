@@ -163,6 +163,37 @@ def _traditions(html):
     return re.sub(r'<aside class="tradition"(?: data-v="(differs)")?>', head, html)
 
 
+# Link previews (WhatsApp, iMessage, Slack, X, Facebook): every page carries the same
+# 1200x630 share image, at an absolute address on the live domain.
+SITE_URL = "https://laniadofamily.com/"
+SHARE_IMAGE = SITE_URL + "assets/images/share/laniado-share.png"
+SHARE_ALT = ("לניאדו, The Laniado family: a rag-paper title page with gilt compass roses, "
+             "from 1492 and Castile to Aleppo, Jerusalem and the Americas")
+
+
+def share_meta(path, title, desc):
+    url = SITE_URL + ("" if path == "index.html" else path)
+    t, d, a = (H.escape(H.unescape(x), quote=True) for x in (title, desc, SHARE_ALT))
+    return f"""<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Laniado Family">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:image" content="{SHARE_IMAGE}">
+<meta property="og:image:secure_url" content="{SHARE_IMAGE}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{a}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t}">
+<meta name="twitter:description" content="{d}">
+<meta name="twitter:image" content="{SHARE_IMAGE}">
+<meta name="twitter:image:alt" content="{a}">"""
+
+
 def page(path, title, desc, active, body, footer, main_class="", head_extra="", scripts=(),
          before_main="", progress=True, body_class=""):
     prefix = "../" if path.startswith("rabbis/") else ""
@@ -176,6 +207,7 @@ def page(path, title, desc, active, body, footer, main_class="", head_extra="", 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+{share_meta(path, title, desc)}
 <meta name="theme-color" content="#f6f1e7">
 <link rel="icon" href="{prefix}assets/images/mark.svg" type="image/svg+xml">
 <script>document.documentElement.className = "js";</script>
