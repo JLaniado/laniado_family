@@ -22,12 +22,6 @@
     const go = () => opening.classList.add("go");
     if (reduced) go();
     else Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1800))]).then(() => requestAnimationFrame(go));
-    const rose = $(".windrose", opening);
-    if (rose && !reduced) onScroll(() => {
-      const y = Math.min(window.scrollY, window.innerHeight);
-      rose.style.setProperty("--py", (y * 0.35).toFixed(1) + "px");
-      rose.style.setProperty("--rot", (y * 0.012).toFixed(3) + "deg");
-    });
   }
   const ladder = $("[data-ladder]");
   if (ladder) {
