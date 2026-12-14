@@ -36,7 +36,7 @@ bio("shmuel-harishon", "Shmuel Laniado HaRishon",
 
   <h2 class="sub-title">The name</h2>
   <p>
-    Some say "Laniado" means a man of wool or of hair. Others connect it to <em>linia</em>, which
+    Some say "Laniado" means a man of wool or of hair (test edit, do not merge). Others connect it to <em>linia</em>, which
     the family history glosses as Castilian for wood. Old documents spell it several ways:
     Naiado, Lanaiado, Laniado. Later branches added a second name to tell namesakes apart, such as
     "Malchi Shuvah" or "Laniado-Zagir" ("the younger"). All of them belong to one family.
