@@ -1,0 +1,101 @@
+name: Review gates
+
+# Two checks that must pass before anything merges to main:
+#   Preview reviewed  someone looked at the preview of the latest changes and added the label
+#                     "preview checked". A new push takes the label off.
+#   Design review     content changes (text, the family tree, profiles, photos) pass at once;
+#                     changes to how the site looks or works wait for Jaime's approval.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+  checks: read
+
+concurrency:
+  group: review-gates-${{ github.event.pull_request.number }}-${{ github.event.action }}
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  REPO: ${{ github.repository }}
+  OWNER: ${{ github.repository_owner }}
+  PR: ${{ github.event.pull_request.number }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+  AUTHOR: ${{ github.event.pull_request.user.login }}
+  EVENT: ${{ github.event_name }}
+  ACTION: ${{ github.event.action }}
+
+jobs:
+  preview:
+    name: Preview reviewed
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the latest preview was looked at
+        run: |
+          label="preview checked"
+          labels=$(gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name')
+          if [ "$EVENT" = pull_request ] && [ "$ACTION" = synchronize ]; then
+            if grep -qxF "$label" <<<"$labels"; then
+              gh api -X DELETE "repos/$REPO/issues/$PR/labels/preview%20checked" >/dev/null
+            fi
+            echo "::error::New changes were pushed. Open the preview link in the pull request once the Preview check is done, check it on a computer and a phone, then add the label \"$label\"."
+            exit 1
+          fi
+          if ! grep -qxF "$label" <<<"$labels"; then
+            echo "::error::Open the preview link in the pull request, check it on a computer and a phone, then add the label \"$label\"."
+            exit 1
+          fi
+          ok=$(gh api "repos/$REPO/commits/$HEAD_SHA/check-runs?check_name=Preview&per_page=100" \
+                 --jq '[.check_runs[] | select(.conclusion == "success")] | length')
+          if [ "$ok" = "0" ]; then
+            echo "::error::The label was added before the preview of the latest changes was ready. Wait for the Preview check, look at the preview, then remove the label and add it again."
+            exit 1
+          fi
+          echo "The preview of ${HEAD_SHA:0:7} was checked." | tee -a "$GITHUB_STEP_SUMMARY"
+
+  design:
+    name: Design review
+    runs-on: ubuntu-latest
+    steps:
+      # The rules come from main, not from the pull request, so a change can't relabel itself.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: .github/scripts
+      - name: Sort the changes into content and design
+        id: sort
+        run: |
+          echo "[]" > files.json
+          for page in $(seq 1 30); do
+            gh api "repos/$REPO/pulls/$PR/files?per_page=100&page=$page" > page.json
+            [ "$(jq length page.json)" = "0" ] && break
+            jq -s 'add' files.json page.json > all.json && mv all.json files.json
+          done
+          python3 .github/scripts/design_review.py files.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Label the pull request
+        env:
+          KIND: ${{ steps.sort.outputs.kind }}
+        run: |
+          gh api "repos/$REPO/labels" -f name="content only" -f color="2e7d32" -f description="Text, family tree, profiles or photos: merges without Jaime" >/dev/null 2>&1 || true
+          gh api "repos/$REPO/labels" -f name="needs Jaime" -f color="b26a00" -f description="Changes how the site looks or works: waits for Jaime's approval" >/dev/null 2>&1 || true
+          gh api "repos/$REPO/labels" -f name="preview checked" -f color="1565c0" -f description="Someone looked at the preview of the latest changes" >/dev/null 2>&1 || true
+          if [ "$KIND" = design ]; then add="needs Jaime"; other="content%20only"; else add="content only"; other="needs%20Jaime"; fi
+          gh api -X DELETE "repos/$REPO/issues/$PR/labels/$other" >/dev/null 2>&1 || true
+          gh api "repos/$REPO/issues/$PR/labels" -f "labels[]=$add" >/dev/null
+      - name: Wait for Jaime on design changes
+        env:
+          KIND: ${{ steps.sort.outputs.kind }}
+        run: |
+          if [ "$KIND" != design ]; then echo "Content only: no approval needed."; exit 0; fi
+          if [ "$AUTHOR" = "$OWNER" ]; then echo "$OWNER's own pull request."; exit 0; fi
+          approved=$(gh api "repos/$REPO/pulls/$PR/reviews?per_page=100" --jq \
+            "[.[] | select(.user.login == \"$OWNER\" and (.state == \"APPROVED\" or .state == \"CHANGES_REQUESTED\" or .state == \"DISMISSED\"))] | last | select(. != null) | select(.state == \"APPROVED\" and .commit_id == \"$HEAD_SHA\") | .id")
+          if [ -n "$approved" ]; then echo "Approved by $OWNER."; exit 0; fi
+          echo "::error::This pull request changes how the site looks or works, so it waits for $OWNER's approval of the latest changes. See the summary for the files."
+          exit 1

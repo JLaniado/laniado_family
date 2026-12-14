@@ -1,0 +1,31 @@
+# Who has to approve a change before it merges to main.
+#
+# Everything is Jaime's by default: the design (styles, scripts, the shared template), the build,
+# the checks and these rules. The lines below the second heading are the site's content, which
+# needs no one's approval once the checks pass and the preview has been checked.
+# Keep in step with .github/scripts/design_review.py.
+
+*                       @JLaniado
+
+# ---- Content: no approval needed (a pattern with no owner has no code owner)
+/data/people/
+/data/memories/
+/_build/bios1.py
+/_build/bios2.py
+/_build/pages1.py
+/_build/pages2.py
+/_build/pages3.py
+/_build/pages4.py
+/_build/home.py
+/_build/hospital.py
+/_build/names.py
+/*.html
+/rabbis/*.html
+/assets/js/family-data.js
+/assets/js/people-data.js
+/assets/js/search-index.js
+/assets/images/*.jpg
+/assets/images/*.jpeg
+/assets/images/*.png
+/assets/images/*.webp
+/source-documents/

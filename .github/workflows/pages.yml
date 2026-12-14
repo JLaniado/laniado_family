@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir _site
           tar --exclude='./.*' --exclude=./_site --exclude=./source-documents --exclude=./_build --exclude=./inbox-worker \
-              --exclude=./data --exclude=./docs --exclude=./CLAUDE.md -cf - . | tar -xf - -C _site
+              --exclude=./data --exclude=./docs --exclude=./CLAUDE.md --exclude=./AGENTS.md -cf - . | tar -xf - -C _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
