@@ -71,6 +71,12 @@ jobs:
       - name: Sort the changes into content and design
         id: sort
         run: |
+          set -o pipefail
+          if [ ! -f .github/scripts/design_review.py ]; then
+            echo "kind=design" >> "$GITHUB_OUTPUT"
+            echo "The sorting rules aren't on main yet, so this counts as a design change." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           echo "[]" > files.json
           for page in $(seq 1 30); do
             gh api "repos/$REPO/pulls/$PR/files?per_page=100&page=$page" > page.json
@@ -85,14 +91,14 @@ jobs:
           gh api "repos/$REPO/labels" -f name="content only" -f color="2e7d32" -f description="Text, family tree, profiles or photos: merges without Jaime" >/dev/null 2>&1 || true
           gh api "repos/$REPO/labels" -f name="needs Jaime" -f color="b26a00" -f description="Changes how the site looks or works: waits for Jaime's approval" >/dev/null 2>&1 || true
           gh api "repos/$REPO/labels" -f name="preview checked" -f color="1565c0" -f description="Someone looked at the preview of the latest changes" >/dev/null 2>&1 || true
-          if [ "$KIND" = design ]; then add="needs Jaime"; other="content%20only"; else add="content only"; other="needs%20Jaime"; fi
+          if [ "$KIND" != content ]; then add="needs Jaime"; other="content%20only"; else add="content only"; other="needs%20Jaime"; fi
           gh api -X DELETE "repos/$REPO/issues/$PR/labels/$other" >/dev/null 2>&1 || true
           gh api "repos/$REPO/issues/$PR/labels" -f "labels[]=$add" >/dev/null
       - name: Wait for Jaime on design changes
         env:
           KIND: ${{ steps.sort.outputs.kind }}
         run: |
-          if [ "$KIND" != design ]; then echo "Content only: no approval needed."; exit 0; fi
+          if [ "$KIND" = content ]; then echo "Content only: no approval needed."; exit 0; fi
           if [ "$AUTHOR" = "$OWNER" ]; then echo "$OWNER's own pull request."; exit 0; fi
           approved=$(gh api "repos/$REPO/pulls/$PR/reviews?per_page=100" --jq \
             "[.[] | select(.user.login == \"$OWNER\" and (.state == \"APPROVED\" or .state == \"CHANGES_REQUESTED\" or .state == \"DISMISSED\"))] | last | select(. != null) | select(.state == \"APPROVED\" and .commit_id == \"$HEAD_SHA\") | .id")
