@@ -38,6 +38,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Assemble the site as it would be published
         run: .github/scripts/assemble_site.sh _site
+      # Playwright's pinned release has no build for the runner's newest Python, so pin Python too.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Install a headless browser
         run: |
           python3 -m pip install --quiet playwright==1.49.1
