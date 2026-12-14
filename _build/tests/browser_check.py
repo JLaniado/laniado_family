@@ -45,7 +45,7 @@ def main():
                 errors = []
                 page.on("pageerror", lambda e, errors=errors: errors.append(f"script error: {e}"))
                 page.on("console", lambda m, errors=errors: errors.append(f"console error: {m.text}")
-                        if m.type == "error" and not outside(m.text, base) else None)
+                        if m.type == "error" and not outside(m.text + " " + (m.location or {}).get("url", ""), base) else None)
                 page.on("response", lambda r, errors=errors: errors.append(f"missing file: {r.url[len(base):]} ({r.status})")
                         if r.url.startswith(base) and r.status >= 400 else None)
                 page.goto(base + rel, wait_until="load")
