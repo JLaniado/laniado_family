@@ -20,6 +20,13 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def outside(text, base):
+    """Errors about other sites (the suggestions inbox refuses this test's address, fonts) aren't the page's."""
+    import re
+    urls = [u for u in re.findall(r"https?://[^\s'\"]+", text) if not u.startswith(base)]
+    return bool(urls) and ("CORS policy" in text or "Failed to load resource" in text or "net::ERR_" in text)
+
+
 def main():
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=SITE))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -38,7 +45,7 @@ def main():
                 errors = []
                 page.on("pageerror", lambda e, errors=errors: errors.append(f"script error: {e}"))
                 page.on("console", lambda m, errors=errors: errors.append(f"console error: {m.text}")
-                        if m.type == "error" and base in (m.location or {}).get("url", base) else None)
+                        if m.type == "error" and not outside(m.text, base) else None)
                 page.on("response", lambda r, errors=errors: errors.append(f"missing file: {r.url[len(base):]} ({r.status})")
                         if r.url.startswith(base) and r.status >= 400 else None)
                 page.goto(base + rel, wait_until="load")
