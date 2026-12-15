@@ -35,6 +35,8 @@ jobs:
           node-version: 20
       - name: Suggestions inbox tests
         run: node inbox-worker/test/run.mjs
+      - name: Family archive upload tests
+        run: node inbox-worker/test/archive.mjs
 
   browser:
     name: Browser check

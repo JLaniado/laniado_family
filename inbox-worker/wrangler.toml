@@ -1,5 +1,7 @@
 # The suggestions inbox for the Laniado family site.
 # Deployed by .github/workflows/inbox-worker.yml; secrets are set there, never stored here.
+# The archive's private R2 bucket (binding INCOMING) is added by that workflow at deploy time, once R2
+# is turned on in the Cloudflare account, so the worker still deploys before then.
 name = "laniado-inbox"
 main = "src/index.js"
 compatibility_date = "2025-06-01"

@@ -2065,7 +2065,7 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
 .ct-life legend { padding: 0; }
 .ct-life .ct-hint, .ct-life .ct-was { grid-column: 1 / -1; }
 .ct-life label { display: block; min-width: 0; }
-.ct-form input:not([type=checkbox]), .ct-form textarea, .ct-new input {
+.ct-form input:not([type=checkbox]), .ct-form textarea, .ct-form select, .ct-new input {
   width: 100%; font: inherit; font-size: 17px; line-height: 1.4; color: var(--ink); background: #fffdf8;
   border: 1px solid var(--rule-2); border-radius: 7px; padding: 10px 12px; min-height: 46px;
   transition: border-color 150ms, box-shadow 150ms;
@@ -2073,7 +2073,7 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
 .ct-form textarea { resize: vertical; min-height: 110px; }
 .ct-form input[dir=rtl] { font-family: var(--hebrew); font-size: 19px; line-height: 1.2; }
 .ct-form input::placeholder, .ct-form textarea::placeholder { color: #a3988a; }
-.ct-form input:focus, .ct-form textarea:focus { outline: none; border-color: var(--lapis); box-shadow: 0 0 0 3px rgba(30, 58, 123, 0.15); }
+.ct-form input:focus, .ct-form textarea:focus, .ct-form select:focus { outline: none; border-color: var(--lapis); box-shadow: 0 0 0 3px rgba(30, 58, 123, 0.15); }
 .ct-form [aria-invalid="true"] { border-color: var(--oxblood) !important; box-shadow: 0 0 0 3px rgba(122, 31, 31, 0.14) !important; }
 .ct-field.changed input, .ct-field.changed textarea, .ct-life.changed input { border-color: var(--gold-leaf); background: #fffaf0; box-shadow: inset 3px 0 0 var(--gold-leaf); }
 .ct-was { display: block; font-family: var(--sans); font-size: 12px; color: var(--gold-deep); margin-top: 5px; }
@@ -2319,4 +2319,16 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
 .ct-filelist button { background: none; border: 0; text-decoration: underline; cursor: pointer; font: inherit; color: inherit; }
 .ct-file-err { color: #9b2c1f; border-bottom: 0 !important; }
 @media (max-width: 1000px) and (min-width: 721px) { .ct-doors { grid-template-columns: repeat(2, 1fr); } }
+
+/* the family archive: its door runs across the row under the other four */
+@media (min-width: 721px) {
+  .ct-door[data-door="archive"] { grid-column: 1 / -1; grid-template-columns: auto auto 1fr; gap: 4px 28px; }
+  .ct-door[data-door="archive"] .ct-dd { grid-column: auto; margin-top: 0; font-size: 14px; }
+}
+.ct-form select { appearance: auto; cursor: pointer; }
+#p-archive .ct-chips { margin: 0 0 10px; }
+#p-archive .ct-chips:empty { display: none; }
+#p-archive .ct-check { margin-top: 18px; }
+.ct-arch-list progress { width: 120px; height: 8px; accent-color: var(--lapis); }
+.ct-arch-list li.done span:last-of-type { color: var(--lapis); }
 .ct-done .ct-missed { color: #9b2c1f; margin-top: 14px; }
