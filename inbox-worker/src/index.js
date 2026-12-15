@@ -11,9 +11,13 @@
    Vars (wrangler.toml): INBOX_REPO, SITE_REPO, SITE_URL, ALLOWED_ORIGINS
    =================================================================== */
 
-const TYPES = { correction: "Correction", memory: "Memory", line: "New line" };
+const TYPES = { correction: "Correction", memory: "Memory", line: "New line", document: "Document" };
+// attachments: photos and scans sent with any suggestion, stored in the private inbox under uploads/<issue>/
+const FILE_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif",
+  "image/heic": "heic", "image/heif": "heif", "image/tiff": "tif", "application/pdf": "pdf" };
+const MAX_FILES = 6, MAX_FILE = 10 * 1024 * 1024, MAX_FILES_TOTAL = 25 * 1024 * 1024;
 const FIELDS = { en: "Name", he: "Hebrew name", title: "Title", dates: "Dates as shown", born: "Born", died: "Died", desc: "Description" };
-const MAX_BODY = 120000;
+const MAX_BODY = 120000 + Math.ceil(MAX_FILES_TOTAL * 4 / 3) + 4096;
 
 export default {
   async fetch(request, env) {
@@ -54,6 +58,11 @@ export default {
 
     const problem = check(body.payload);
     if (problem) return json({ ok: false, error: problem }, 400, cors);
+    const files = readFiles(body.files);
+    if (typeof files === "string") return json({ ok: false, error: files }, 400, cors);
+    if (body.payload.type === "document" && !files.length) {
+      return json({ ok: false, error: "Please attach the photo or document." }, 400, cors);
+    }
 
     const issue = render(body.payload, env, request);
     const res = await gh(env, `/repos/${env.INBOX_REPO}/issues`, { method: "POST", body: JSON.stringify(issue) });
@@ -62,7 +71,17 @@ export default {
       return json({ ok: false, error: "The inbox could not take this right now. Please try again later." }, 502, cors);
     }
     const created = await res.json();
-    return json({ ok: true, ref: created.number }, 200, cors);
+    if (files.length) {
+      const saved = await saveFiles(env, created.number, files);
+      const list = saved.map((f) => f.url
+        ? `- [${one(f.name)}](${f.url}) (${Math.round(f.size / 1024)} KB)` + (f.image ? `\n\n  <img src="${f.url}?raw=true" width="420">` : "")
+        : `- ${one(f.name)}: **could not be stored** (${f.error})`);
+      await gh(env, `/repos/${env.INBOX_REPO}/issues/${created.number}`, {
+        method: "PATCH",
+        body: JSON.stringify({ body: `**Attachments** (${saved.length}), kept in this private inbox under \`uploads/${created.number}/\`:\n\n${list.join("\n")}\n\n---\n\n${issue.body}` }),
+      });
+    }
+    return json({ ok: true, ref: created.number, files: files.length }, 200, cors);
   },
 };
 
@@ -149,6 +168,12 @@ function check(p) {
     const m = p.memory || {};
     if (!isStr(m.text, 8000) || m.text.trim().length < 10) return "Please write the memory or comment (a sentence or more).";
   }
+  if (p.type === "document") {
+    const d = p.document || {};
+    if (!optStr(p.person, 90) || (p.person && !ID.test(p.person))) return "The person is not readable.";
+    if (!isStr(d.text, 8000) || d.text.trim().length < 10) return "Please say what the photo or document is (a sentence or more).";
+    if (!optStr(d.title, 200) || !optStr(d.date, 80) || !optStr(d.place, 160)) return "Some answers are too long.";
+  }
   if (p.type === "line") {
     const l = p.line || {};
     if (!optStr(l.anchor, 90) || (l.anchor && !ID.test(l.anchor))) return "The ancestor is not readable.";
@@ -209,6 +234,15 @@ function render(p, env) {
     title = `Memory: ${one(p.personName || p.person)}`;
     L.push(`### A memory of ${who(p.person, p.personName)}`, "", ...clean(p.memory.text).split("\n").map((s) => "> " + s), "");
     L.push(p.memory.showName ? "_May be shown with the sender's name._" : "_To be shown as from “a family member.”_", "");
+  } else if (p.type === "document") {
+    const d = p.document;
+    title = `Document: ${one(d.title || (p.person ? p.personName || p.person : "untitled"))}`;
+    L.push(p.person ? `### A photo or document about ${who(p.person, p.personName)}` : "### A photo or document", "");
+    if (d.title) L.push(`**What it is:** ${one(d.title)}`);
+    if (d.date || d.place) L.push(`**When and where:** ${[d.date, d.place].filter(Boolean).map(one).join(", ")}`);
+    L.push("", ...clean(d.text).split("\n").map((s) => "> " + s), "");
+    L.push(d.publish ? "_The sender agrees it may be shown on the site._" : "_For the editors' reference only: not to be shown on the site._", "");
+    L.push("_Documents are added to the site by hand: approving this issue does not change the tree._", "");
   } else {
     const l = p.line;
     const n = l.people.length;
@@ -308,4 +342,42 @@ async function contact(request, env, okOrigin, cors) {
     return json({ ok: false, error: "The message could not be sent right now. Please try again later." }, 502, cors);
   }
   return json({ ok: true }, 200, cors);
+}
+
+/* ------------------------------------------------------- attachments */
+
+function readFiles(list) {
+  if (list === undefined || list === null) return [];
+  if (!Array.isArray(list)) return "The attachments could not be read.";
+  if (list.length > MAX_FILES) return `Please send at most ${MAX_FILES} files at a time.`;
+  const out = [];
+  let total = 0;
+  for (const f of list) {
+    if (!f || typeof f !== "object" || !isStr(f.name, 200) || typeof f.data !== "string") return "An attachment could not be read.";
+    const ext = FILE_TYPES[f.type];
+    if (!ext) return `“${f.name}” is not a photo or PDF. Please send JPG, PNG, HEIC, TIFF, WebP or PDF files.`;
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(f.data)) return `“${f.name}” could not be read.`;
+    const size = Math.floor(f.data.length * 3 / 4) - (f.data.endsWith("==") ? 2 : f.data.endsWith("=") ? 1 : 0);
+    if (size > MAX_FILE) return `“${f.name}” is larger than 10 MB. Please send a smaller copy.`;
+    total += size;
+    if (total > MAX_FILES_TOTAL) return "The attachments add up to more than 25 MB. Please send them in two parts.";
+    const base = f.name.replace(/\.[^.]*$/, "").normalize("NFKD").replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "file";
+    out.push({ name: f.name, data: f.data, size, ext, image: f.type.startsWith("image/") && ext !== "heic" && ext !== "heif" && ext !== "tif", base });
+  }
+  return out;
+}
+
+async function saveFiles(env, number, files) {
+  const saved = [];
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i];
+    const path = `uploads/${number}/${i + 1}-${f.base}.${f.ext}`;
+    const res = await gh(env, `/repos/${env.INBOX_REPO}/contents/${path}`, {
+      method: "PUT",
+      body: JSON.stringify({ message: `Attachment for #${number}`, content: f.data }),
+    });
+    if (res.ok) saved.push({ ...f, url: `https://github.com/${env.INBOX_REPO}/blob/main/${path}` });
+    else { console.log("could not store", path, res.status, await res.text()); saved.push({ ...f, error: `GitHub said ${res.status}` }); }
+  }
+  return saved;
 }

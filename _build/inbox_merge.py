@@ -352,6 +352,10 @@ def cmd_apply(issues_file=None):
                 apply_line(ctx, p, src)
             elif p.get("type") == "memory":
                 apply_memory(ctx, p, issue)
+            elif p.get("type") == "document":
+                raise ValueError("Photos and documents are added to the site by hand, not by approving: "
+                                 "see docs/reviewing-suggestions.md. Remove the `approved` label and close the issue "
+                                 "once the document is on the site.")
             else:
                 raise ValueError(f"Unknown suggestion type `{p.get('type')}`.")
             ok, out = check_tree()
@@ -543,8 +547,8 @@ def cmd_set_data(number, path):
         p = json.load(open(path, encoding="utf-8"))
     except json.JSONDecodeError as e:
         raise SystemExit(f"{path} is not valid JSON: {e}")
-    if p.get("v") != 1 or p.get("type") not in ("correction", "memory", "line"):
-        raise SystemExit('The data needs "v": 1 and a "type" of correction, memory or line.')
+    if p.get("v") != 1 or p.get("type") not in ("correction", "memory", "line", "document"):
+        raise SystemExit('The data needs "v": 1 and a "type" of correction, memory, line or document.')
     issue = gh_get(f"/repos/{INBOX}/issues/{number}")
     body = issue.get("body") or ""
     blocks = list(BLOCK.finditer(body))

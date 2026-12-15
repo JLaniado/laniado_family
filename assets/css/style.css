@@ -2020,7 +2020,7 @@ nav.main-nav a::after { height: 2px; background: var(--gold-leaf); }
 main.ct-main { max-width: 1000px; }
 main.ct-main > .lede-block { max-width: 760px; }
 
-.ct-doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 48px 0 40px; }
+.ct-doors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 48px 0 40px; }
 .ct-door {
   position: relative; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center;
   padding: 20px; border-radius: 10px; background: var(--card); color: var(--ink);
@@ -2307,3 +2307,15 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
 .cb-send { background: var(--ink, #222) !important; color: #fff; }
 .f-credit span { display: block; }
 .f-credit span + span { margin-top: .25rem; }
+
+/* contribution form: attachments */
+.ct-files { margin: 2rem 0 2.5rem; }
+.ct-files-pick { position: relative; display: inline-flex; align-items: center; cursor: pointer; overflow: hidden; }
+.ct-files-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; font-size: 0; }
+.ct-files-pick:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+.ct-filelist { list-style: none; padding: 0; margin: .8rem 0 0; }
+.ct-filelist li { display: flex; gap: .8rem; align-items: baseline; padding: .35rem 0; border-bottom: 1px solid rgba(0,0,0,.1); }
+.ct-filelist li span:first-child { flex: 1; overflow-wrap: anywhere; }
+.ct-filelist button { background: none; border: 0; text-decoration: underline; cursor: pointer; font: inherit; color: inherit; }
+.ct-file-err { color: #9b2c1f; border-bottom: 0 !important; }
+@media (max-width: 1000px) and (min-width: 721px) { .ct-doors { grid-template-columns: repeat(2, 1fr); } }

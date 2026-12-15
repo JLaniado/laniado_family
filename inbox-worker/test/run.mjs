@@ -6,6 +6,7 @@ import worker from "../src/index.js";
 
 const filed = [];
 let dispatched = 0;
+const stored = [], patched = [];
 globalThis.fetch = async (url, init = {}) => {
   url = String(url);
   if (url.includes("turnstile")) return new Response(JSON.stringify({ success: true }));
@@ -16,6 +17,8 @@ globalThis.fetch = async (url, init = {}) => {
     filed.push({ number: n, title: issue.title, body: issue.body, labels: issue.labels, created_at: "2026-12-08T10:00:00Z" });
     return new Response(JSON.stringify({ number: n }), { status: 201 });
   }
+  if (url.includes("/contents/uploads/") && init.method === "PUT") { stored.push(url.split("/contents/")[1]); return new Response("{}", { status: 201 }); }
+  if (/\/issues\/\d+$/.test(url) && init.method === "PATCH") { patched.push(JSON.parse(init.body).body); return new Response("{}"); }
   if (/\/issues\/\d+$/.test(url)) return new Response(JSON.stringify({ state: "open", labels: [{ name: "approved" }] }));
   if (url.includes("/dispatches")) { dispatched++; return new Response(null, { status: 204 }); }
   throw new Error("unexpected fetch " + url);
@@ -49,6 +52,21 @@ r = await post({ v: 1, type: "line", line: { anchor: "y3-1", anchorName: "Isaac"
   { en: "Isaac Laniado", born: { year: "1960", place: "Mexico City" } },
   { en: "Daniel Laniado", born: { year: "1992", place: "Miami" } }] }, from });
 assert.equal(r.status, 200);
+
+// a photo with a document type, about a person, with two attachments
+const png = Buffer.from("89504e470d0a1a0a", "hex").toString("base64");
+r = await post({ v: 1, type: "document", person: "meir-hasofer", personName: "Meir Laniado",
+  document: { title: "Wedding photograph", date: "c. 1900", place: "Jerusalem", text: "Rabbi Meir with his sons, from my aunt's album.", publish: true }, from },
+  { files: [{ name: "Wedding photo.png", type: "image/png", data: png }, { name: "letter.pdf", type: "application/pdf", data: png }] });
+assert.equal(r.status, 200, await r.clone().text());
+assert.deepEqual(stored, ["uploads/103/1-Wedding-photo.png", "uploads/103/2-letter.pdf"]);
+assert.match(patched[0], /Attachments\*\* \(2\)/);
+// a document with no file, and a file of the wrong kind
+r = await post({ v: 1, type: "document", document: { text: "A photo I forgot to attach." }, from });
+assert.equal(r.status, 400);
+r = await post({ v: 1, type: "memory", person: "dovid-zion", memory: { text: "A long enough memory" }, from },
+  { files: [{ name: "run.exe", type: "application/x-msdownload", data: png }] });
+assert.equal(r.status, 400);
 
 // refusals
 r = await post({ v: 1, type: "memory", person: "dovid-zion", memory: { text: "Hi" }, from });
@@ -85,7 +103,7 @@ r = await hook("sha256=" + createHmac("sha256", "s3cret").update(hookBody).diges
 assert.equal((await r.json()).started, true, "signed hook starts the merge");
 assert.equal(dispatched, 2);
 
-assert.equal(filed.length, 3, "three issues filed, the rest refused");
+assert.equal(filed.length, 4, "four issues filed, the rest refused");
 const readable = filed[1].body.split("<details>")[0];
 assert.ok(!readable.includes("@someone"), "mentions are neutralised outside the data block");
 assert.ok(!readable.includes("<b>"), "HTML is shown as text");
