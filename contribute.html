@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..600&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=449b15741c">
+<link rel="stylesheet" href="assets/css/style.css?v=8f876c44d3">
 </head>
 <body data-page="contribute" data-root="">
 <a class="skip" href="#main">Skip to content</a>
@@ -85,7 +85,7 @@
 
   <noscript><p class="placeholder-note">These forms need JavaScript. Please turn it on to send a suggestion.</p></noscript>
 
-  <div class="ct-doors" role="tablist" aria-label="What would you like to send?"><a class="ct-door" role="tab" id="door-correct" href="#correct" data-door="correct" aria-controls="p-correct" aria-selected="false"><span class="ct-seal" lang="he">תיקון</span><span class="ct-dt">Correct a person<em>tikkun</em></span><span class="ct-dd">A date, a name, a husband or wife, a child or a parent</span></a><a class="ct-door" role="tab" id="door-memory" href="#memory" data-door="memory" aria-controls="p-memory" aria-selected="false"><span class="ct-seal" lang="he">זיכרון</span><span class="ct-dt">Share a memory<em>zikaron</em></span><span class="ct-dd">A story, a recollection, or a comment about someone on the tree</span></a><a class="ct-door" role="tab" id="door-line" href="#line" data-door="line" aria-controls="p-line" aria-selected="false"><span class="ct-seal" lang="he">ענף</span><span class="ct-dt">Add your line<em>anaf</em></span><span class="ct-dd">How your own family comes down from someone on the tree</span></a><a class="ct-door" role="tab" id="door-document" href="#document" data-door="document" aria-controls="p-document" aria-selected="false"><span class="ct-seal" lang="he">מסמך</span><span class="ct-dt">Share a photo or document<em>mismach</em></span><span class="ct-dd">A photograph, a letter, a ketubah, a gravestone, a page from a book</span></a></div>
+  <div class="ct-doors" role="tablist" aria-label="What would you like to send?"><a class="ct-door" role="tab" id="door-correct" href="#correct" data-door="correct" aria-controls="p-correct" aria-selected="false"><span class="ct-seal" lang="he">תיקון</span><span class="ct-dt">Correct a person<em>tikkun</em></span><span class="ct-dd">A date, a name, a husband or wife, a child or a parent</span></a><a class="ct-door" role="tab" id="door-memory" href="#memory" data-door="memory" aria-controls="p-memory" aria-selected="false"><span class="ct-seal" lang="he">זיכרון</span><span class="ct-dt">Share a memory<em>zikaron</em></span><span class="ct-dd">A story, a recollection, or a comment about someone on the tree</span></a><a class="ct-door" role="tab" id="door-line" href="#line" data-door="line" aria-controls="p-line" aria-selected="false"><span class="ct-seal" lang="he">ענף</span><span class="ct-dt">Add your line<em>anaf</em></span><span class="ct-dd">How your own family comes down from someone on the tree</span></a><a class="ct-door" role="tab" id="door-document" href="#document" data-door="document" aria-controls="p-document" aria-selected="false"><span class="ct-seal" lang="he">מסמך</span><span class="ct-dt">Share a photo or document<em>mismach</em></span><span class="ct-dd">A photograph, a letter, a ketubah, a gravestone, a page from a book</span></a><a class="ct-door" role="tab" id="door-archive" href="#archive" data-door="archive" aria-controls="p-archive" aria-selected="false"><span class="ct-seal" lang="he">ארכיון</span><span class="ct-dt">Add to the family archive<em>archiyon</em></span><span class="ct-dd">Whole books, photo albums, letters and papers, for everyone to read</span></a></div>
 
   <form class="ct-form" id="ct-form" novalidate>
     <section class="ct-panel" id="p-correct" data-panel="correct" role="tabpanel" aria-labelledby="door-correct" hidden>
@@ -153,6 +153,42 @@
       <label class="ct-field wide"><span class="ct-l">Tell the editor about it</span><textarea name="d-text" rows="4" rows="5" maxlength="8000"></textarea><span class="ct-hint">Who is in it, where it comes from, who has the original.</span></label>
       <label class="ct-check"><input type="checkbox" name="d-publish" checked><span>It may be shown on the site. Untick to send it
       for the editors' reference only.</span></label>
+    </section>
+    <section class="ct-panel" id="p-archive" data-panel="archive" role="tabpanel" aria-labelledby="door-archive" hidden>
+      <h2 class="ct-h">What are you sending?</h2>
+      <p class="ct-hint">Books, photo albums, letters, documents and research about the family, in full. Each file is
+      checked before it joins the archive: it is described and labelled so people can find it, and anything already
+      there, damaged or off topic is set aside. Photos and papers about living relatives wait for an editor.</p>
+      <div class="ct-grid">
+        <label class="ct-field"><span class="ct-l">Kind</span><select name="a-kind">
+          <option value="">Choose one</option><option value="book">A book</option><option value="photo">Photos</option>
+          <option value="document">A document</option><option value="letter">Letters</option>
+          <option value="research">Research or a family tree</option><option value="other">Something else</option></select></label>
+        <label class="ct-field"><span class="ct-l">Title</span><input name="a-title" type="text" maxlength="200"><span class="ct-hint">Optional. The book's title, or a few words like “Photos from Aleppo, 1930s.”</span></label>
+        <label class="ct-field"><span class="ct-l">When</span><input name="a-date" type="text" maxlength="80"><span class="ct-hint">Optional. A year or roughly when.</span></label>
+        <label class="ct-field"><span class="ct-l">Where</span><input name="a-place" type="text" maxlength="160"><span class="ct-hint">Optional.</span></label>
+        <label class="ct-field"><span class="ct-l">Language</span><input name="a-language" type="text" maxlength="80"><span class="ct-hint">Optional. For example, Hebrew, Spanish, Ladino or Arabic.</span></label>
+        <label class="ct-field"><span class="ct-l">Who does it belong to?</span><select name="a-rights">
+          <option value="family">The family made it or owns it</option>
+          <option value="published">It is a published book or someone else's work</option>
+          <option value="unsure">I'm not sure</option></select>
+          <span class="ct-hint">Published books still under copyright are listed in the archive without the full text.</span></label>
+      </div>
+      <h3 class="ct-h3">Who is in it?</h3>
+      <p class="ct-hint">Optional. Choose the people on the tree it shows or mentions.</p>
+      <ul class="ct-chips" aria-label="People chosen"></ul>
+      <div class="ct-pick" data-picker="archive"></div>
+      <label class="ct-field wide"><span class="ct-l">Anyone not on the tree</span><input name="a-people" type="text" maxlength="1000"><span class="ct-hint">Optional. Names of other people in it.</span></label>
+      <label class="ct-field wide"><span class="ct-l">Tell us about it</span><textarea name="a-text" rows="4" rows="5" maxlength="8000"></textarea><span class="ct-hint">What it is, where it comes from, who has the original.</span></label>
+      <h3 class="ct-h3">The files</h3>
+      <p class="ct-hint">PDF, Word, text, JPG, PNG, HEIC, TIFF or WebP. Up to 20 files, each up to 500 MB, sent as they are.
+      A large book can take a while: keep this page open until it says it is done.</p>
+      <label class="btn ghost ct-files-pick">+ Choose files<input type="file" name="a-files" multiple
+        accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.tif,.tiff"></label>
+      <ul class="ct-filelist ct-arch-list"></ul>
+      <label class="ct-check"><input type="checkbox" name="a-publish" checked><span>It may be shown in the family archive.
+      Untick to send it for the editors only.</span></label>
+      <p class="ct-closed ct-arch-closed" hidden>The archive is being set up and opens for uploads soon.</p>
     </section>
     <section class="ct-files" aria-labelledby="t-files" hidden>
       <h2 class="ct-h" id="t-files">Photos and documents</h2>
@@ -253,7 +289,7 @@
 <script src="assets/js/contact.js?v=bd110c0ec7" defer></script>
 <script src="assets/js/people-data.js?v=4f2aafcd3b" defer></script>
 <script src="assets/js/inbox-config.js?v=bf991e52fa" defer></script>
-<script src="assets/js/contribute.js?v=a5e8c47a37" defer></script>
+<script src="assets/js/contribute.js?v=70debf3f9b" defer></script>
 
 </body>
 </html>
