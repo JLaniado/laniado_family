@@ -2,7 +2,7 @@
 
   python3 _build/inbox_merge.py apply            read open issues labelled "approved", apply each one,
                                                  keep the ones that leave the tree valid
-  python3 _build/inbox_merge.py finalize <sha>   report back on each issue, close the merged ones,
+  python3 _build/inbox_merge.py finalize <link>  report back on each issue, close the merged ones,
                                                  and file private details in the inbox repository
   python3 _build/inbox_merge.py apply --issues f.json   test with issues read from a file
   python3 _build/inbox_merge.py preview 12              show what approving inbox issue #12 would change,
@@ -580,17 +580,26 @@ def put_record(rec):
     api(path, "PUT", data)
 
 
-def cmd_finalize(sha):
+def cmd_finalize(link):
+    """link is the pull request that holds the change (or the page to open it), or a commit."""
     if not os.path.exists(RESULT):
         return
     results = json.load(open(RESULT))
-    commit = f"https://github.com/{SITE_REPO}/commit/{sha}" if sha else ""
+    if "/compare/" in link:
+        where = (f"Ready on a branch. Open {link} to make the pull request; it goes live once someone "
+                 "checks its preview and merges it.")
+    elif link.startswith("https://"):
+        where = f"Added to {link}. It goes live once someone checks the preview there and merges it."
+    elif link:
+        where = f"Merged and published in https://github.com/{SITE_REPO}/commit/{link}. The site updates within a few minutes."
+    else:
+        where = "Merged."
     for r in results:
         n = r["issue"]
         if r["ok"]:
             for rec in r.get("private", {}).values():
                 put_record(rec)
-            lines = [f"Merged and published{f' in {commit}' if commit else ''}. The site updates within a few minutes.", ""]
+            lines = [where, ""]
             lines += [f"- {s}" for s in r["summary"]]
             if r.get("private"):
                 lines += ["", "Details of living people were kept private, in `records/` in this repository."]
