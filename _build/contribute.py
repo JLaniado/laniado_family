@@ -64,6 +64,7 @@ doors = [
     ("correct", "תיקון", "tikkun", "Correct a person", "A date, a name, a husband or wife, a child or a parent"),
     ("memory", "זיכרון", "zikaron", "Share a memory", "A story, a recollection, or a comment about someone on the tree"),
     ("line", "ענף", "anaf", "Add your line", "How your own family comes down from someone on the tree"),
+    ("document", "מסמך", "mismach", "Share a photo or document", "A photograph, a letter, a ketubah, a gravestone, a page from a book"),
 ]
 door_html = "".join(
     f'<a class="ct-door" role="tab" id="door-{k}" href="#{k}" data-door="{k}" aria-controls="p-{k}" aria-selected="false">'
@@ -139,6 +140,28 @@ body = f"""
       </div>
     </section>
 
+    <section class="ct-panel" id="p-document" data-panel="document" role="tabpanel" aria-labelledby="door-document" hidden>
+      <h2 class="ct-h">Who is it about?</h2>
+      <p class="ct-hint">Optional. Choose the person on the tree it shows or concerns, or leave it empty.</p>
+      <div class="ct-pick" data-picker="document"></div>
+      <div class="ct-person" hidden><div class="ct-card"></div></div>
+      <div class="ct-grid">
+        {field("d-title", "What is it?", "For example, “Wedding photograph” or “Letter from Aleppo.”", "text", ' maxlength="200"')}
+        {field("d-date", "When", "Optional. A year or roughly when.", "text", ' maxlength="80"')}
+        {field("d-place", "Where", "Optional.", "text", ' maxlength="160"')}
+      </div>
+      {field("d-text", "Tell the editor about it", "Who is in it, where it comes from, who has the original.", "textarea", ' rows="5" maxlength="8000"', wide=True)}
+      <label class="ct-check"><input type="checkbox" name="d-publish" checked><span>It may be shown on the site. Untick to send it
+      for the editors' reference only.</span></label>
+    </section>
+    <section class="ct-files" aria-labelledby="t-files" hidden>
+      <h2 class="ct-h" id="t-files">Photos and documents</h2>
+      <p class="ct-hint ct-files-hint">Optional. Add a photo of a document, a gravestone or a page that supports what you send.
+      JPG, PNG, HEIC or PDF, up to 6 files. Large photos are made smaller before sending.</p>
+      <label class="btn ghost ct-files-pick">+ Choose files<input type="file" name="files" multiple
+        accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/tiff,application/pdf,.heic,.heif"></label>
+      <ul class="ct-filelist"></ul>
+    </section>
     <section class="ct-you" aria-labelledby="t-you" hidden>
       <h2 class="ct-h" id="t-you">About you</h2>
       <p class="ct-hint">So the editor can write back with a question. Your email address is never shown on the site.</p>
