@@ -14,7 +14,7 @@ contribute.html ──POST /submit──► Worker ──► issue in laniado_fa
 
 | Path | What it is |
 |---|---|
-| `src/index.js` | The Worker: `/submit`, `/config`, `/github-hook`, `/health` |
+| `src/index.js` | The Worker: `/submit`, `/upload` (one attached file, by a signed link from `/submit`), `/finish`, `/config`, `/github-hook`, `/health` |
 | `wrangler.toml` | Its name and settings (inbox repository, site address, allowed origin) |
 | `scripts/turnstile.mjs` | Creates the Cloudflare Turnstile widget (the robot check on the forms) |
 | `scripts/webhook.mjs` | Connects the inbox repository's webhook to the Worker |

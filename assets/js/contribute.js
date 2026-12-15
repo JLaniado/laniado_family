@@ -695,14 +695,27 @@
     btn.disabled = true;
     btn.firstChild.textContent = "Sending… ";
     try {
+      const sent = files.slice();
       const r = await fetch(INBOX + "/submit", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ payload: p, files: files.map(({ name, type, data }) => ({ name, type, data })),
+        body: JSON.stringify({ payload: p, files: sent.map(({ name, type, size }) => ({ name, type, size })),
           turnstile: tsToken, website: form.elements.website.value, elapsed: Date.now() - t0 }),
       });
       const out = await r.json().catch(() => ({}));
       if (!r.ok || !out.ok) throw new Error(out.error || "The inbox could not take this right now. Please try again in a little while.");
-      done(p, out.ref);
+      // the suggestion is in; now each file on its own, so the inbox never has to take them all at once
+      const missed = [];
+      const ups = out.uploads || [];
+      for (let i = 0; i < ups.length; i++) {
+        btn.firstChild.textContent = `Sending file ${i + 1} of ${ups.length}… `;
+        try {
+          const u = await fetch(INBOX + ups[i].url, { method: "POST", headers: { "Content-Type": "text/plain" }, body: sent[i].data });
+          const o = await u.json().catch(() => ({}));
+          if (!u.ok || !o.ok) missed.push(sent[i].name);
+        } catch { missed.push(sent[i].name); }
+      }
+      if (out.finish) await fetch(INBOX + out.finish, { method: "POST" }).catch(() => {});
+      done(p, out.ref, missed);
       files.length = 0;
       drawFiles();
     } catch (err) {
@@ -715,7 +728,7 @@
     }
   });
 
-  function done(p, ref) {
+  function done(p, ref, missed = []) {
     const what = p.type === "correction" ? `your correction to ${p.personName}`
       : p.type === "memory" ? `your memory of ${p.personName}`
       : p.type === "document" ? `your ${files.length === 1 ? "file" : "files"}${p.personName ? ` about ${p.personName}` : ""}`
@@ -727,6 +740,8 @@
       <p>${ref ? `It is suggestion number ${esc(ref)}. ` : ""}Every suggestion is read and checked. If something needs
       asking, the editor will write to you at <strong>${esc(p.from.email)}</strong>. Once it is accepted it appears on the
       site within a few minutes.</p>
+      ${missed.length ? `<p class="ct-missed" role="alert"><strong>${missed.length === 1 ? "One file" : `${missed.length} files`} did not come through:</strong>
+      ${esc(missed.join(", "))}. Please send ${missed.length === 1 ? "it" : "them"} again with “Share a photo or document”${ref ? `, and mention suggestion number ${esc(ref)}` : ""}.</p>` : ""}
       <div class="ct-row"><button type="button" class="btn" data-again>Send something else</button>
       <a class="btn ghost" href="${esc(back)}">Back to the tree <span class="arr">→</span></a></div>`;
     form.hidden = true;

@@ -349,6 +349,11 @@ the "Share a photo or document" form (label `document`) exists just for them. Th
 in the private inbox repository under `uploads/<issue number>/` and lists them, with previews, at the top
 of the issue. They never touch this public repository until an editor puts one there.
 
+The form sends the suggestion first and then each file on its own, so the issue appears a moment before
+its files. If the top line still says the attachments are "on their way", or says some "did not arrive",
+the sender's browser stopped partway; look in `uploads/<issue number>/` and, if a file is missing, ask the
+sender for it (the form already told them to send it again).
+
 Documents are added by hand; approving a `document` issue changes nothing and the merge run will say so.
 To use one:
 

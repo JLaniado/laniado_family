@@ -2319,3 +2319,4 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
 .ct-filelist button { background: none; border: 0; text-decoration: underline; cursor: pointer; font: inherit; color: inherit; }
 .ct-file-err { color: #9b2c1f; border-bottom: 0 !important; }
 @media (max-width: 1000px) and (min-width: 721px) { .ct-doors { grid-template-columns: repeat(2, 1fr); } }
+.ct-done .ct-missed { color: #9b2c1f; margin-top: 14px; }
