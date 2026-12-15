@@ -47,10 +47,18 @@ build and commit the generated files with it.
   and senders' emails live in the private repo `JLaniado/laniado_family-inbox`, never in this
   public repo.
 - **The Pages deploy publishes the working tree, minus** `data/`, `_build/`, `inbox-worker/`,
-  `source-documents/`, `docs/`, `CLAUDE.md` and dot-folders (see `.github/workflows/pages.yml`).
+  `source-documents/`, `docs/`, `CLAUDE.md`, `AGENTS.md` and dot-folders (see `.github/workflows/pages.yml`).
   Keep it that way when adding folders.
 - **Approving a suggestion publishes it.** Agents prepare and recommend, and add the `approved` label only
   with the editor's go-ahead.
+
+## Making changes
+
+Changes reach `main` only through pull requests: a branch, a pull request, checks, a preview link to
+look at on a computer and a phone, the label `preview checked`, then the merge. Content changes merge
+on their own; changes to how the site looks or works wait for Jaime's approval. The steps and what to
+edit for each kind of change are in `docs/editing-guide.md`. Run
+`python3 -m unittest discover -s _build/tests -v` before opening a pull request.
 
 ## Reviewing suggestions from the site
 
