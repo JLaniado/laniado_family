@@ -101,4 +101,5 @@ Open the check in the pull request: its message says what to fix. The common one
 
 Suggestions sent from the site's forms arrive as issues in `JLaniado/laniado_family-inbox`. Reviewing
 them is a separate flow, described in `docs/reviewing-suggestions.md`. Adding the label `approved`
-there publishes the suggestion to the live site within minutes.
+there opens a pull request here with the suggestion applied. Like any other change, it goes live once
+someone checks its preview, adds `preview checked` and merges it.

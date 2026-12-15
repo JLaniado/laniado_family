@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
   actions: write
+  pull-requests: write
 
 concurrency:
   group: inbox-worker
@@ -109,8 +110,11 @@ jobs:
           if git diff --quiet -- "$f"; then echo "The forms already send to $WORKER_URL"; exit 0; fi
           git config user.name "Family tree inbox"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="inbox/forms-address-${{ github.run_number }}-${{ github.run_attempt }}"
+          git switch -c "$branch"
           git add "$f"
           git commit -m "Point the contribution forms at the inbox"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          gh workflow run pages.yml --ref main
+          git push origin "$branch"
+          .github/scripts/open_bot_pr.sh "$branch" "Point the contribution forms at the inbox" \
+            "The suggestions inbox moved to $WORKER_URL. This points the site's forms at it. Check the preview, add the label **preview checked**, then merge."
+          echo "::notice::The forms change waits in a pull request; merge it to publish.

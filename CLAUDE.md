@@ -49,8 +49,8 @@ build and commit the generated files with it.
 - **The Pages deploy publishes the working tree, minus** `data/`, `_build/`, `inbox-worker/`,
   `source-documents/`, `docs/`, `CLAUDE.md`, `AGENTS.md` and dot-folders (see `.github/workflows/pages.yml`).
   Keep it that way when adding folders.
-- **Approving a suggestion publishes it.** Agents prepare and recommend, and add the `approved` label only
-  with the editor's go-ahead.
+- **Approving a suggestion puts it in a pull request,** which goes live once its preview is checked and it
+  is merged. Agents prepare and recommend, and add the `approved` label only with the editor's go-ahead.
 
 ## Making changes
 

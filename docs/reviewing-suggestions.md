@@ -16,10 +16,12 @@ visitor fills in contribute.html
                     _build/inbox_merge.py apply   applies the data to data/people/, on a copy,
                                                   keeps it only if `family.py --check` passes
                     ./_build/build.sh             rebuilds the site
-                    commit to main, republish GitHub Pages
-                    _build/inbox_merge.py finalize   comments on the issue, labels it `merged`,
-                                                     closes it, files living people's details
-                                                     in records/ of the inbox
+                    commit to a new branch, open a pull request to main
+                    _build/inbox_merge.py finalize   comments on the issue with the pull request,
+                                                     labels it `merged`, closes it, files living
+                                                     people's details in records/ of the inbox
+                    └─► someone checks the pull request's preview, adds `preview checked`, merges;
+                        the merge republishes GitHub Pages
 ```
 
 The whole chain takes about two minutes. The merge workflow also runs every 30 minutes, in case a
@@ -35,7 +37,8 @@ webhook call is lost.
 
 ## 2. Rules that always apply
 
-1. **Approving publishes.** The label `approved` puts the change on the public site within minutes.
+1. **Approving publishes once merged.** The label `approved` puts the change in a pull request; merging
+   it, after checking its preview, puts it on the public site.
    An agent adds it only when the editor has said yes to that suggestion, or has given a standing
    instruction that covers it (for example, "approve memories that pass the checks"). Otherwise the
    agent reviews, prepares the edits, and asks.
@@ -148,10 +151,14 @@ gh api -X POST repos/JLaniado/laniado_family-inbox/issues/12/labels -f 'labels[]
 ```
 
 Within about two minutes:
-- The issue gets a comment "Merged and published in <commit>", listing what changed. The issue is
-  labelled `merged` and closed.
-- The commit "Merge suggestions #12 from the inbox" appears on `main`.
-- The **Deploy site to GitHub Pages** run finishes, and the change is on the site.
+- The issue gets a comment "Added to <pull request>", listing what changed. The issue is labelled
+  `merged` and closed.
+- The pull request "Suggestions #12 from the inbox" opens in this repo, and its checks and preview run.
+- Open the preview linked in the pull request, check it, add the label `preview checked`, and merge.
+  The **Deploy site to GitHub Pages** run then finishes, and the change is on the site.
+- If GitHub didn't let the workflow open the pull request, the comment links the page to open it
+  yourself. To let it open them, turn on **Settings → Actions → General → Allow GitHub Actions to
+  create and approve pull requests**.
 
 If instead the issue is labelled `merge-failed`, its comment says why. Fix the data (Step 6) and add
 `approved` again.
@@ -297,15 +304,14 @@ book's style, which `branch` ink a line uses, an uncertain parent
 (`{"id": "x", "certainty": "uncertain"}`), `marriedChildOf` for a son-in-law whose own parents
 aren't on the tree, `order` among siblings, or a `link` to a profile page. For these, edit
 `data/people/<id>.json` directly, run `python3 _build/family.py --check` and `./_build/build.sh`,
-and commit to `main` with a message that names the inbox issue ("…, from inbox #12"). The file format
+and commit on a branch with a message that names the inbox issue ("…, from inbox #12"), then open a
+pull request to `main` (see `docs/editing-guide.md`). The file format
 is described at the top of `_build/family.py`. Profile pages are written in `_build/bios1.py`,
 `_build/bios2.py` and `_build/pages*.py`.
 
-**Undo a published merge.** Revert the merge commit on `main`
-(`git revert <sha>`), run `./_build/build.sh`, commit, push, and run the Pages workflow
-(**Actions → Deploy site to GitHub Pages → Run workflow**, or
-`gh api -X POST repos/JLaniado/laniado_family/actions/workflows/pages.yml/dispatches -f ref=main`).
-A push of your own to `main` also republishes by itself.
+**Undo a published merge.** On a new branch from `main`, revert the merge (`git revert -m 1 <sha>`
+for a merged pull request), run `./_build/build.sh`, commit, push the branch and open a pull request.
+Merging it republishes the site by itself.
 Leave a comment on the inbox issue. Private records in the inbox can stay; they are not published.
 
 **Nothing happened after approving.** Check **Actions → Merge approved suggestions** in this repo.

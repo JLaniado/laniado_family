@@ -10,6 +10,13 @@ on:
     types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
   pull_request_review:
     types: [submitted, dismissed]
+  # Pull requests opened by a workflow (the inbox's) don't start these checks by themselves,
+  # so that workflow starts them with the pull request's number.
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "Pull request number (only for pull requests opened by a workflow)"
+        required: true
 
 permissions:
   contents: read
@@ -18,16 +25,16 @@ permissions:
   checks: read
 
 concurrency:
-  group: review-gates-${{ github.event.pull_request.number }}-${{ github.event.action }}
+  group: review-gates-${{ github.event.pull_request.number || inputs.pr }}-${{ github.event.action || 'dispatch' }}
   cancel-in-progress: false
 
 env:
   GH_TOKEN: ${{ github.token }}
   REPO: ${{ github.repository }}
   OWNER: ${{ github.repository_owner }}
-  PR: ${{ github.event.pull_request.number }}
-  HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-  AUTHOR: ${{ github.event.pull_request.user.login }}
+  PR: ${{ github.event.pull_request.number || inputs.pr }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  AUTHOR: ${{ github.event.pull_request.user.login || 'github-actions[bot]' }}
   EVENT: ${{ github.event_name }}
   ACTION: ${{ github.event.action }}
 
@@ -36,6 +43,18 @@ jobs:
     name: Preview reviewed
     runs-on: ubuntu-latest
     steps:
+      - name: Find the pull request (when a workflow started this check)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ inputs.pr }}
+        run: |
+          # Only for pull requests that a workflow opened, and only at the commit being checked,
+          # so a check started by hand can't pass one pull request on another one's behalf.
+          pr=$(gh api "repos/${{ github.repository }}/pulls/$NUM")
+          [ "$(jq -r .state <<<"$pr")" = open ] || { echo "::error::Pull request #$NUM isn't open."; exit 1; }
+          [ "$(jq -r .user.login <<<"$pr")" = "github-actions[bot]" ] || { echo "::error::Only pull requests opened by a workflow are checked this way."; exit 1; }
+          [ "$(jq -r .head.sha <<<"$pr")" = "$GITHUB_SHA" ] || { echo "::error::Pull request #$NUM isn't at this commit."; exit 1; }
       - name: Check that the latest preview was looked at
         run: |
           label="preview checked"
@@ -63,10 +82,22 @@ jobs:
     name: Design review
     runs-on: ubuntu-latest
     steps:
+      - name: Find the pull request (when a workflow started this check)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ inputs.pr }}
+        run: |
+          # Only for pull requests that a workflow opened, and only at the commit being checked,
+          # so a check started by hand can't pass one pull request on another one's behalf.
+          pr=$(gh api "repos/${{ github.repository }}/pulls/$NUM")
+          [ "$(jq -r .state <<<"$pr")" = open ] || { echo "::error::Pull request #$NUM isn't open."; exit 1; }
+          [ "$(jq -r .user.login <<<"$pr")" = "github-actions[bot]" ] || { echo "::error::Only pull requests opened by a workflow are checked this way."; exit 1; }
+          [ "$(jq -r .head.sha <<<"$pr")" = "$GITHUB_SHA" ] || { echo "::error::Pull request #$NUM isn't at this commit."; exit 1; }
       # The rules come from main, not from the pull request, so a change can't relabel itself.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
           sparse-checkout: .github/scripts
       - name: Sort the changes into content and design
         id: sort

@@ -1,7 +1,8 @@
 name: Merge approved suggestions
 
 # Reads the issues labelled "approved" in the private inbox, applies them to data/people,
-# rebuilds and republishes the site, then reports back on each issue.
+# rebuilds the site on a new branch and opens a pull request to main, then reports back on each
+# issue. The change goes live once someone checks its preview and merges the pull request.
 # Started by the inbox when a suggestion is approved, and every 30 minutes as a backstop.
 on:
   workflow_dispatch:
@@ -11,6 +12,7 @@ on:
 permissions:
   contents: write
   actions: write
+  pull-requests: write
 
 concurrency:
   group: inbox-merge
@@ -55,17 +57,25 @@ jobs:
         run: |
           git config user.name "Family tree inbox"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="inbox/suggestions-${{ github.run_number }}-${{ github.run_attempt }}"
+          git switch -c "$branch"
           git add -A data assets/js assets/images ./*.html rabbis
           git commit -m "Merge suggestions ${{ steps.apply.outputs.issues }} from the inbox"
-          git push origin HEAD:main
+          git push origin "$branch"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
 
-      - name: Report back on each suggestion
-        if: steps.ready.outputs.ok == 'true'
-        run: python3 _build/inbox_merge.py finalize "${{ steps.commit.outputs.sha }}"
-
-      - name: Publish the site
+      - name: Open a pull request
+        id: pr
         if: steps.commit.outputs.sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run pages.yml --ref main
+          ISSUES: ${{ steps.apply.outputs.issues }}
+        run: |
+          .github/scripts/open_bot_pr.sh "${{ steps.commit.outputs.branch }}" \
+            "Suggestions $ISSUES from the inbox" \
+            "Approved suggestions $ISSUES from JLaniado/laniado_family-inbox, applied to the family tree and rebuilt. Check the preview once it's linked below, add the label **preview checked**, then merge."
+
+      - name: Report back on each suggestion
+        if: steps.ready.outputs.ok == 'true'
+        run: python3 _build/inbox_merge.py finalize "${{ steps.pr.outputs.url }}"
