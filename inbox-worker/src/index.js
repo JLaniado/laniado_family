@@ -2,6 +2,8 @@
    The Laniado Family: suggestions inbox (Cloudflare Worker).
 
    POST /submit       a visitor's suggestion -> an issue in the private inbox repository
+   POST /upload       one attached file for that issue (signed link from /submit) -> uploads/<issue>/
+   POST /finish       after the uploads: list the files that arrived at the top of the issue
    POST /contact      a message from the footer's contact box -> an issue labelled "contact"
    GET  /config       public settings for the website (the Turnstile site key)
    POST /github-hook  GitHub tells us an issue was labelled "approved" -> start the merge
@@ -17,7 +19,9 @@ const FILE_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "web
   "image/heic": "heic", "image/heif": "heif", "image/tiff": "tif", "application/pdf": "pdf" };
 const MAX_FILES = 6, MAX_FILE = 10 * 1024 * 1024, MAX_FILES_TOTAL = 25 * 1024 * 1024;
 const FIELDS = { en: "Name", he: "Hebrew name", title: "Title", dates: "Dates as shown", born: "Born", died: "Died", desc: "Description" };
-const MAX_BODY = 120000 + Math.ceil(MAX_FILES_TOTAL * 4 / 3) + 4096;
+const MAX_BODY = 120000;
+const UPLOAD_TIME = 30 * 60 * 1000;   // how long the upload links from /submit stay good
+const SEP = "\n\n---\n\n";
 
 export default {
   async fetch(request, env) {
@@ -37,6 +41,8 @@ export default {
     }
     if (url.pathname === "/github-hook" && request.method === "POST") return githubHook(request, env);
     if (url.pathname === "/contact" && request.method === "POST") return contact(request, env, okOrigin, cors);
+    if (url.pathname === "/upload" && request.method === "POST") return upload(request, env, url, okOrigin, cors);
+    if (url.pathname === "/finish" && request.method === "POST") return finish(env, url, okOrigin, cors);
     if (url.pathname !== "/submit" || request.method !== "POST") return json({ ok: false, error: "Not found" }, 404, cors);
     if (!okOrigin) return json({ ok: false, error: "This inbox only accepts suggestions from the family website." }, 403, cors);
 
@@ -65,23 +71,24 @@ export default {
     }
 
     const issue = render(body.payload, env, request);
+    if (files.length) issue.body = `**Attachments** (${files.length}): on their way to \`uploads/\` in this inbox.${SEP}${issue.body}`;
     const res = await gh(env, `/repos/${env.INBOX_REPO}/issues`, { method: "POST", body: JSON.stringify(issue) });
     if (!res.ok) {
       console.log("GitHub refused the issue", res.status, await res.text());
       return json({ ok: false, error: "The inbox could not take this right now. Please try again later." }, 502, cors);
     }
     const created = await res.json();
-    if (files.length) {
-      const saved = await saveFiles(env, created.number, files);
-      const list = saved.map((f) => f.url
-        ? `- [${one(f.name)}](${f.url}) (${Math.round(f.size / 1024)} KB)` + (f.image ? `\n\n  <img src="${f.url}?raw=true" width="420">` : "")
-        : `- ${one(f.name)}: **could not be stored** (${f.error})`);
-      await gh(env, `/repos/${env.INBOX_REPO}/issues/${created.number}`, {
-        method: "PATCH",
-        body: JSON.stringify({ body: `**Attachments** (${saved.length}), kept in this private inbox under \`uploads/${created.number}/\`:\n\n${list.join("\n")}\n\n---\n\n${issue.body}` }),
-      });
+    if (!files.length) return json({ ok: true, ref: created.number }, 200, cors);
+    // The files follow one by one, each on its own request (see upload below), so that no request
+    // makes the Worker handle more than one file: Cloudflare's free plan gives a request 10 ms of work.
+    const exp = Date.now() + UPLOAD_TIME;
+    const uploads = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      uploads.push({ name: f.name, url: "/upload?" + await signQuery(env, "upload", { ref: created.number, i: i + 1, base: f.base, ext: f.ext, size: f.size, exp }) });
     }
-    return json({ ok: true, ref: created.number, files: files.length }, 200, cors);
+    const done = "/finish?" + await signQuery(env, "finish", { ref: created.number, count: files.length, exp });
+    return json({ ok: true, ref: created.number, uploads, finish: done }, 200, cors);
   },
 };
 
@@ -346,6 +353,7 @@ async function contact(request, env, okOrigin, cors) {
 
 /* ------------------------------------------------------- attachments */
 
+// the form sends each file's name, type and size first; the files themselves come to /upload
 function readFiles(list) {
   if (list === undefined || list === null) return [];
   if (!Array.isArray(list)) return "The attachments could not be read.";
@@ -353,31 +361,93 @@ function readFiles(list) {
   const out = [];
   let total = 0;
   for (const f of list) {
-    if (!f || typeof f !== "object" || !isStr(f.name, 200) || typeof f.data !== "string") return "An attachment could not be read.";
+    if (!f || typeof f !== "object" || !isStr(f.name, 200) || !Number.isInteger(f.size) || f.size < 1) return "An attachment could not be read.";
     const ext = FILE_TYPES[f.type];
     if (!ext) return `“${f.name}” is not a photo or PDF. Please send JPG, PNG, HEIC, TIFF, WebP or PDF files.`;
-    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(f.data)) return `“${f.name}” could not be read.`;
-    const size = Math.floor(f.data.length * 3 / 4) - (f.data.endsWith("==") ? 2 : f.data.endsWith("=") ? 1 : 0);
-    if (size > MAX_FILE) return `“${f.name}” is larger than 10 MB. Please send a smaller copy.`;
-    total += size;
+    if (f.size > MAX_FILE) return `“${f.name}” is larger than 10 MB. Please send a smaller copy.`;
+    total += f.size;
     if (total > MAX_FILES_TOTAL) return "The attachments add up to more than 25 MB. Please send them in two parts.";
     const base = f.name.replace(/\.[^.]*$/, "").normalize("NFKD").replace(/[^A-Za-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "file";
-    out.push({ name: f.name, data: f.data, size, ext, image: f.type.startsWith("image/") && ext !== "heic" && ext !== "heif" && ext !== "tif", base });
+    out.push({ name: f.name, size: f.size, ext, base });
   }
   return out;
 }
 
-async function saveFiles(env, number, files) {
-  const saved = [];
-  for (let i = 0; i < files.length; i++) {
-    const f = files[i];
-    const path = `uploads/${number}/${i + 1}-${f.base}.${f.ext}`;
-    const res = await gh(env, `/repos/${env.INBOX_REPO}/contents/${path}`, {
-      method: "PUT",
-      body: JSON.stringify({ message: `Attachment for #${number}`, content: f.data }),
-    });
-    if (res.ok) saved.push({ ...f, url: `https://github.com/${env.INBOX_REPO}/blob/main/${path}` });
-    else { console.log("could not store", path, res.status, await res.text()); saved.push({ ...f, error: `GitHub said ${res.status}` }); }
+// One file, as base64 text, for an issue that /submit just made. The link is signed, so it only takes
+// the file /submit agreed to (its issue, number, name, type and size) and only for half an hour.
+// The text is passed to GitHub as it came, wrapped in the JSON GitHub wants without being read or copied
+// here: decoding or checking 10 MB in the Worker would take far more than the free plan's 10 ms.
+// GitHub checks that it is base64. The fields after the content are written last, so they hold
+// even if someone sends text that tries to add its own.
+async function upload(request, env, url, okOrigin, cors) {
+  if (!okOrigin) return json({ ok: false, error: "This inbox only accepts files from the family website." }, 403, cors);
+  const q = await readSigned(env, "upload", url, ["ref", "i", "base", "ext", "size", "exp"]);
+  if (!q) return json({ ok: false, error: "This upload link is not valid any more. Please send the form again." }, 403, cors);
+  if (!/^\d+$/.test(q.ref) || !/^[1-9]$/.test(q.i) || !/^[A-Za-z0-9-]{1,60}$/.test(q.base) || !Object.values(FILE_TYPES).includes(q.ext)) {
+    return json({ ok: false, error: "This upload link is not valid." }, 400, cors);
   }
-  return saved;
+  const want = Math.ceil(+q.size / 3) * 4;
+  const said = request.headers.get("Content-Length");
+  if (said !== null && +said !== want) return json({ ok: false, error: "The file did not arrive whole. Please try again." }, 400, cors);
+  const data = await request.arrayBuffer();
+  if (data.byteLength !== want) return json({ ok: false, error: "The file did not arrive whole. Please try again." }, 400, cors);
+  const path = `uploads/${q.ref}/${q.i}-${q.base}.${q.ext}`;
+  const body = new Blob([`{"content":"`, data, `","message":"Attachment for #${q.ref}","branch":"main"}`]);
+  const res = await gh(env, `/repos/${env.INBOX_REPO}/contents/${path}`, { method: "PUT", body });
+  if (!res.ok) {
+    console.log("could not store", path, res.status, await res.text());
+    return json({ ok: false, error: "The inbox could not keep this file." }, 502, cors);
+  }
+  return json({ ok: true }, 200, cors);
+}
+
+// After the uploads, list what arrived (from the folder itself) at the top of the issue.
+async function finish(env, url, okOrigin, cors) {
+  if (!okOrigin) return json({ ok: false }, 403, cors);
+  const q = await readSigned(env, "finish", url, ["ref", "count", "exp"]);
+  if (!q || !/^\d+$/.test(q.ref) || !/^[1-9]$/.test(q.count)) return json({ ok: false }, 403, cors);
+  const n = +q.count;
+  const dir = await gh(env, `/repos/${env.INBOX_REPO}/contents/uploads/${q.ref}`);
+  const listed = dir.ok ? await dir.json() : [];
+  const got = (Array.isArray(listed) ? listed : []).filter((f) => f.type === "file")
+    .sort((a, b) => parseInt(a.name, 10) - parseInt(b.name, 10));
+  const lines = got.map((f) => {
+    const link = `https://github.com/${env.INBOX_REPO}/blob/main/${f.path}`;
+    return `- [${one(f.name)}](${link}) (${Math.round(f.size / 1024)} KB)` + (/\.(jpg|png|webp|gif)$/.test(f.name) ? `\n\n  <img src="${link}?raw=true" width="420">` : "");
+  });
+  if (got.length < n) lines.push(`- **${n - got.length} of the ${n} files did not arrive.** The sender was told and asked to send them again.`);
+  const is = await gh(env, `/repos/${env.INBOX_REPO}/issues/${q.ref}`);
+  if (!is.ok) return json({ ok: false }, 502, cors);
+  let text = (await is.json()).body || "";
+  if (text.startsWith("**Attachments**") && text.includes(SEP)) text = text.slice(text.indexOf(SEP) + SEP.length);
+  const head = `**Attachments** (${got.length} of ${n}), kept in this private inbox under \`uploads/${q.ref}/\`:\n\n${lines.join("\n")}`;
+  const p = await gh(env, `/repos/${env.INBOX_REPO}/issues/${q.ref}`, { method: "PATCH", body: JSON.stringify({ body: head + SEP + text }) });
+  return json({ ok: p.ok, files: got.length }, p.ok ? 200 : 502, cors);
+}
+
+// signed links: the HMAC key comes from the inbox token, which only the Worker holds
+async function mac(env, text) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", enc.encode("uploads:" + (env.INBOX_TOKEN || "")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return [...new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function signQuery(env, kind, fields) {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(fields)) q.set(k, String(v));
+  q.set("sig", await mac(env, kind + "?" + q.toString()));
+  return q.toString();
+}
+async function readSigned(env, kind, url, keys) {
+  const q = new URLSearchParams();
+  for (const k of keys) {
+    const v = url.searchParams.get(k);
+    if (v === null) return null;
+    q.set(k, v);
+  }
+  const want = await mac(env, kind + "?" + q.toString());
+  const sig = url.searchParams.get("sig") || "";
+  let diff = sig.length ^ want.length;
+  for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ (sig.charCodeAt(i) || 0);
+  if (diff || !(+q.get("exp") > Date.now())) return null;
+  return Object.fromEntries(q);
 }
