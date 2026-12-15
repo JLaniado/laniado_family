@@ -153,12 +153,17 @@
   let kind = "";
   const panels = Object.fromEntries($$("[data-panel]").map((el) => [el.dataset.panel, el]));
   const you = $(".ct-you");
+  const filesBox = $(".ct-files");
   function open(k, focus) {
     if (!panels[k]) return;
     kind = k;
     $$(".ct-door").forEach((d) => d.setAttribute("aria-selected", String(d.dataset.door === k)));
     Object.entries(panels).forEach(([key, el]) => { el.hidden = key !== k; });
     you.hidden = false;
+    filesBox.hidden = false;
+    $(".ct-files-hint").firstChild.textContent = k === "document"
+      ? "Add the photo or scan here (at least one). "
+      : "Optional. Add a photo of a document, a gravestone or a page that supports what you send. ";
     $(".ct-done").hidden = true;
     form.hidden = false;
     clearErr();
@@ -413,6 +418,69 @@
   });
   picker($(".ct-pick", mPanel), { placeholder: "Search for a name, in English or Hebrew", onPick: chooseMemory });
 
+  /* ------------------------------------------------------------ document */
+  const D = { p: null };
+  const dPanel = panels.document;
+  function chooseDocument(p) {
+    D.p = p;
+    $(".ct-pick", dPanel).hidden = true;
+    $(".ct-person", dPanel).hidden = false;
+    $(".ct-card", dPanel).innerHTML = card(p, true);
+  }
+  dPanel.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-change]")) return;
+    D.p = null;
+    $(".ct-person", dPanel).hidden = true;
+    $(".ct-pick", dPanel).hidden = false;
+  });
+  picker($(".ct-pick", dPanel), { placeholder: "Search for a name (optional)", onPick: chooseDocument });
+
+  /* ------------------------------------------------------------ attachments */
+  const FILE_OK = /^(image\/(jpeg|png|webp|gif|heic|heif|tiff)|application\/pdf)$/;
+  const MAX_FILES = 6, MAX_FILE = 10 * 1024 * 1024, MAX_TOTAL = 25 * 1024 * 1024;
+  const files = [];           // { name, type, size, data (base64) }
+  const fileList = $(".ct-filelist");
+  const fileInput = form.elements.files;
+  const kb = (n) => n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
+  const typeOf = (f) => f.type || (/\.hei[cf]$/i.test(f.name) ? "image/heic" : "");
+  const toB64 = (buf) => { let s = ""; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+  // big photos are redrawn at up to 2400 px as JPEG, which keeps a phone photo near 1 MB
+  async function shrink(f) {
+    if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size < 1.5 * 1024 * 1024) return f;
+    try {
+      const img = await createImageBitmap(f);
+      const k = Math.min(1, 2400 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
+      return blob && blob.size < f.size ? new File([blob], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f;
+    } catch { return f; }
+  }
+  function drawFiles(msg) {
+    fileList.innerHTML = files.map((f, i) => `<li><span>${esc(f.name)}</span><span class="ct-hint">${kb(f.size)}</span>
+      <button type="button" data-file-x="${i}" aria-label="Remove ${esc(f.name)}">remove</button></li>`).join("") +
+      (msg ? `<li class="ct-file-err" role="alert">${esc(msg)}</li>` : "");
+  }
+  fileInput.addEventListener("change", async () => {
+    let msg = "";
+    for (const raw of [...fileInput.files]) {
+      if (files.length >= MAX_FILES) { msg = `Up to ${MAX_FILES} files at a time.`; break; }
+      const t = typeOf(raw);
+      if (!FILE_OK.test(t)) { msg = `“${raw.name}” is not a photo or PDF.`; continue; }
+      const f = await shrink(raw.type ? raw : new File([raw], raw.name, { type: t }));
+      if (f.size > MAX_FILE) { msg = `“${raw.name}” is larger than 10 MB. Please send a smaller copy.`; continue; }
+      if (files.reduce((n, x) => n + x.size, 0) + f.size > MAX_TOTAL) { msg = "Together the files are over 25 MB. Please send the rest separately."; break; }
+      files.push({ name: f.name, type: f.type, size: f.size, data: toB64(await f.arrayBuffer()) });
+    }
+    fileInput.value = "";
+    drawFiles(msg);
+  });
+  fileList.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-file-x]");
+    if (b) { files.splice(+b.dataset.fileX, 1); drawFiles(); }
+  });
+
   /* ------------------------------------------------------------ line */
   const L = { anchor: null, gens: [] };
   const lPanel = panels.line;
@@ -571,6 +639,12 @@
       const blank = people.findIndex((q) => !q.en);
       if (blank >= 0) return fail(`Please give a name for generation ${blank + 1}, or remove it.`, $('[data-n="en"]', gensEl.children[blank]));
       p = { v: 1, type: "line", line: { anchor: L.anchor ? L.anchor.id : "", anchorName: L.anchor ? label(L.anchor) : "", anchorText, people }, note: v("l-note") };
+    } else if (kind === "document") {
+      const text = v("d-text");
+      if (!files.length) return fail("Please add the photo or document.", fileInput);
+      if (text.length < 10) return fail("Please tell the editor what it is (a sentence or more).", form.elements["d-text"]);
+      p = { v: 1, type: "document", person: D.p ? D.p.id : "", personName: D.p ? label(D.p) : "",
+            document: { title: v("d-title"), date: v("d-date"), place: v("d-place"), text, publish: form.elements["d-publish"].checked } };
     } else return fail("Choose what you would like to send.");
     if (!from.name) return fail("Please tell us your name.", form.elements["f-name"]);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from.email)) return fail("Please give an email address, so the editor can reply.", form.elements["f-email"]);
@@ -623,11 +697,14 @@
     try {
       const r = await fetch(INBOX + "/submit", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ payload: p, turnstile: tsToken, website: form.elements.website.value, elapsed: Date.now() - t0 }),
+        body: JSON.stringify({ payload: p, files: files.map(({ name, type, data }) => ({ name, type, data })),
+          turnstile: tsToken, website: form.elements.website.value, elapsed: Date.now() - t0 }),
       });
       const out = await r.json().catch(() => ({}));
       if (!r.ok || !out.ok) throw new Error(out.error || "The inbox could not take this right now. Please try again in a little while.");
       done(p, out.ref);
+      files.length = 0;
+      drawFiles();
     } catch (err) {
       fail(err.message === "Failed to fetch" ? "Could not reach the inbox. Check your connection and try again." : err.message);
       if (tsWidget != null && window.turnstile) { window.turnstile.reset(tsWidget); tsToken = ""; }
@@ -641,6 +718,7 @@
   function done(p, ref) {
     const what = p.type === "correction" ? `your correction to ${p.personName}`
       : p.type === "memory" ? `your memory of ${p.personName}`
+      : p.type === "document" ? `your ${files.length === 1 ? "file" : "files"}${p.personName ? ` about ${p.personName}` : ""}`
       : `your line${p.line.anchorName ? ` from ${p.line.anchorName}` : ""}`;
     const back = p.person ? `family-tree.html#${p.person}` : p.line && p.line.anchor ? `family-tree.html#${p.line.anchor}` : "family-tree.html";
     const box = $(".ct-done");
@@ -667,6 +745,7 @@
   const anc = byId.get(q.get("anchor") || "");
   if (start === "line" || anc) { open("line"); if (anc) { chooseAnchor(anc); renumber(); } }
   else if (start === "memory") { open("memory"); if (who) chooseMemory(who); }
+  else if (start === "document") { open("document"); if (who) chooseDocument(who); }
   else if (start === "correct" || who) { open("correct"); if (who) chooseCorrect(who, true); }
   window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (panels[k]) open(k); });
   setupInbox();

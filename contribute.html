@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300..600&family=Instrument+Sans:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=e6453e24af">
+<link rel="stylesheet" href="assets/css/style.css?v=c8bce24308">
 </head>
 <body data-page="contribute" data-root="">
 <a class="skip" href="#main">Skip to content</a>
@@ -85,7 +85,7 @@
 
   <noscript><p class="placeholder-note">These forms need JavaScript. Please turn it on to send a suggestion.</p></noscript>
 
-  <div class="ct-doors" role="tablist" aria-label="What would you like to send?"><a class="ct-door" role="tab" id="door-correct" href="#correct" data-door="correct" aria-controls="p-correct" aria-selected="false"><span class="ct-seal" lang="he">תיקון</span><span class="ct-dt">Correct a person<em>tikkun</em></span><span class="ct-dd">A date, a name, a husband or wife, a child or a parent</span></a><a class="ct-door" role="tab" id="door-memory" href="#memory" data-door="memory" aria-controls="p-memory" aria-selected="false"><span class="ct-seal" lang="he">זיכרון</span><span class="ct-dt">Share a memory<em>zikaron</em></span><span class="ct-dd">A story, a recollection, or a comment about someone on the tree</span></a><a class="ct-door" role="tab" id="door-line" href="#line" data-door="line" aria-controls="p-line" aria-selected="false"><span class="ct-seal" lang="he">ענף</span><span class="ct-dt">Add your line<em>anaf</em></span><span class="ct-dd">How your own family comes down from someone on the tree</span></a></div>
+  <div class="ct-doors" role="tablist" aria-label="What would you like to send?"><a class="ct-door" role="tab" id="door-correct" href="#correct" data-door="correct" aria-controls="p-correct" aria-selected="false"><span class="ct-seal" lang="he">תיקון</span><span class="ct-dt">Correct a person<em>tikkun</em></span><span class="ct-dd">A date, a name, a husband or wife, a child or a parent</span></a><a class="ct-door" role="tab" id="door-memory" href="#memory" data-door="memory" aria-controls="p-memory" aria-selected="false"><span class="ct-seal" lang="he">זיכרון</span><span class="ct-dt">Share a memory<em>zikaron</em></span><span class="ct-dd">A story, a recollection, or a comment about someone on the tree</span></a><a class="ct-door" role="tab" id="door-line" href="#line" data-door="line" aria-controls="p-line" aria-selected="false"><span class="ct-seal" lang="he">ענף</span><span class="ct-dt">Add your line<em>anaf</em></span><span class="ct-dd">How your own family comes down from someone on the tree</span></a><a class="ct-door" role="tab" id="door-document" href="#document" data-door="document" aria-controls="p-document" aria-selected="false"><span class="ct-seal" lang="he">מסמך</span><span class="ct-dt">Share a photo or document<em>mismach</em></span><span class="ct-dd">A photograph, a letter, a ketubah, a gravestone, a page from a book</span></a></div>
 
   <form class="ct-form" id="ct-form" novalidate>
     <section class="ct-panel" id="p-correct" data-panel="correct" role="tabpanel" aria-labelledby="door-correct" hidden>
@@ -140,6 +140,28 @@
       </div>
     </section>
 
+    <section class="ct-panel" id="p-document" data-panel="document" role="tabpanel" aria-labelledby="door-document" hidden>
+      <h2 class="ct-h">Who is it about?</h2>
+      <p class="ct-hint">Optional. Choose the person on the tree it shows or concerns, or leave it empty.</p>
+      <div class="ct-pick" data-picker="document"></div>
+      <div class="ct-person" hidden><div class="ct-card"></div></div>
+      <div class="ct-grid">
+        <label class="ct-field"><span class="ct-l">What is it?</span><input name="d-title" type="text" maxlength="200"><span class="ct-hint">For example, “Wedding photograph” or “Letter from Aleppo.”</span></label>
+        <label class="ct-field"><span class="ct-l">When</span><input name="d-date" type="text" maxlength="80"><span class="ct-hint">Optional. A year or roughly when.</span></label>
+        <label class="ct-field"><span class="ct-l">Where</span><input name="d-place" type="text" maxlength="160"><span class="ct-hint">Optional.</span></label>
+      </div>
+      <label class="ct-field wide"><span class="ct-l">Tell the editor about it</span><textarea name="d-text" rows="4" rows="5" maxlength="8000"></textarea><span class="ct-hint">Who is in it, where it comes from, who has the original.</span></label>
+      <label class="ct-check"><input type="checkbox" name="d-publish" checked><span>It may be shown on the site. Untick to send it
+      for the editors' reference only.</span></label>
+    </section>
+    <section class="ct-files" aria-labelledby="t-files" hidden>
+      <h2 class="ct-h" id="t-files">Photos and documents</h2>
+      <p class="ct-hint ct-files-hint">Optional. Add a photo of a document, a gravestone or a page that supports what you send.
+      JPG, PNG, HEIC or PDF, up to 6 files. Large photos are made smaller before sending.</p>
+      <label class="btn ghost ct-files-pick">+ Choose files<input type="file" name="files" multiple
+        accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/tiff,application/pdf,.heic,.heif"></label>
+      <ul class="ct-filelist"></ul>
+    </section>
     <section class="ct-you" aria-labelledby="t-you" hidden>
       <h2 class="ct-h" id="t-you">About you</h2>
       <p class="ct-hint">So the editor can write back with a question. Your email address is never shown on the site.</p>
@@ -231,7 +253,7 @@
 <script src="assets/js/contact.js?v=bd110c0ec7" defer></script>
 <script src="assets/js/people-data.js?v=4f2aafcd3b" defer></script>
 <script src="assets/js/inbox-config.js?v=bf991e52fa" defer></script>
-<script src="assets/js/contribute.js?v=fa1f47b4a2" defer></script>
+<script src="assets/js/contribute.js?v=09fe96acc4" defer></script>
 
 </body>
 </html>

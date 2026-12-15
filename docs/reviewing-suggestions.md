@@ -341,3 +341,22 @@ here on purpose: this repository is public.)
 8. **Look.** The tree showed Isaac → Enrique → Jaime with their wives beside them, no dates. It
    also revealed a bug the review could not have caught: generation 14 was the first to need the
    Hebrew numeral י״ד, which the tree did not know yet. It was fixed the same day.
+
+## Photos, documents and attachments
+
+Any suggestion can carry up to six attached files (JPG, PNG, HEIC, TIFF, WebP or PDF, 25 MB in all), and
+the "Share a photo or document" form (label `document`) exists just for them. The inbox stores the files
+in the private inbox repository under `uploads/<issue number>/` and lists them, with previews, at the top
+of the issue. They never touch this public repository until an editor puts one there.
+
+Documents are added by hand; approving a `document` issue changes nothing and the merge run will say so.
+To use one:
+
+1. Read the sender's description, and check the box at the end: if they asked for "the editors' reference
+   only", the file may inform the text but must not be shown on the site.
+2. Never publish a photo of a living person, or a document that shows a living person's dates, address or
+   other details, without that person's agreement (see the privacy rule in `CLAUDE.md`).
+3. To show it, copy the file into `assets/images/`, make it a sensible size (about 1600 px on the long side),
+   and add it to the person's page in `_build/` with a caption that names the sender as the source, e.g.
+   "Courtesy of Ana Laniado". Build, commit, and push.
+4. Reply to the sender, then close the issue.
