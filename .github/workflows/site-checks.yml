@@ -1,0 +1,121 @@
+name: Site checks
+
+# Runs on every pull request: the site's tests, a real-browser check at desktop and phone widths,
+# and a preview copy of the site with the pull request's changes, linked in a comment.
+# The checks "Build and test", "Browser check" and "Preview" must pass before anything merges to main.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Site tests (build, family tree, privacy, pages, links)
+        run: python3 -m unittest discover -s _build/tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Suggestions inbox tests
+        run: node inbox-worker/test/run.mjs
+
+  browser:
+    name: Browser check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble the site as it would be published
+        run: .github/scripts/assemble_site.sh _site
+      # Playwright's pinned release has no build for the runner's newest Python, so pin Python too.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install a headless browser
+        run: |
+          python3 -m pip install --quiet playwright==1.49.1
+          python3 -m playwright install --with-deps chromium
+      - name: Open every page on a computer and a phone
+        run: python3 _build/tests/browser_check.py _site
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: _site-shots
+          retention-days: 14
+
+  preview:
+    name: Preview
+    if: github.event_name == 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the preview
+        id: deploy
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::The preview can't be published without the Cloudflare secrets. Push your branch to this repository, not a fork."
+            exit 1
+          fi
+          .github/scripts/assemble_site.sh _preview/site
+          printf '/*\n  X-Robots-Tag: noindex\n' > _preview/site/_headers
+          cat > _preview/wrangler.toml <<TOML
+          name = "laniado-preview-pr-$PR"
+          compatibility_date = "2025-06-01"
+          workers_dev = true
+          [assets]
+          directory = "./site"
+          TOML
+          cd _preview
+          npx --yes wrangler@4 deploy | tee deploy.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          [ -n "$url" ] || { echo "::error::The preview was not published."; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Wait until it loads
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          for i in $(seq 1 36); do
+            if curl -fsS -o /dev/null "$URL/index.html"; then echo "The preview is up: $URL"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::The preview didn't load after 3 minutes: $URL"
+          exit 1
+      - name: Link it in the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          URL: ${{ steps.deploy.outputs.url }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          body="<!-- preview-link -->
+          ### Preview of this pull request
+
+          **$URL** (changes up to commit ${SHA:0:7})
+
+          Before merging, open it on a computer and on a phone and check the pages you changed. When it looks right, add the label **preview checked**. Each new push takes the label off, so look again after every change."
+          body=$(printf '%s' "$body" | sed 's/^          //')
+          id=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100" --jq '[.[] | select(.body | startswith("<!-- preview-link -->"))][0].id // empty')
+          if [ -n "$id" ]; then gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$body" >/dev/null
+          else gh api "repos/$REPO/issues/$PR/comments" -f body="$body" >/dev/null; fi
+          echo "Preview: $URL" >> "$GITHUB_STEP_SUMMARY"
