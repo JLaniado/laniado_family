@@ -20,6 +20,7 @@ NAV = [
     ("diaspora.html", "Diaspora", "diaspora", "תפוצות", "Where the family settled in the 20th century", "yitzchak-family.jpg", True),
     ("hospital.html", "Laniado Hospital", "hospital", "בית החולים לניאדו", "The hospital in Netanya and the Laniados who funded it", "", False),
     ("records.html", "Records", "records", "רשומות", "Nineteen more Laniados, known from their gravestones", "nekudos-hakesef.jpg", False),
+    ("archives.html", "From the archives", "archives", "מן הארכיונים", "Births, weddings and graves of Laniados in the community registers", "", False),
     ("contribute.html", "Help build the tree", "contribute", "הוסיפו ענף", "Correct a date, share a memory, or add your family's line", "", False),
     ("names.html", "Name index", "names", "מפתח שמות", "Every person on the site, A to Z, as in the book's index", "vayizra-yitzchak.jpg", False),
     ("sources.html", "Sources", "sources", "מקורות", "What the site is built from, and what is still missing", "shulchan-hamelech.jpg", False),
