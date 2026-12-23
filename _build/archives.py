@@ -559,7 +559,7 @@ body = f"""
     Judaica</em>, citing G. Scholem in <em>Zion</em> 7 and <em>Kiryat Sefer</em> 33, and M. Benayahu in
     <em>Kiryat Sefer</em> 35. Damascus: “The Bravery of the Women of the Damascus Affair,” National
     Library of Israel blog. Hospital: Laniado Hospital, “Our history.” Baghdad: Hebrew Wikipedia,
-    “Shlomo Laniado” and “Shaul Laniado,” citing A. Ben-Yaakov, M. Benayahu, and A. Hadad (ed.),
+    “Shlomo Laniado (rav)” and “Shaul Yosef Laniado,” citing A. Ben-Yaakov, M. Benayahu, and A. Hadad (ed.),
     <em>Bavel VaChachameha</em>. Milan: Yad Vashem, Central Database of Shoah Victims' Names, item
     13326241, from the CDEC list of Italy's Jewish victims; CDEC, <a href="https://dati.cdec.it/lod/shoah/persecution/4275">persecution
     record 4275</a> (CC BY 3.0); German Wikipedia, list of Stolpersteine in Milan. Mosul: Hebrew Wikipedia,
