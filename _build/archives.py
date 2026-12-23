@@ -262,7 +262,8 @@ body = f"""
       cemetery in Beirut, a census of Alexandria, a business directory of Egypt, and the work of
       historians. None of these was written about the family, and most give only a name, a father
       and a date. Together they add more than a hundred Laniados the books do not name, and fix
-      the day of three weddings the books give only by year.
+      the day of three weddings the books give only by year. Further down, the page follows Laniados
+      to Baghdad, Milan, Mosul and Ecuador, and into the twentieth century.
     </p>
     <p>
       Where a record seems to be someone already on this site, the note says how sure that is.
@@ -377,6 +378,152 @@ body = f"""
     gift in 1963.
   </p>
 
+  <h2 class="section-title" id="wider-world">Beyond Aleppo and Jerusalem</h2>
+  <p>
+    The family's books follow the rabbis of Aleppo and Jerusalem. Records from other countries show
+    Laniados who are not in the books at all. For some, a link to the Aleppo family is known or likely;
+    for others, nothing yet connects them.
+  </p>
+
+  <h3 class="sub-title" id="baghdad">The Laniados of Baghdad</h3>
+  <figure class="plate wide-plate">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/%D7%9B%D7%A0%D7%A1%D7%AA_%D7%9E%D7%90%D7%99%D7%A8_%D7%90%D7%9C%D7%99%D7%94%D7%95.jpg/960px-%D7%9B%D7%A0%D7%A1%D7%AA_%D7%9E%D7%90%D7%99%D7%A8_%D7%90%D7%9C%D7%99%D7%94%D7%95.jpg" alt="Eleven bearded rabbis in fezzes and robes seated in a row in a courtyard, holding open books, with a table of books in front of them" width="960" height="546" loading="lazy">
+    <figcaption>The rabbis of the Knesset Meir Eliyahu yeshiva, Baghdad, 1920s. According to the caption on
+      Hebrew Wikipedia, Rabbi Shlomo Laniado is sixth from the right in the seated row. Photo: J.S. Hoorie,
+      Baghdad; Beth Hatefutsoth Photo Archive, courtesy of Saul Skhayek. Public domain, via
+      <a href="https://commons.wikimedia.org/wiki/File:%D7%9B%D7%A0%D7%A1%D7%AA_%D7%9E%D7%90%D7%99%D7%A8_%D7%90%D7%9C%D7%99%D7%94%D7%95.jpg">Wikimedia Commons</a></figcaption>
+  </figure>
+  <p>
+    The <a href="records.html">records</a> name a Shlomo Moshe, son of Sheikh Shaul, who died in Baghdad
+    in 1938, and say he was perhaps the head of the Knesset Meir Eliyahu yeshiva. The Hebrew Wikipedia
+    article on him, drawing on the historians Avraham Ben-Yaakov and Meir Benayahu, confirms that he
+    headed it. It makes Moshe his father and Shaul his grandfather, and gives three generations of a
+    Baghdad branch:
+  </p>
+  <ul>
+    <li><strong>Shaul, son of Yosef Laniado</strong> (died 5606, 1845–46), a wealthy man of Baghdad. The
+      missionary Joseph Wolff met him in 1824. For a short time he was the <em>nasi</em>, the head of the
+      community, after Yitzhak Gareh, and gave the post up for fear of informers. His son Yosef bought
+      manuscripts that Eliyahu Tawina copied for him in 1830–31 and 1836.</li>
+    <li><strong>Moshe, son of Shaul</strong> (born 5603, 1842–43; died 1931).</li>
+    <li><strong>Rabbi Shlomo Laniado</strong> (1868 – 10 Av 5698, 7 August 1938), son of Moshe, and through
+      his mother a descendant of Rabbi Sasson Mordechai Shindookh. From 1914 he headed the yeshiva at
+      Midrash Meir Eliyahu. He sat on the community's court of appeal and, from 1930, on its Spiritual
+      Council. He signed a ban in 1925 on pulling down Baghdad's old synagogues, and a ruling in 1931 on
+      money given for Jerusalem. His list of the sages of Baghdad was printed in <em>LaKedoshim Asher
+      BaAretz</em> (1952). He married Lulu, daughter of Aharon al-Sa'igh; they had three sons and eight
+      daughters, and the sons took the surname Yado.</li>
+  </ul>
+  <p>
+    The same article says this family traced its descent to Rabbi Shmuel, the
+    <a href="rabbis/shmuel-baal-hakelim.html">Ba'al HaKelim</a>. No record found so far shows how.
+  </p>
+
+  <h3 class="sub-title" id="milan">Bahia Laniado in Milan</h3>
+  <figure class="portrait float">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Stolperstein_f%C3%BCr_Bahia_Laniado_Silvera_%28Milano%29.jpg/480px-Stolperstein_f%C3%BCr_Bahia_Laniado_Silvera_%28Milano%29.jpg" alt="A small brass memorial stone set in the pavement, engraved with her name and the dates of her arrest, deportation and death" width="480" height="482" loading="lazy">
+    <figcaption>Her memorial stone at Viale Monte Rosa 18, Milan. Photo: Christian Michelides, 2019,
+      <a href="https://commons.wikimedia.org/wiki/File:Stolperstein_f%C3%BCr_Bahia_Laniado_Silvera_(Milano).jpg">Wikimedia Commons</a>,
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+  </figure>
+  <p>
+    Bahia Laniado was born in Aleppo on 10 January 1891, the daughter of Ezra Laniado and Zarifa Battino.
+    She married Lelio Silvera and lived in Milan, keeping her Syrian citizenship. During the war she was
+    at Porto Ceresio, on the Swiss border, where she was arrested on 2 December 1943. She was deported to
+    Auschwitz and murdered there; the stone gives the date as 6 February 1944.
+  </p>
+  <p>
+    Her record is in the list of Italy's Jewish victims kept by the CDEC, the Centre for Contemporary
+    Jewish Documentation in Milan, and in Yad Vashem's
+    <a href="https://collections.yadvashem.org/en/names/13326241">Central Database of Shoah Victims' Names</a>,
+    which also holds a Page of Testimony and photographs of her. In 2017 Milan began laying
+    <em>pietre d'inciampo</em>, small brass stones in the pavement outside the last homes of victims,
+    and one was laid for her. Several Ezra Laniados appear as fathers in the
+    <a href="#births">birth register</a> above, which records only boys; which of them, if any, was
+    hers is not known.
+  </p>
+  <div class="clear"></div>
+
+  <h3 class="sub-title" id="mosul">Ezra Laniado of Mosul</h3>
+  <p>
+    Ezra Laniado (1929–1990) was born in Mosul, in northern Iraq, where he taught and then ran the
+    Alliance school and led the HeHalutz movement. He came to Israel in 1951, served in the Nahal, and
+    helped found Kibbutz Nahal Oz. He was head of the Tirat Carmel local council in 1959–65 and again in
+    1968–69. He wrote a history of the Jews of Mosul, published in 1981, and founded their organisation
+    and heritage centre. Nothing found so far links his family to Aleppo.
+  </p>
+
+  <h3 class="sub-title" id="ecuador">Marcel Laniado of Ecuador</h3>
+  <p>
+    Marcel Laniado de Wind (1927–1998), born in Guayaquil, founded the Banco del Pacífico, was mayor of
+    Machala and Ecuador's minister of agriculture. His father, Maurice
+    Laniado, was born in French Algeria. The name is the same, but no record links this family to Aleppo.
+  </p>
+
+  <h2 class="section-title" id="twentieth-century">In the twentieth century</h2>
+  <figure class="portrait float">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/%D7%94%D7%A8%D7%91_%D7%A8%D7%A4%D7%90%D7%9C_%D7%A9%D7%9C%D7%9E%D7%94_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg" alt="Portrait of Rabbi Refael Shlomo Laniado, an elderly man with a white beard and a turban" width="600" height="600" loading="lazy">
+    <figcaption>Rabbi Refael Shlomo Laniado of Porat Yosef, 1920. From <em>Sefer HaEir HaMizrach</em>
+      (Jerusalem, 2012), p. 33. Public domain, via
+      <a href="https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%A8%D7%A4%D7%90%D7%9C_%D7%A9%D7%9C%D7%9E%D7%94_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg">Wikimedia Commons</a></figcaption>
+  </figure>
+  <p>
+    Hebrew Wikipedia has articles on three Laniados of the Jerusalem line, built on the newspapers of the
+    time, which the National Library of Israel has put online. They add to what this site's pages say.
+    This photograph of <a href="rabbis/refael-shlomo-porat-yosef.html">Rabbi Refael Shlomo</a>, the first
+    Rosh Yeshiva of Porat Yosef, is the first portrait of him on this site.
+  </p>
+
+  <h3 class="sub-title" id="meir-attorney">Meir Laniado, the attorney</h3>
+  <p>
+    What the articles add to <a href="rabbis/meir-and-avraham.html">Meir's page</a>:
+  </p>
+  <ul>
+    <li><strong>His birth.</strong> Hebrew Wikipedia gives 14 Adar 5660 (1900); this site gives 14 Adar 5658
+      (1898). The day is the same and the year differs; which is right is not yet settled.</li>
+    <li><strong>The press.</strong> From October 1932 he edited the newspaper <em>HaHerut</em> with
+      Avraham Elmaleh.</li>
+    <li><strong>Public life.</strong> He helped found the World Sephardi Federation and the bank Kedem LeCredit, and
+      from 1942 sat on the board of the Misgav Ladach hospital. In the elections of 1949 he was the last
+      name on Yitzhak Gruenbaum's list.</li>
+    <li><strong>Jaffa.</strong> He became military governor of Jaffa in July 1948, with the rank of major,
+      and held the post for about two years.</li>
+    <li><strong>The Aleppo trust.</strong> In 1962 he and Yitzhak Ben-Zvi, then President of Israel,
+      founded the Aram Tzova Hekdesh, a trust of the Aleppo community.</li>
+    <li><strong>His death.</strong> He died on 6 Sivan 5726, 25 May 1966, and is buried at Kiryat Shaul
+      in Tel Aviv. The site does not yet give a date of death.</li>
+  </ul>
+  <figure class="plate wide-plate">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/%D7%94%D7%A8%D7%91_%D7%99%D7%A2%D7%A7%D7%91_%D7%9E%D7%90%D7%99%D7%A8_%D7%95%D7%9E%D7%90%D7%99%D7%A8_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg/960px-%D7%94%D7%A8%D7%91_%D7%99%D7%A2%D7%A7%D7%91_%D7%9E%D7%90%D7%99%D7%A8_%D7%95%D7%9E%D7%90%D7%99%D7%A8_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg" alt="Two men side by side: an elderly rabbi in a turban and robe, and Meir Laniado in a suit and hat" width="960" height="679" loading="lazy">
+    <figcaption>Meir Laniado (right) with Rabbi Yaakov Meir, Sephardi Chief Rabbi, before 1967. From Agasi,
+      <em>Sefer HaRishonim LeTzion</em>, p. 266. Public domain, via
+      <a href="https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%99%D7%A2%D7%A7%D7%91_%D7%9E%D7%90%D7%99%D7%A8_%D7%95%D7%9E%D7%90%D7%99%D7%A8_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg">Wikimedia Commons</a></figcaption>
+  </figure>
+
+  <h3 class="sub-title" id="yaakov-chayim">Yaakov Chayim Laniado, son of Chacham Dovid Zion</h3>
+  <p>
+    The <a href="diaspora.html">Diaspora page</a> says family accounts describe a long career as a
+    commander and in intelligence. Hebrew Wikipedia and the newspapers it cites give the details.
+    He was born in Jerusalem on 26 Cheshvan 5691, 17 November 1930, and died on 6 March 2019.
+  </p>
+  <ul>
+    <li><strong>1948.</strong> As a young member of the Haganah he fought at Gush Etzion. On 14 May 1948,
+      the day it fell, he left with the convoy of the wounded and was taken prisoner by Jordan, held at
+      the Hebron police station and then at the Umm al-Jimal camp.</li>
+    <li><strong>Army and police.</strong> From February 1950 he served in the 51st Battalion of the Givati
+      Brigade. He joined the police in 1952 and was one of the founders of the Border Police.</li>
+    <li><strong>Abroad.</strong> In the 1960s he served with the Mossad. In 1966 he was in Ethiopia,
+      advising the commandos of Emperor Haile Selassie, who gave him a medal.</li>
+    <li><strong>Command.</strong> He headed the police operations section from April 1969, was military
+      governor of the Rafah district from 1974 as a lieutenant colonel, and commanded the Jerusalem Civil
+      Guard from December 1977. In March 1978 he was made a <em>nitzav mishne</em>, a commander's rank.</li>
+    <li><strong>His memoir,</strong> <em>BeSherut HaAm VeHaMoledet</em> (In the service of the people and
+      the homeland), won the Moldovan prize of Ariel University.</li>
+  </ul>
+  <p class="note">A photograph of him is on
+    <a href="https://he.wikipedia.org/wiki/%D7%99%D7%A2%D7%A7%D7%91_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95">his Hebrew Wikipedia page</a>.
+    It is not copied here because its source is given only as "a book," so who holds its rights is not clear.</p>
+
   <h2 class="section-title" id="next">Where to look next</h2>
   <p>These sources exist and are open, but were not searched for this page.</p>
   <ul>
@@ -392,6 +539,13 @@ body = f"""
     <li><strong>Moshe David Gaon's <em>Oriental Jews in Eretz Israel</em></strong> (Jerusalem, 1938), whose
       second volume has 27 entries for Laniados.</li>
     <li><strong>Montefiore's census of 1839,</strong> which lists a Mazal Laniado in the Land of Israel.</li>
+    <li><strong>The Sephardi cemetery of Lomas de Zamora,</strong> near Buenos Aires, opened in 1915 for the
+      Jews of Syria. JewishGen's burial registry indexes it, and Hacham Yitzchak may be buried there.</li>
+    <li><strong>American passenger lists and the New York marriage index,</strong> for Hacham Yitzchak's
+      arrival in 1915 and Jamila's marriage to Ezra Dahab.</li>
+    <li><strong>Leah Bornstein-Makovetsky's study</strong> of the Laniados as leaders of the Aleppo community
+      in the 16th to 18th centuries, in J. Hacker and Y. Harel (eds.), <em>Lo Yasur Shevet MiYehuda</em>
+      (Jerusalem: Bialik Institute, 2011), p. 251.</li>
   </ul>
 
   <div class="source-note">
@@ -404,12 +558,20 @@ body = f"""
     Surnames. Shabbtai Tzvi: Abraham David, “Laniado, Solomon ben Abraham,” <em>Encyclopaedia
     Judaica</em>, citing G. Scholem in <em>Zion</em> 7 and <em>Kiryat Sefer</em> 33, and M. Benayahu in
     <em>Kiryat Sefer</em> 35. Damascus: “The Bravery of the Women of the Damascus Affair,” National
-    Library of Israel blog. Hospital: Laniado Hospital, “Our history.” All searched in December 2026.
+    Library of Israel blog. Hospital: Laniado Hospital, “Our history.” Baghdad: Hebrew Wikipedia,
+    “Shlomo Laniado” and “Shaul Laniado,” citing A. Ben-Yaakov, M. Benayahu, and A. Hadad (ed.),
+    <em>Bavel VaChachameha</em>. Milan: Yad Vashem, Central Database of Shoah Victims' Names, item
+    13326241, from the CDEC list of Italy's Jewish victims; CDEC, <a href="https://dati.cdec.it/lod/shoah/persecution/4275">persecution
+    record 4275</a> (CC BY 3.0); German Wikipedia, list of Stolpersteine in Milan. Mosul: Hebrew Wikipedia,
+    “Ezra Laniado.” Ecuador: English Wikipedia, “Marcel Laniado de Wind.” Meir and Yaakov Chayim: Hebrew
+    Wikipedia, “Meir Laniado” and “Yaakov Laniado,” citing the National Library of Israel's historical
+    newspapers. Text from Wikipedia is summarised here under its CC BY-SA licence; photographs are credited
+    where they appear. All searched in December 2026.
   </div>
 """
 
 page("archives.html", "From the archives — The Laniado Family",
-     "Laniados in the registers of Aleppo, Jerusalem, Beirut and Alexandria: 83 births, 28 weddings and 13 graves the family's books do not record.",
+     "Laniados in the registers of Aleppo, Jerusalem, Beirut and Alexandria, and in records from Baghdad, Milan and modern Israel, that the family's books do not include.",
      "archives", body,
      "Compiled in December 2026 from public genealogy databases and historians' work. Corrections are welcome.",
      main_class="wide")
