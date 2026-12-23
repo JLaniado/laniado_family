@@ -164,9 +164,9 @@ class Ctx:
                 return pid
 
 
-def create(ctx, q, parents=(), spouses=(), src=""):
+def create(ctx, q, parents=(), spouses=(), src="", pid=None):
     """A new person record from a submitted description. Living people are published by name only."""
-    pid = ctx.new_id(q["en"])
+    pid = pid or ctx.new_id(q["en"])
     rec = {"id": pid, "en": q["en"].strip()}
     for k in ("he", "heLatin"):
         v = (q.get(k) or "").strip()
@@ -303,6 +303,84 @@ def apply_line(ctx, p, src):
         parent = pid
 
 
+HOW = {"sibling": "brother or sister", "cousin": "cousin", "aunt-uncle": "aunt or uncle", "grandparent": "grandparent",
+       "grandchild": "grandchild", "niece-nephew": "niece or nephew", "child": "child", "parent": "parent",
+       "spouse": "husband, wife or partner", "in-law": "in-law", "other": "relative"}
+
+
+def family_loose(p):
+    """People in a family suggestion that nothing places on the tree: only a loose link ("cousin of ...")."""
+    parents_of_tree = {(l.get("parent") or {}).get("ref") for l in p.get("links") or []}
+    return [q for q in p.get("people") or []
+            if not q.get("parents") and not q.get("spouses") and q.get("ref") not in parents_of_tree]
+
+
+def loose_why(p, q):
+    r = q.get("related")
+    byref = {x.get("ref"): x for x in p.get("people") or []}
+    if r:
+        who = r.get("name") or r.get("id") or (byref.get(r.get("ref")) or {}).get("en") or "?"
+        return f"{HOW.get(r.get('how'), 'relative')} of {who}"
+    kids = [x.get("en", "?") for x in p.get("people") or [] if any(y.get("ref") == q.get("ref") for y in x.get("parents") or [])]
+    if kids:
+        return f"parent of {', '.join(kids)}, with no parents or husband or wife of their own to hang from"
+    return "not tied to anyone on the tree yet"
+
+
+def apply_family(ctx, p, src):
+    """Relatives of any kind: each new person is tied by parents and spouses to people on the tree
+    or to other new people in the same suggestion (by "ref"). See inbox-worker/src/family.js."""
+    people = p.get("people") or []
+    if not people:
+        raise ValueError("This suggestion has no people in it.")
+    loose = family_loose(p)
+    if loose:
+        names = "; ".join(f"{q.get('en', '?')} ({loose_why(p, q)})" for q in loose)
+        raise ValueError(f"Not yet placed on the tree: {names}. Edit the data: give each of them \"parents\" or \"spouses\" "
+                         '(someone on the tree as {"id": "..."}, or someone in this suggestion as {"ref": "n2"}), or remove them.')
+    refs = {}
+    for q in people:
+        if not q.get("ref") or q["ref"] in refs:
+            raise ValueError("Every person needs its own \"ref\" (n1, n2, ...).")
+        refs[q["ref"]] = ctx.new_id(q["en"])
+
+    def resolve(r):
+        if r.get("id"):
+            load(r["id"])
+            return r["id"]
+        if r.get("ref") in refs:
+            return refs[r["ref"]]
+        raise ValueError(f"`{r.get('ref')}` is not one of the people in this suggestion.")
+
+    def parent_entry(r):
+        pid = resolve(r)
+        kind = (r.get("kind") or "").strip()
+        return {"id": pid, "kind": kind} if kind and kind != "birth" else pid
+
+    for q in people:
+        parents = [parent_entry(r) for r in q.get("parents") or []]
+        if len(parents) > 2:
+            raise ValueError(f"{q['en']} has more than two parents.")
+        create(ctx, q, parents=parents, src=src, pid=refs[q["ref"]])
+        if q.get("related"):
+            r = q["related"]
+            ctx.summary.append(f"{q['en']} is {HOW.get(r.get('how'), 'a relative')} of {r.get('name') or r.get('id') or r.get('ref')}, as the sender says")
+    for q in people:
+        for r in q.get("spouses") or []:
+            link_spouse(ctx, refs[q["ref"]], resolve(r))
+            if r.get("kind") in ("partner", "former"):
+                ctx.summary.append(f"{q['en']}: {'partner' if r['kind'] == 'partner' else 'former husband or wife'}, drawn like a marriage")
+    for l in p.get("links") or []:
+        child = load(l["child"])
+        new = parent_entry(l["parent"])
+        ps = child.setdefault("parents", [])
+        if len(ps) >= 2:
+            raise ValueError(f"{child['en']} already has two parents on the tree.")
+        ps.append(new)
+        save(child, ctx.touched)
+        ctx.summary.append(f"parent added to {child['en']}")
+
+
 def apply_memory(ctx, p, issue):
     pid = p["person"]
     rec = load(pid)
@@ -350,6 +428,8 @@ def cmd_apply(issues_file=None):
                 apply_correction(ctx, p, src)
             elif p.get("type") == "line":
                 apply_line(ctx, p, src)
+            elif p.get("type") == "family":
+                apply_family(ctx, p, src)
             elif p.get("type") == "memory":
                 apply_memory(ctx, p, issue)
             elif p.get("type") == "document":
@@ -460,6 +540,39 @@ def review_notes(p):
         if rec and rec.get("link") and set(ch) & {"en", "he", "dates", "born", "died"}:
             notes.append(f"{rec['en']} has a profile page ({rec['link']}). Its text is not changed by the merge; "
                          "update the page in _build/ if the correction affects it.")
+    elif t == "family":
+        if p.get("start") and not people.get(p["start"]):
+            notes.append(f"The sender started from `{p['start']}`, which is not on the tree.")
+        byref = {q.get("ref"): q for q in p.get("people") or []}
+        for q in p.get("people") or []:
+            ps = q.get("parents") or []
+            tree_parent = next((people.get(r["id"]) for r in ps if r.get("id") and people.get(r["id"])), None)
+            new_parent = next((byref.get(r["ref"]) for r in ps if r.get("ref") in byref), None)
+            person(q, q.get("en", "?"), tree_parent if tree_parent else (dict(new_parent, id=None) if new_parent else None))
+            for r in ps:
+                if r.get("id") and r["id"] not in people:
+                    notes.append(f"{q.get('en', '?')}: parent `{r['id']}` is not on the tree.")
+                if r.get("kind") and r["kind"] != "birth":
+                    notes.append(f"{q.get('en', '?')}: {r['kind']} child of {r.get('name') or r.get('id') or (byref.get(r.get('ref')) or {}).get('en')}. "
+                                 "The tree draws this like any parent; the kind is kept in the data.")
+            for r in q.get("spouses") or []:
+                if r.get("id") and r["id"] not in people:
+                    notes.append(f"{q.get('en', '?')}: husband or wife `{r['id']}` is not on the tree.")
+            if is_living(q) and (q.get("spouses") or q.get("parents")):
+                notes.append(f"{q.get('en', '?')} is living: published by name only; dates and notes go to the private records.")
+        for q in family_loose(p):
+            r = q.get("related") or {}
+            notes.append(f"{q.get('en', '?')} is not placed yet: {loose_why(p, q)}"
+                         f"{(', ' + chr(8220) + r['text'] + chr(8221)) if r.get('text') else ''}. Place them before approving "
+                         "(give them \"parents\" or \"spouses\"), or remove them; the merge refuses otherwise.")
+        for l in p.get("links") or []:
+            child = people.get(l.get("child") or "")
+            if not child:
+                notes.append(f"New parent for `{l.get('child')}`, who is not on the tree.")
+            elif len(child.get("parents", [])) >= 2:
+                notes.append(f"{child['en']} already has two parents; the new parent can't be added.")
+            else:
+                notes.append(f"Adds a parent to {child['en']}, who is already on the tree. Check it against the sources.")
     elif t == "memory":
         text = (p.get("memory") or {}).get("text") or ""
         if CONTACT.search(text):
@@ -547,8 +660,8 @@ def cmd_set_data(number, path):
         p = json.load(open(path, encoding="utf-8"))
     except json.JSONDecodeError as e:
         raise SystemExit(f"{path} is not valid JSON: {e}")
-    if p.get("v") != 1 or p.get("type") not in ("correction", "memory", "line", "document"):
-        raise SystemExit('The data needs "v": 1 and a "type" of correction, memory, line or document.')
+    if p.get("v") != 1 or p.get("type") not in ("correction", "memory", "line", "family", "document"):
+        raise SystemExit('The data needs "v": 1 and a "type" of correction, memory, line, family or document.')
     issue = gh_get(f"/repos/{INBOX}/issues/{number}")
     body = issue.get("body") or ""
     blocks = list(BLOCK.finditer(body))

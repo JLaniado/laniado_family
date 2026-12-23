@@ -7,13 +7,17 @@
    POST /contact      a message from the footer's contact box -> an issue labelled "contact"
    GET  /config       public settings for the website (the Turnstile site key)
    POST /github-hook  GitHub tells us an issue was labelled "approved" -> start the merge
+   GET  /pending      a family suggestion, read back with its edit key, to show on the tree as preliminary
+   POST /pending/update  the sender's changes to it, until the editor approves it (see family.js)
    GET  /health       for checking the deployment
 
    Secrets (set by the deploy workflow): INBOX_TOKEN, TURNSTILE_SECRET, TURNSTILE_SITEKEY, HOOK_SECRET
    Vars (wrangler.toml): INBOX_REPO, SITE_REPO, SITE_URL, ALLOWED_ORIGINS
    =================================================================== */
 
-const TYPES = { correction: "Correction", memory: "Memory", line: "New line", document: "Document" };
+import { checkFamily, renderFamily, pendingRoute, newKey, keyMark } from "./family.js";
+
+const TYPES = { correction: "Correction", memory: "Memory", line: "New line", document: "Document", family: "Family" };
 // attachments: photos and scans sent with any suggestion, stored in the private inbox under uploads/<issue>/
 const FILE_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif",
   "image/heic": "heic", "image/heif": "heif", "image/tiff": "tif", "application/pdf": "pdf" };
@@ -40,6 +44,7 @@ export default {
       return json({ ok: true, turnstile: env.TURNSTILE_SITEKEY || "" }, 200, { ...cors, "Cache-Control": "public, max-age=300" });
     }
     if (url.pathname === "/github-hook" && request.method === "POST") return githubHook(request, env);
+    if (url.pathname === "/pending" || url.pathname === "/pending/update") return pendingRoute(request, env, url, okOrigin, cors, { json, gh, check, render });
     if (url.pathname === "/contact" && request.method === "POST") return contact(request, env, okOrigin, cors);
     if (url.pathname === "/upload" && request.method === "POST") return upload(request, env, url, okOrigin, cors);
     if (url.pathname === "/finish" && request.method === "POST") return finish(env, url, okOrigin, cors);
@@ -70,15 +75,25 @@ export default {
       return json({ ok: false, error: "Please attach the photo or document." }, 400, cors);
     }
 
-    const issue = render(body.payload, env, request);
-    if (files.length) issue.body = `**Attachments** (${files.length}): on their way to \`uploads/\` in this inbox.${SEP}${issue.body}`;
+    // a family suggestion gets an edit key: the sender's browser uses it to show the suggestion on the
+    // tree as preliminary, and to change it until the editor approves it
+    const key = body.payload.type === "family" ? newKey() : "";
+    const attached = (b) => (files.length ? `**Attachments** (${files.length}): on their way to \`uploads/\` in this inbox.${SEP}${b}` : b);
+    const issue = render(body.payload, env, { key });
+    issue.body = attached(issue.body);
     const res = await gh(env, `/repos/${env.INBOX_REPO}/issues`, { method: "POST", body: JSON.stringify(issue) });
     if (!res.ok) {
       console.log("GitHub refused the issue", res.status, await res.text());
       return json({ ok: false, error: "The inbox could not take this right now. Please try again later." }, 502, cors);
     }
     const created = await res.json();
-    if (!files.length) return json({ ok: true, ref: created.number }, 200, cors);
+    const extra = key ? { key } : {};
+    if (key) {
+      // now that it has a number, add the editor's link to the preliminary view
+      const linked = render(body.payload, env, { key, ref: created.number });
+      await gh(env, `/repos/${env.INBOX_REPO}/issues/${created.number}`, { method: "PATCH", body: JSON.stringify({ body: attached(linked.body) }) });
+    }
+    if (!files.length) return json({ ok: true, ref: created.number, ...extra }, 200, cors);
     // The files follow one by one, each on its own request (see upload below), so that no request
     // makes the Worker handle more than one file: Cloudflare's free plan gives a request 10 ms of work.
     const exp = Date.now() + UPLOAD_TIME;
@@ -88,7 +103,7 @@ export default {
       uploads.push({ name: f.name, url: "/upload?" + await signQuery(env, "upload", { ref: created.number, i: i + 1, base: f.base, ext: f.ext, size: f.size, exp }) });
     }
     const done = "/finish?" + await signQuery(env, "finish", { ref: created.number, count: files.length, exp });
-    return json({ ok: true, ref: created.number, uploads, finish: done }, 200, cors);
+    return json({ ok: true, ref: created.number, uploads, finish: done, ...extra }, 200, cors);
   },
 };
 
@@ -181,6 +196,10 @@ function check(p) {
     if (!isStr(d.text, 8000) || d.text.trim().length < 10) return "Please say what the photo or document is (a sentence or more).";
     if (!optStr(d.title, 200) || !optStr(d.date, 80) || !optStr(d.place, 160)) return "Some answers are too long.";
   }
+  if (p.type === "family") {
+    const e = checkFamily(p);
+    if (e) return e;
+  }
   if (p.type === "line") {
     const l = p.line || {};
     if (!optStr(l.anchor, 90) || (l.anchor && !ID.test(l.anchor))) return "The ancestor is not readable.";
@@ -212,7 +231,7 @@ function personLine(p) {
   return bits.join(" · ");
 }
 
-function render(p, env) {
+function render(p, env, opts = {}) {
   const site = env.SITE_URL || "";
   const who = (id, name) => `[${one(name || id)}](${site}/family-tree.html#${id}) (\`${id}\`)`;
   const L = [];
@@ -250,6 +269,11 @@ function render(p, env) {
     L.push("", ...clean(d.text).split("\n").map((s) => "> " + s), "");
     L.push(d.publish ? "_The sender agrees it may be shown on the site._" : "_For the editors' reference only: not to be shown on the site._", "");
     L.push("_Documents are added to the site by hand: approving this issue does not change the tree._", "");
+  } else if (p.type === "family") {
+    const fam = renderFamily(p, env, opts.key, opts.ref);
+    title = fam.title;
+    labels.splice(0, labels.length, ...fam.labels);
+    L.push(...fam.lines);
   } else {
     const l = p.line;
     const n = l.people.length;
@@ -268,6 +292,7 @@ function render(p, env) {
     "**To ask for more:** add `needs-info` and reply by email. **To decline:** add `rejected` and close.", "");
   const data = JSON.stringify(p, null, 2).replace(/`{3,}/g, "``");
   L.push("<details><summary>Data for the merge</summary>", "", "````json", data, "````", "", "</details>");
+  if (opts.key) L.push("", keyMark(opts.key));
   return { title: title.slice(0, 200), body: L.join("\n"), labels };
 }
 

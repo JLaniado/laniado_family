@@ -481,116 +481,9 @@
     if (b) { files.splice(+b.dataset.fileX, 1); drawFiles(); }
   });
 
-  /* ------------------------------------------------------------ line */
-  const L = { anchor: null, gens: [] };
+  /* ------------------------------------------------------------ family (family-builder.js) */
   const lPanel = panels.line;
-  const gensEl = $(".ct-gens", lPanel);
-  function chooseAnchor(p) {
-    L.anchor = p;
-    form.elements["l-unknown"].checked = false;
-    $(".ct-unknown", lPanel).hidden = true;
-    const pk = $(".ct-pick", lPanel);
-    pk.hidden = true;
-    let c = $(".ct-anchor", lPanel);
-    if (!c) { c = document.createElement("div"); c.className = "ct-anchor"; pk.after(c); }
-    c.hidden = false;
-    const kin = (kidsOf.get(p.id) || []).map((id) => byId.get(id));
-    c.innerHTML = card(p, true) + (kin.length ? `<div class="ct-kin"><p>Already on the tree as children of ${esc(label(p))}.
-      If your line goes through one of them, start from them instead, so no one is entered twice.</p>
-      <div class="ct-add">${kin.map((k) => `<button type="button" data-anchor="${esc(k.id)}">${esc(label(k))}${k.dates ? ` · ${esc(k.dates)}` : ""}</button>`).join("")}</div></div>` : "");
-    showLine();
-  }
-  function showLine() {
-    $(".ct-line", lPanel).hidden = false;
-    if (!gensEl.children.length) addGen();
-    drawChain();
-  }
-  function addGen() {
-    const i = gensEl.children.length;
-    if (i >= 40) return;
-    const li = document.createElement("li");
-    li.className = "ct-gen";
-    li.innerHTML = `<div class="ct-gen-h"><span class="ct-gen-n">${i + 1}</span><span class="ct-gen-t"></span>
-        <button type="button" class="ct-gen-x" aria-label="Remove this generation">remove</button></div>
-      <div class="ct-grid">
-        <label class="ct-field"><span class="ct-l">Name</span><input data-n="en" maxlength="160"></label>
-        <label class="ct-field"><span class="ct-l">Hebrew name</span>${heInput('data-n="he"')}<span class="ct-hint">Optional. In Hebrew letters, or as it sounds in English letters (Haim). The א button types Hebrew.</span></label>
-        <fieldset class="ct-life"><legend class="ct-l">Born</legend><input data-n="born.year" placeholder="Year" maxlength="40" aria-label="Born: year"><input data-n="born.place" placeholder="Place" maxlength="160" aria-label="Born: place"></fieldset>
-        <fieldset class="ct-life"><legend class="ct-l">Died</legend><input data-n="died.year" placeholder="Year" maxlength="40" aria-label="Died: year"><input data-n="died.place" placeholder="Place" maxlength="160" aria-label="Died: place"></fieldset>
-        <label class="ct-field"><span class="ct-l">Married to</span><input data-n="spouse.en" maxlength="160"><span class="ct-hint">Optional</span></label>
-        <label class="ct-field"><span class="ct-l">A note</span><input data-n="note" maxlength="2000"><span class="ct-hint">Optional. Where they lived, their work.</span></label>
-      </div>
-      <label class="ct-check"><input type="checkbox" data-n="living"><span>Alive today (shown on the site by name only)</span></label>`;
-    gensEl.append(li);
-    renumber();
-    return li;
-  }
-  function renumber() {
-    const lis = [...gensEl.children];
-    lis.forEach((li, i) => {
-      $(".ct-gen-n", li).textContent = i + 1;
-      const prev = i === 0 ? (L.anchor ? label(L.anchor) : "your ancestor") : ($('[data-n="en"]', lis[i - 1]).value.trim() || "the generation above");
-      $(".ct-gen-t", li).textContent = `A child of ${prev}`;
-      $(".ct-gen-x", li).hidden = lis.length === 1;
-    });
-    $(".ct-addgen", lPanel).hidden = lis.length >= 40;
-  }
-  function drawChain() {
-    const before = L.anchor ? lineage(L.anchor.id).slice(-3) : [];
-    const rows = before.map((p, i) => `<li class="b-${p.b} on${i === before.length - 1 ? " anchor" : ""}">${esc(label(p))}<small>${esc(genText(p))}</small></li>`);
-    if (!L.anchor) rows.push(`<li class="on anchor">${esc((form.elements["l-anchor-text"].value || "Your ancestor").slice(0, 60))}<small>to be found by the editor</small></li>`);
-    const base = L.anchor ? L.anchor.g : null;
-    [...gensEl.children].forEach((li, i) => {
-      const q = readPerson(li);
-      const g = base != null ? `Generation ${base + i + 1}` : "";
-      const sp = q.spouse && q.spouse.en ? ` · married ${q.spouse.en}` : "";
-      rows.push(`<li class="new${q.en ? "" : " blank"}">${esc(q.en || "…")}<small>${esc([g, q.living ? "living" : life(q.born) && "b. " + life(q.born)].filter(Boolean).join(" · ") + sp)}</small></li>`);
-    });
-    $(".ct-chain", lPanel).innerHTML = rows.join("");
-  }
-  gensEl.addEventListener("input", () => { renumber(); drawChain(); });
-  gensEl.addEventListener("change", drawChain);
-  gensEl.addEventListener("click", (e) => {
-    const x = e.target.closest(".ct-gen-x");
-    if (!x) return;
-    x.closest(".ct-gen").remove();
-    renumber();
-    drawChain();
-  });
-  $(".ct-addgen", lPanel).addEventListener("click", () => {
-    const li = addGen();
-    drawChain();
-    if (li) $('[data-n="en"]', li).focus();
-  });
-  form.elements["l-unknown"].addEventListener("change", (e) => {
-    const on = e.target.checked;
-    $(".ct-unknown", lPanel).hidden = !on;
-    if (on) {
-      L.anchor = null;
-      const c = $(".ct-anchor", lPanel);
-      if (c) c.hidden = true;
-      $(".ct-pick", lPanel).hidden = true;
-      showLine();
-      form.elements["l-anchor-text"].focus();
-    } else if (!L.anchor) {
-      $(".ct-pick", lPanel).hidden = false;
-      $(".ct-line", lPanel).hidden = true;
-    }
-    renumber();
-  });
-  form.elements["l-anchor-text"].addEventListener("input", drawChain);
-  lPanel.addEventListener("click", (e) => {
-    const a = e.target.closest("[data-anchor]");
-    if (a) { chooseAnchor(byId.get(a.dataset.anchor)); renumber(); drawChain(); return; }
-    if (!e.target.closest(".ct-anchor [data-change]")) return;
-    L.anchor = null;
-    $(".ct-anchor", lPanel).hidden = true;
-    $(".ct-pick", lPanel).hidden = false;
-    $("input", $(".ct-pick", lPanel)).focus();
-    renumber();
-    drawChain();
-  });
-  picker($(".ct-pick", lPanel), { placeholder: "Search for your ancestor's name", onPick: (p) => { chooseAnchor(p); renumber(); } });
+  const FB = window.LaniadoFamilyBuilder({ panel: lPanel, form, byId, kidsOf, esc, label, picker, heInput, readPerson, store, card });
 
   /* ------------------------------------------------------------ sending */
   const errEl = $(".ct-err");
@@ -630,15 +523,8 @@
       if (text.length < 10) return fail("Please write the memory or comment (a sentence or more).", form.elements["m-text"]);
       p = { v: 1, type: "memory", person: M.p.id, personName: label(M.p), memory: { text, showName: form.elements["m-show"].checked } };
     } else if (kind === "line") {
-      const anchorText = v("l-anchor-text");
-      if (!L.anchor && !anchorText) {
-        return fail("Please choose the ancestor your line comes from, or tell the editor about them.",
-          form.elements["l-unknown"].checked ? form.elements["l-anchor-text"] : $(".ct-pick input", lPanel));
-      }
-      const people = [...gensEl.children].map(readPerson);
-      const blank = people.findIndex((q) => !q.en);
-      if (blank >= 0) return fail(`Please give a name for generation ${blank + 1}, or remove it.`, $('[data-n="en"]', gensEl.children[blank]));
-      p = { v: 1, type: "line", line: { anchor: L.anchor ? L.anchor.id : "", anchorName: L.anchor ? label(L.anchor) : "", anchorText, people }, note: v("l-note") };
+      p = FB.payload(fail);
+      if (!p) return null;
     } else if (kind === "document") {
       const text = v("d-text");
       if (!files.length) return fail("Please add the photo or document.", fileInput);
@@ -695,6 +581,18 @@
     btn.disabled = true;
     btn.firstChild.textContent = "Sending… ";
     try {
+      const ed = kind === "line" && FB.editing();
+      if (ed) {
+        const u = await fetch(`${INBOX}/pending/update?ref=${encodeURIComponent(ed.ref)}&key=${encodeURIComponent(ed.key)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ payload: p, partial: ed.partial, website: form.elements.website.value }),
+        });
+        const o = await u.json().catch(() => ({}));
+        if (!u.ok || !o.ok) throw new Error(o.error || "The inbox could not take the change right now. Please try again in a little while.");
+        FB.remember(ed.ref, ed.key, p);
+        done(p, ed.ref, [], ed.key, true);
+        return;
+      }
       const sent = files.slice();
       const r = await fetch(INBOX + "/submit", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -715,7 +613,8 @@
         } catch { missed.push(sent[i].name); }
       }
       if (out.finish) await fetch(INBOX + out.finish, { method: "POST" }).catch(() => {});
-      done(p, out.ref, missed);
+      if (out.key) FB.remember(out.ref, out.key, p);
+      done(p, out.ref, missed, out.key);
       files.length = 0;
       drawFiles();
     } catch (err) {
@@ -724,11 +623,12 @@
     } finally {
       sending = false;
       btn.disabled = false;
-      btn.firstChild.textContent = "Send to the editor ";
+      btn.firstChild.textContent = kind === "line" && FB.editing() ? "Send the changes " : "Send to the editor ";
     }
   });
 
-  function done(p, ref, missed = []) {
+  function done(p, ref, missed = [], key = "", changed = false) {
+    if (p.type === "family") return doneFamily(p, ref, missed, key, changed);
     const what = p.type === "correction" ? `your correction to ${p.personName}`
       : p.type === "memory" ? `your memory of ${p.personName}`
       : p.type === "document" ? `your ${files.length === 1 ? "file" : "files"}${p.personName ? ` about ${p.personName}` : ""}`
@@ -752,16 +652,80 @@
     $("[data-again]", box).onclick = () => location.assign(location.pathname + "#" + (p.type === "correction" ? "correct" : p.type));
   }
 
+  // a family suggestion shows on the tree as preliminary, and can be changed until the editor approves it
+  function doneFamily(p, ref, missed, key, changed) {
+    const n = p.people.length;
+    const link = new URL(`family-tree.html?pending=${encodeURIComponent(ref)}&key=${encodeURIComponent(key)}#pending`, location.href).href;
+    const box = $(".ct-done");
+    box.innerHTML = `<p class="ct-seal big" lang="he" aria-hidden="true">תודה</p>
+      <h2>${changed ? `Thank you. The editor has your changes to suggestion number ${esc(ref)}.`
+        : `Thank you. The editor has your ${n === 1 ? "relative" : `${n} relatives`}.`}</h2>
+      <p>${changed ? "" : `It is suggestion number ${esc(ref)}. `}It already shows on the tree on this device, with dashed outlines
+      and marked <em>preliminary</em>, so you can see where everyone hangs. It joins the family's record once the editor has
+      checked it, and until then you can change it. If something needs asking, the editor will write to you at
+      <strong>${esc(p.from.email)}</strong>.</p>
+      <p class="ct-hint">To see it or change it from another phone or computer, keep this link. Anyone with it can see the
+      suggestion, so share it only with family: <a class="fb-link" href="${esc(link)}">${esc(link)}</a></p>
+      ${missed.length ? `<p class="ct-missed" role="alert"><strong>${missed.length === 1 ? "One file" : `${missed.length} files`} did not come through:</strong>
+      ${esc(missed.join(", "))}. Please send ${missed.length === 1 ? "it" : "them"} again with “Share a photo or document”, and mention suggestion number ${esc(ref)}.</p>` : ""}
+      <div class="ct-row"><a class="btn" href="family-tree.html#pending">See it on the tree <span class="arr">→</span></a>
+      <a class="btn ghost" href="contribute.html?edit=${esc(ref)}#line">Change it</a>
+      <button type="button" class="btn ghost" data-again>Send something else</button></div>`;
+    form.hidden = true;
+    $(".ct-doors").hidden = true;
+    box.hidden = false;
+    box.focus();
+    box.scrollIntoView({ block: "center" });
+    $("[data-again]", box).onclick = () => location.assign(location.pathname + "#line");
+  }
+
   /* ------------------------------------------------------------ start */
   ["name", "email", "relation"].forEach((k) => { const el = form.elements["f-" + k]; if (el && !el.value) el.value = store.get(k); });
   const q = new URLSearchParams(location.search);
   const start = (location.hash || "").slice(1);
   const who = byId.get(q.get("person") || "");
   const anc = byId.get(q.get("anchor") || "");
-  if (start === "line" || anc) { open("line"); if (anc) { chooseAnchor(anc); renumber(); } }
+  if (start === "line" || anc || q.get("edit")) {
+    open("line");
+    const editing = q.get("edit") ? FB.begin({ edit: { ref: q.get("edit"), key: q.get("key") || "" } }) : FB.begin({ anchor: anc, resume: q.has("resume") });
+    if (editing) editFamily(editing);
+  }
   else if (start === "memory") { open("memory"); if (who) chooseMemory(who); }
   else if (start === "document") { open("document"); if (who) chooseDocument(who); }
   else if (start === "correct" || who) { open("correct"); if (who) chooseCorrect(who, true); }
   window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (panels[k]) open(k); });
   setupInbox();
+
+  // changing a family suggestion already sent: the form shows it, and sends the changes
+  async function editFamily(ed) {
+    const bar = document.createElement("div");
+    bar.className = "fb-editing";
+    bar.innerHTML = `<p><strong>You're changing suggestion number ${esc(ed.ref)}.</strong> Change, add or remove relatives below,
+      then send the changes. The editor sees what changed.</p><a href="contribute.html#line">Start a new suggestion instead</a>`;
+    lPanel.prepend(bar);
+    $(".ct-send .btn").firstChild.textContent = "Send the changes ";
+    $$(".ct-door").forEach((d) => { if (d.dataset.door !== "line") d.hidden = true; });
+    if (!ed.partial) return;
+    if (!INBOX || !ed.key) {
+      bar.insertAdjacentHTML("beforeend", `<p class="ct-err">This suggestion was sent from another device. Open it with the link you were given when you sent it.</p>`);
+      return;
+    }
+    // opened from a link on another device: read it back from the inbox (living people's details aren't sent back)
+    try {
+      const r = await fetch(`${INBOX}/pending?ref=${encodeURIComponent(ed.ref)}&key=${encodeURIComponent(ed.key)}`);
+      const o = await r.json();
+      if (!r.ok || !o.ok) throw new Error(o.error || "");
+      if (o.state !== "waiting" && o.state !== "needs-info") {
+        bar.innerHTML = `<p><strong>Suggestion number ${esc(ed.ref)} has ${o.state === "approved" ? "been approved by the editor" : "been closed"},
+          so it can't be changed here.</strong> Send a new suggestion for anything else.</p><a href="contribute.html#line">Start a new suggestion</a>`;
+        $(".ct-send .btn").disabled = true;
+        return;
+      }
+      FB.begin({ edit: { ref: ed.ref, key: ed.key, payload: o.suggestion } });
+      bar.insertAdjacentHTML("beforeend", `<p class="ct-hint">Dates and notes of living relatives aren't shown here, to keep them
+        private. Leave them empty to keep what you sent, or write them again to change them.</p>`);
+    } catch (err) {
+      bar.insertAdjacentHTML("beforeend", `<p class="ct-err">${esc(err.message || "Could not open the suggestion. Check the link and try again.")}</p>`);
+    }
+  }
 })();

@@ -221,7 +221,7 @@ codex = f"""
       <p>The family's descendants live today in Israel, the Americas and elsewhere. If your line comes down from someone
       here, or the tree has a name or a date wrong, send it to the family's editor.</p>
     </div>
-    <div class="ct-row"><a class="btn" href="contribute.html#line">Add your line <span class="arr">→</span></a>
+    <div class="ct-row"><a class="btn" href="contribute.html#line">Add your family <span class="arr">→</span></a>
     <a class="btn ghost" href="contribute.html#correct">Suggest a correction</a></div>
   </div>
   <div style="margin-top:72px">{FLEURON}</div>

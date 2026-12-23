@@ -10,7 +10,7 @@ Nothing a visitor sends is published until an editor approves it.
 ```
 visitor fills in contribute.html
   └─► Cloudflare Worker (inbox-worker/) checks it and files an issue in the PRIVATE repo
-      JLaniado/laniado_family-inbox, labelled `suggestion` + `correction` | `memory` | `new-line`
+      JLaniado/laniado_family-inbox, labelled `suggestion` + `correction` | `memory` | `family` | `new-line`
         └─► an editor reviews it, edits its data if needed, and adds the label `approved`
               └─► webhook → Worker → "Merge approved suggestions" workflow (in this repo):
                     _build/inbox_merge.py apply   applies the data to data/people/, on a copy,
@@ -209,6 +209,28 @@ cloud agent sessions where other `gh` commands may be unavailable.
 - [ ] Length: trim with care if very long, keeping the sender's words. Long stories may deserve
       their own page (ask the editor).
 
+### Family (`family`)
+
+Sent from "Add your family" on the site: relatives of any kind around someone already on the tree (children,
+brothers and sisters, husbands, wives and partners, parents, grandparents, aunts, uncles, cousins), by birth,
+adoption or marriage. Older suggestions of this kind arrived as `new-line` (below).
+
+- [ ] **Look at it in place.** The issue has a link, *See it on the tree*, that opens the live tree with the
+      suggestion drawn as preliminary (dashed cards), exactly as the sender sees it. Only people with the link see it.
+- [ ] **Where it starts.** `start` is the person the sender began from. Each new person hangs from `parents` or
+      `spouses`, which name someone on the tree (`{"id": ...}`) or someone else in the suggestion (`{"ref": "n2"}`).
+- [ ] **Loose links.** A relative with only `related` (for example a cousin whose aunt or uncle the sender didn't know)
+      can't be placed by the merge. Find where they belong and give them `parents` or `spouses`, or remove them.
+      `preview` lists them, and the merge refuses the suggestion until they are placed.
+- [ ] **New parents for people on the tree** are in `links`. Check them against the sources, above all for the
+      book's generations: they change someone already published.
+- [ ] **Kinds.** A parent can be `adopted`, `step` or `foster`, and a spouse `partner` or `former`. The tree draws them
+      like any parent or marriage; the kind is kept in the person's file.
+- [ ] **Duplicates and living people:** as for a new line, below.
+- [ ] **Changes by the sender.** Until you add `approved`, the sender can change the suggestion from the site.
+      Each change rewrites the summary and data, and adds a comment with the version before. Once it is approved,
+      the site no longer lets them change it.
+
 ### New line (`new-line`)
 
 - [ ] **Anchor:** the right ancestor? Their id is in `"anchor"`. If the sender could not find them,
@@ -264,6 +286,23 @@ Fields that can change: `en`, `he` (either script, filed as above), `heLatin`, `
   "memory": { "text": "…", "showName": true } }
 ```
 
+**Family:**
+
+```json
+{ "v": 1, "type": "family", "start": "enrique-laniado-seade-1-1", "startName": "Enrique Laniado Seade",
+  "people": [
+    { "ref": "n1", "en": "…", "parents": [ { "id": "enrique-laniado-seade-1-1" }, { "id": "linda-cohen-1-2" } ], "living": true },
+    { "ref": "n2", "en": "…", "spouses": [ { "ref": "n1", "kind": "partner" } ] },
+    { "ref": "n3", "en": "…", "parents": [ { "ref": "n1" }, { "ref": "n2", "kind": "step" } ] },
+    { "ref": "n4", "en": "…", "related": { "id": "y3-1", "how": "cousin", "text": "through his mother" } } ],
+  "links": [ { "child": "y3-1", "parent": { "ref": "n5" }, "kind": "adopted" } ] }
+```
+
+Each person has the fields of a person above, a `ref`, and at most two `parents`. `links` gives someone already
+on the tree a new parent from the suggestion. `related` (`sibling`, `cousin`, `aunt-uncle`, `grandparent`,
+`grandchild`, `niece-nephew`, `in-law`, `other`) is only a description for you: replace it with `parents` or
+`spouses` before approving. With no `start`, `startText` is the sender's description of where the family joins.
+
 **Line:**
 
 ```json
@@ -298,6 +337,11 @@ line, one field under `changes`), and say so in your comment.
 **Anchor unknown.** Search the tree for the description in `anchorText`. If you find the person, set
 `"anchor"`. If not, `needs-info`: ask the sender for the names of that ancestor's parents and where
 they lived, and look again.
+
+**Place a relative with a loose link.** In a family suggestion, find the person they are related through
+(the cousin's parent, the uncle's parent) on the tree or in the suggestion, and replace `"related"` with
+`"parents": [{"id": "..."}]`. If that person isn't on the tree either, add them to `people` with their own `ref`
+and parents. If you can't place them, delete them from `people` and tell the sender.
 
 **Things the form can't carry.** Some facts need the data files themselves: a title in the
 book's style, which `branch` ink a line uses, an uncertain parent
