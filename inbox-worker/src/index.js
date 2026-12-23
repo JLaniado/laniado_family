@@ -15,9 +15,7 @@
    Vars (wrangler.toml): INBOX_REPO, SITE_REPO, SITE_URL, ALLOWED_ORIGINS
    =================================================================== */
 
-import { checkFamily, renderFamily, pendingRoute, newKey, keyMark } from "./family.js";
-
-const TYPES = { correction: "Correction", memory: "Memory", line: "New line", document: "Document", family: "Family" };
+const TYPES = { correction: "Correction", memory: "Memory", line: "New line", document: "Document" };
 // attachments: photos and scans sent with any suggestion, stored in the private inbox under uploads/<issue>/
 const FILE_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif",
   "image/heic": "heic", "image/heif": "heif", "image/tiff": "tif", "application/pdf": "pdf" };
@@ -44,10 +42,10 @@ export default {
       return json({ ok: true, turnstile: env.TURNSTILE_SITEKEY || "" }, 200, { ...cors, "Cache-Control": "public, max-age=300" });
     }
     if (url.pathname === "/github-hook" && request.method === "POST") return githubHook(request, env);
-    if (url.pathname === "/pending" || url.pathname === "/pending/update") return pendingRoute(request, env, url, okOrigin, cors, { json, gh, check, render });
     if (url.pathname === "/contact" && request.method === "POST") return contact(request, env, okOrigin, cors);
     if (url.pathname === "/upload" && request.method === "POST") return upload(request, env, url, okOrigin, cors);
     if (url.pathname === "/finish" && request.method === "POST") return finish(env, url, okOrigin, cors);
+    if (url.pathname === "/pending" || url.pathname === "/pending/update") return pendingRoute(request, env, url, okOrigin, cors, { json, gh, check, render });
     if (url.pathname !== "/submit" || request.method !== "POST") return json({ ok: false, error: "Not found" }, 404, cors);
     if (!okOrigin) return json({ ok: false, error: "This inbox only accepts suggestions from the family website." }, 403, cors);
 
@@ -295,6 +293,11 @@ function render(p, env, opts = {}) {
   if (opts.key) L.push("", keyMark(opts.key));
   return { title: title.slice(0, 200), body: L.join("\n"), labels };
 }
+
+/* ------------------------------------------------------- family suggestions (family.js) */
+
+import { checkFamily, renderFamily, pendingRoute, newKey, keyMark } from "./family.js";
+TYPES.family = "Family";
 
 /* ------------------------------------------------------- approval hook */
 

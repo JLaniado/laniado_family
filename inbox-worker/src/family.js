@@ -258,5 +258,5 @@ export async function pendingRoute(request, env, url, okOrigin, cors, h) {
   const was = JSON.stringify(old, null, 2).replace(/`{3,}/g, "``");
   await gh(env, `/repos/${env.INBOX_REPO}/issues/${ref}/comments`, { method: "POST", body: JSON.stringify({
     body: `The sender changed this suggestion on the site. The summary and data above are the new version.\n\n<details><summary>The version before</summary>\n\n\`\`\`\`json\n${was}\n\`\`\`\`\n\n</details>` }) });
-  return json({ ok: true, ref: +ref, state }, 200, cors);
+  return json({ ok: true, ref: +ref, key, changed: true, state }, 200, cors);
 }

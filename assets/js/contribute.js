@@ -581,22 +581,12 @@
     btn.disabled = true;
     btn.firstChild.textContent = "Sending… ";
     try {
-      const ed = kind === "line" && FB.editing();
-      if (ed) {
-        const u = await fetch(`${INBOX}/pending/update?ref=${encodeURIComponent(ed.ref)}&key=${encodeURIComponent(ed.key)}`, {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ payload: p, partial: ed.partial, website: form.elements.website.value }),
-        });
-        const o = await u.json().catch(() => ({}));
-        if (!u.ok || !o.ok) throw new Error(o.error || "The inbox could not take the change right now. Please try again in a little while.");
-        FB.remember(ed.ref, ed.key, p);
-        done(p, ed.ref, [], ed.key, true);
-        return;
-      }
       const sent = files.slice();
-      const r = await fetch(INBOX + "/submit", {
+      // a change to a family suggestion already sent goes to the same suggestion, with its edit key
+      const ed = kind === "line" && FB.editing();
+      const r = await fetch(ed ? `${INBOX}/pending/update?ref=${encodeURIComponent(ed.ref)}&key=${encodeURIComponent(ed.key)}` : INBOX + "/submit", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ payload: p, files: sent.map(({ name, type, size }) => ({ name, type, size })),
+        body: JSON.stringify({ payload: p, partial: ed ? ed.partial : undefined, files: sent.map(({ name, type, size }) => ({ name, type, size })),
           turnstile: tsToken, website: form.elements.website.value, elapsed: Date.now() - t0 }),
       });
       const out = await r.json().catch(() => ({}));
@@ -613,8 +603,8 @@
         } catch { missed.push(sent[i].name); }
       }
       if (out.finish) await fetch(INBOX + out.finish, { method: "POST" }).catch(() => {});
-      if (out.key) FB.remember(out.ref, out.key, p);
-      done(p, out.ref, missed, out.key);
+      if (out.key) { FB.remember(out.ref, out.key, p); doneFamily(p, out.ref, missed, out.key, !!out.changed); }
+      else done(p, out.ref, missed);
       files.length = 0;
       drawFiles();
     } catch (err) {
@@ -627,8 +617,7 @@
     }
   });
 
-  function done(p, ref, missed = [], key = "", changed = false) {
-    if (p.type === "family") return doneFamily(p, ref, missed, key, changed);
+  function done(p, ref, missed = []) {
     const what = p.type === "correction" ? `your correction to ${p.personName}`
       : p.type === "memory" ? `your memory of ${p.personName}`
       : p.type === "document" ? `your ${files.length === 1 ? "file" : "files"}${p.personName ? ` about ${p.personName}` : ""}`
@@ -651,6 +640,23 @@
     box.scrollIntoView({ block: "center" });
     $("[data-again]", box).onclick = () => location.assign(location.pathname + "#" + (p.type === "correction" ? "correct" : p.type));
   }
+
+  /* ------------------------------------------------------------ start */
+  ["name", "email", "relation"].forEach((k) => { const el = form.elements["f-" + k]; if (el && !el.value) el.value = store.get(k); });
+  const q = new URLSearchParams(location.search);
+  const start = (location.hash || "").slice(1);
+  const who = byId.get(q.get("person") || "");
+  const anc = byId.get(q.get("anchor") || "");
+  if (start === "line" || anc || q.get("edit")) {
+    open("line");
+    const editing = q.get("edit") ? FB.begin({ edit: { ref: q.get("edit"), key: q.get("key") || "" } }) : FB.begin({ anchor: anc, resume: q.has("resume") });
+    if (editing) editFamily(editing);
+  }
+  else if (start === "memory") { open("memory"); if (who) chooseMemory(who); }
+  else if (start === "document") { open("document"); if (who) chooseDocument(who); }
+  else if (start === "correct" || who) { open("correct"); if (who) chooseCorrect(who, true); }
+  window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (panels[k]) open(k); });
+  setupInbox();
 
   // a family suggestion shows on the tree as preliminary, and can be changed until the editor approves it
   function doneFamily(p, ref, missed, key, changed) {
@@ -679,23 +685,6 @@
     $("[data-again]", box).onclick = () => location.assign(location.pathname + "#line");
   }
 
-  /* ------------------------------------------------------------ start */
-  ["name", "email", "relation"].forEach((k) => { const el = form.elements["f-" + k]; if (el && !el.value) el.value = store.get(k); });
-  const q = new URLSearchParams(location.search);
-  const start = (location.hash || "").slice(1);
-  const who = byId.get(q.get("person") || "");
-  const anc = byId.get(q.get("anchor") || "");
-  if (start === "line" || anc || q.get("edit")) {
-    open("line");
-    const editing = q.get("edit") ? FB.begin({ edit: { ref: q.get("edit"), key: q.get("key") || "" } }) : FB.begin({ anchor: anc, resume: q.has("resume") });
-    if (editing) editFamily(editing);
-  }
-  else if (start === "memory") { open("memory"); if (who) chooseMemory(who); }
-  else if (start === "document") { open("document"); if (who) chooseDocument(who); }
-  else if (start === "correct" || who) { open("correct"); if (who) chooseCorrect(who, true); }
-  window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (panels[k]) open(k); });
-  setupInbox();
-
   // changing a family suggestion already sent: the form shows it, and sends the changes
   async function editFamily(ed) {
     const bar = document.createElement("div");
@@ -705,6 +694,7 @@
     lPanel.prepend(bar);
     $(".ct-send .btn").firstChild.textContent = "Send the changes ";
     $$(".ct-door").forEach((d) => { if (d.dataset.door !== "line") d.hidden = true; });
+    $(".ct-files").hidden = true;   // files go with a new suggestion, not with a change
     if (!ed.partial) return;
     if (!INBOX || !ed.key) {
       bar.insertAdjacentHTML("beforeend", `<p class="ct-err">This suggestion was sent from another device. Open it with the link you were given when you sent it.</p>`);
