@@ -462,7 +462,7 @@ body = f"""
 
   <h2 class="section-title" id="twentieth-century">In the twentieth century</h2>
   <figure class="portrait float">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/%D7%94%D7%A8%D7%91_%D7%A8%D7%A4%D7%90%D7%9C_%D7%A9%D7%9C%D7%9E%D7%94_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg" alt="Portrait of Rabbi Refael Shlomo Laniado, an elderly man with a white beard and a turban" width="600" height="600" loading="lazy">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c7/%D7%94%D7%A8%D7%91_%D7%A8%D7%A4%D7%90%D7%9C_%D7%A9%D7%9C%D7%9E%D7%94_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg" alt="Rabbi Refael Shlomo Laniado, bearded, in a dark cap and robe, reading from a small book" width="600" height="600" loading="lazy">
     <figcaption>Rabbi Refael Shlomo Laniado of Porat Yosef, 1920. From <em>Sefer HaEir HaMizrach</em>
       (Jerusalem, 2012), p. 33. Public domain, via
       <a href="https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%A8%D7%A4%D7%90%D7%9C_%D7%A9%D7%9C%D7%9E%D7%94_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg">Wikimedia Commons</a></figcaption>
@@ -494,8 +494,8 @@ body = f"""
       in Tel Aviv. The site does not yet give a date of death.</li>
   </ul>
   <figure class="plate wide-plate">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/%D7%94%D7%A8%D7%91_%D7%99%D7%A2%D7%A7%D7%91_%D7%9E%D7%90%D7%99%D7%A8_%D7%95%D7%9E%D7%90%D7%99%D7%A8_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg/960px-%D7%94%D7%A8%D7%91_%D7%99%D7%A2%D7%A7%D7%91_%D7%9E%D7%90%D7%99%D7%A8_%D7%95%D7%9E%D7%90%D7%99%D7%A8_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg" alt="Two men side by side: an elderly rabbi in a turban and robe, and Meir Laniado in a suit and hat" width="960" height="679" loading="lazy">
-    <figcaption>Meir Laniado (right) with Rabbi Yaakov Meir, Sephardi Chief Rabbi, before 1967. From Agasi,
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/%D7%94%D7%A8%D7%91_%D7%99%D7%A2%D7%A7%D7%91_%D7%9E%D7%90%D7%99%D7%A8_%D7%95%D7%9E%D7%90%D7%99%D7%A8_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg/960px-%D7%94%D7%A8%D7%91_%D7%99%D7%A2%D7%A7%D7%91_%D7%9E%D7%90%D7%99%D7%A8_%D7%95%D7%9E%D7%90%D7%99%D7%A8_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg" alt="An elderly bearded rabbi in a dark robe and Meir Laniado in a suit and hat, seated outdoors, with a man in uniform standing behind" width="960" height="679" loading="lazy">
+    <figcaption>Meir Laniado (seated, right) with Rabbi Yaakov Meir, Sephardi Chief Rabbi (seated, left), before 1967. The man in uniform is not named. From Agasi,
       <em>Sefer HaRishonim LeTzion</em>, p. 266. Public domain, via
       <a href="https://commons.wikimedia.org/wiki/File:%D7%94%D7%A8%D7%91_%D7%99%D7%A2%D7%A7%D7%91_%D7%9E%D7%90%D7%99%D7%A8_%D7%95%D7%9E%D7%90%D7%99%D7%A8_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95.jpg">Wikimedia Commons</a></figcaption>
   </figure>
