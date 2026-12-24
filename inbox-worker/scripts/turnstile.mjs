@@ -5,7 +5,9 @@ import { appendFileSync, writeFileSync } from "node:fs";
 
 const { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account, GITHUB_OUTPUT: out, RUNNER_TEMP: tmp } = process.env;
 const NAME = "laniado-family-site";
-const DOMAINS = ["jlaniado.github.io"];
+// every address the site is served from: the robot check refuses to run on any other
+// (a domain also covers its subdomains, so laniadofamily.com covers www.laniadofamily.com)
+const DOMAINS = ["laniadofamily.com", "jlaniado.github.io"];
 const base = `https://api.cloudflare.com/client/v4/accounts/${account}/challenges/widgets`;
 const call = async (path = "", init = {}) => {
   const r = await fetch(base + path, { ...init, headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } });
@@ -43,6 +45,15 @@ if (!list.success) {
     if (!secret) {
       const rot = await call(`/${widget.sitekey}/rotate_secret`, { method: "POST", body: JSON.stringify({ invalidate_immediately: false }) });
       secret = rot.success && rot.result && rot.result.secret;
+    }
+    // a widget made before the site had its own address only allows the old one: add what is missing
+    const missing = DOMAINS.filter((d) => !(widget.domains || []).includes(d));
+    if (missing.length) {
+      const up = await call(`/${widget.sitekey}`, { method: "PUT", body: JSON.stringify({
+        name: widget.name, mode: widget.mode || "managed", domains: [...new Set([...(widget.domains || []), ...DOMAINS])] }) });
+      if (up.success) console.log(`Allowed the robot check on ${missing.join(", ")}.`);
+      else console.log(`::warning::Could not allow the robot check on ${missing.join(", ")}: ${JSON.stringify(up.errors || [])}. ` +
+        "Add them by hand: Cloudflare dashboard > Turnstile > laniado-family-site > Settings > Hostnames.");
     }
     console.log("Reusing the Turnstile widget.");
   }

@@ -1,0 +1,99 @@
+/* ===================================================================
+   "Add your family" (contribute.html) and suggestions shown as preliminary on the tree
+   (family-tree.html). Loaded on those two pages only, after style.css.
+   =================================================================== */
+
+/* ------------------------------------------------------------ the relatives builder */
+.fb-start { max-width: 760px; margin-bottom: 4px; }
+.fb-count { margin-bottom: 10px; }
+.fb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fb-card {
+  position: relative; display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 4px 12px; align-items: start;
+  padding: 14px 16px; border-radius: 8px; background: var(--paper); border: 1px solid var(--rule-2);
+}
+.fb-card > i { width: 9px; height: 9px; margin-top: 9px; border-radius: 50%; background: var(--b, var(--ink-3)); }
+.fb-card.fb-new { border-style: dashed; border-color: var(--gold-leaf); background: #fffaf0; }
+.fb-card.fb-new > i { background: transparent; border: 1.5px dashed var(--gold-deep); box-sizing: border-box; }
+.fb-card.fb-flash { animation: fb-flash 1400ms var(--ease); }
+@keyframes fb-flash { 0% { box-shadow: 0 0 0 4px rgba(196, 154, 69, 0.45); } 100% { box-shadow: 0 0 0 0 rgba(196, 154, 69, 0); } }
+.fb-who { min-width: 0; }
+.fb-n { font-size: 18px; line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
+.fb-n span { font-family: var(--hebrew); color: var(--ink-2); margin-left: 6px; }
+.fb-n em { font-family: var(--sans); font-style: normal; font-size: 10.5px; color: var(--gold-deep); margin-left: 6px; vertical-align: 2px; }
+.fb-m { font-family: var(--sans); font-size: 12.5px; line-height: 1.45; color: var(--ink-3); margin: 3px 0 0; overflow-wrap: anywhere; }
+.fb-act { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin-top: 8px; }
+.fb-act button { border: 0; background: none; padding: 0; font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); text-decoration: underline; cursor: pointer; }
+.fb-act button:hover { color: var(--oxblood); }
+.fb-act .fb-plus {
+  text-decoration: none; color: var(--lapis); border: 1px dashed var(--rule-2); border-radius: 999px; padding: 6px 11px;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fb-act .fb-plus:hover { color: var(--lapis); border-style: solid; border-color: var(--lapis); background: var(--lapis-t); }
+.fb-sub { grid-column: 1 / -1; }
+.fb-sub:empty { display: none; }
+.fb-form select {
+  width: 100%; height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--rule-2); background: var(--card);
+  font-family: var(--serif); font-size: 16px; color: var(--ink);
+}
+.fb-form .ct-grid { grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.fb-rel { margin-bottom: 16px; }
+.fb-how { display: contents; }
+.fb-how .ct-hint, .fb-how .ct-err { grid-column: 1 / -1; margin: 0; }
+.fb-how .ct-field.wide { margin-top: 0; }
+.fb-loose { padding: 10px 12px; border-radius: 6px; background: #fbf1da; color: var(--ink-2) !important; }
+.fb-err:empty { display: none; }
+.fb-other-host:not(:empty) { margin-top: 6px; }
+.fb-see {
+  display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between;
+  margin-top: 22px; padding: 14px 16px; border-radius: 8px; background: var(--lapis-t); border: 1px solid rgba(30, 58, 123, 0.25);
+}
+.fb-see p { flex: 1 1 280px; margin: 0; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.fb-see .btn { height: 42px; font-size: 14px; }
+.fb-editing {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; justify-content: space-between;
+  margin: -6px 0 22px; padding: 12px 16px; border-radius: 8px; background: #fbf1da; border: 1px solid rgba(196, 154, 69, 0.55);
+  font-family: var(--sans); font-size: 13.5px; line-height: 1.5; color: var(--ink-2);
+}
+.fb-editing p { margin: 0; flex: 1 1 320px; }
+.fb-editing .ct-hint, .fb-editing .ct-err { flex-basis: 100%; }
+.fb-link { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .fb-form .ct-grid { grid-template-columns: 1fr; }
+  .fb-card { padding: 12px; }
+}
+
+/* ------------------------------------------------------------ the tree: suggested people, preliminary */
+.tn.pending .bg { fill: #fffaf0; stroke: var(--oxblood); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.tn.pending .bar { fill: var(--gold-leaf); opacity: 0.6; }
+.tn.pending .pend { font-family: var(--sans); font-size: 10px; font-style: italic; fill: var(--oxblood); }
+.tn.pending:hover .bg, .tn.pending.sel .bg { stroke: var(--oxblood); stroke-width: 2; }
+.tl.pending { stroke-dasharray: 5 5; }
+.tl.extra.pending { stroke: var(--oxblood); stroke-dasharray: 5 5; opacity: 0.7; }
+.ex-legend .key.pend svg { width: 22px; height: 12px; }
+
+.dr-pend { margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: #fbf1da; border: 1px dashed var(--oxblood); }
+.dr-pend p { margin: 0; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.dr-pend .btn { margin-top: 12px; }
+
+.ex-pending {
+  position: absolute; z-index: 6; left: 16px; top: 112px; width: min(340px, calc(100% - 32px));
+  max-height: calc(100% - 200px); overflow-y: auto;
+  padding: 12px 34px 12px 14px; border-radius: 10px; background: rgba(255, 250, 240, 0.96);
+  border: 1px dashed var(--oxblood); box-shadow: 0 10px 30px -18px rgba(29, 24, 19, 0.45);
+  font-family: var(--sans); font-size: 12.5px; line-height: 1.45; color: var(--ink-2); user-select: text; -webkit-user-select: text;
+}
+.ex-pending[hidden] { display: none; }
+.ex-pending .xp + .xp { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.ex-pending p { margin: 0; }
+.ex-pending .xp-h { font-weight: 500; color: var(--ink); display: flex; gap: 8px; align-items: center; }
+.ex-pending .xp-h i { width: 12px; height: 9px; flex: none; border: 1.3px dashed var(--oxblood); border-radius: 2px; }
+.ex-pending .xp-t { margin-top: 3px; }
+.ex-pending .xp-a { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; }
+.ex-pending a, .ex-pending .xp-a button { color: var(--lapis); font: inherit; font-weight: 500; }
+.ex-pending .xp-a button { border: 0; background: none; padding: 0; cursor: pointer; text-decoration: underline; }
+.ex-pending .xp-x { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border: 0; background: none; cursor: pointer; color: var(--ink-3); font-size: 14px; }
+
+@media (max-width: 760px) {
+  .ex-pending { top: auto; bottom: 56px; left: 10px; width: calc(100% - 70px); max-height: 34%; }
+}

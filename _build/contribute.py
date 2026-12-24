@@ -63,7 +63,7 @@ def field(name, label, hint="", kind="input", attrs="", wide=False):
 doors = [
     ("correct", "תיקון", "tikkun", "Correct a person", "A date, a name, a husband or wife, a child or a parent"),
     ("memory", "זיכרון", "zikaron", "Share a memory", "A story, a recollection, or a comment about someone on the tree"),
-    ("line", "ענף", "anaf", "Add your line", "How your own family comes down from someone on the tree"),
+    ("line", "ענף", "anaf", "Add your family", "Your relatives: children, brothers and sisters, parents, partners, cousins"),
     ("document", "מסמך", "mismach", "Share a photo or document", "A photograph, a letter, a ketubah, a gravestone, a page from a book"),
 ]
 door_html = "".join(
@@ -116,27 +116,28 @@ body = f"""
     </section>
 
     <section class="ct-panel" id="p-line" data-panel="line" role="tabpanel" aria-labelledby="door-line" hidden>
-      <h2 class="ct-h">Where does your line join the tree?</h2>
-      <p class="ct-hint">Choose the earliest ancestor of yours who is already on the tree. Then add each generation
-      after them, down to you or to whoever you like.</p>
+      <h2 class="ct-h">Who on the tree is closest to you?</h2>
+      <p class="ct-hint">Start from someone already on the tree: you, a parent or a grandparent. Then add your relatives
+      around them, one at a time: children, brothers and sisters, husbands, wives and partners, parents, grandparents,
+      aunts, uncles and cousins, by birth, adoption or marriage. Everyone you add can have relatives of their own.</p>
       <div class="ct-pick" data-picker="line"></div>
-      <label class="ct-check"><input type="checkbox" name="l-unknown"><span>I can't find them on the tree</span></label>
+      <div class="fb-start" hidden></div>
+      <label class="ct-check"><input type="checkbox" name="l-unknown"><span>I can't find anyone of my family on the tree</span></label>
       <div class="ct-unknown" hidden>
-        {field("l-anchor-text", "Tell the editor about them", "Their name, where and when they lived, and anything the family says about how they connect.", "textarea", wide=True)}
+        {field("l-anchor-text", "Tell the editor about your family", "Who they were, where and when they lived, and anything the family says about how they connect to the Laniados.", "textarea", wide=True)}
       </div>
-      <div class="ct-line" hidden>
-        <div class="ct-line-grid">
-          <div>
-            <h3 class="ct-h3">Generation by generation</h3>
-            <ol class="ct-gens"></ol>
-            <button type="button" class="btn ghost ct-addgen">+ Add the next generation</button>
-          </div>
-          <aside class="ct-preview" aria-label="Your line, as it would hang on the tree">
-            <p class="ct-l">Your line on the tree</p>
-            <ol class="ct-chain"></ol>
-          </aside>
+      <div class="fb" hidden>
+        <h3 class="ct-h3">Your relatives</h3>
+        <p class="ct-hint fb-count"></p>
+        <ol class="fb-list"></ol>
+        <div class="ct-add"><button type="button" data-fb-other>+ A relative of someone else on the tree</button></div>
+        <div class="fb-other-host"></div>
+        <div class="fb-see" hidden>
+          <p><strong>See it before you send it.</strong> Your relatives appear on the tree with dashed outlines, marked
+          preliminary, so you can check where everyone hangs. Only you see them, on this device.</p>
+          <a class="btn ghost" href="family-tree.html?draft=1" target="_blank" rel="noopener">See it on the tree <span class="arr">↗</span></a>
         </div>
-        {field("l-note", "Anything else the editor should know", "Optional.", "textarea", wide=True)}
+        {field("l-note", "Anything else the editor should know", "Optional. For example, where the family's memories disagree.", "textarea", wide=True)}
       </div>
     </section>
 
@@ -204,4 +205,5 @@ page("contribute.html", "Help build the tree — The Laniado Family",
      "Send a correction, a memory, or your own family's line to the Laniado family tree. An editor reviews every suggestion before it appears.",
      "contribute", body,
      "Every suggestion is reviewed by the family's editor before it is published.",
-     main_class="ct-main", scripts=("assets/js/people-data.js", "assets/js/inbox-config.js", "assets/js/contribute.js"))
+     main_class="ct-main", head_extra='<link rel="stylesheet" href="assets/css/family.css">\n',
+     scripts=("assets/js/people-data.js", "assets/js/inbox-config.js", "assets/js/family-builder.js", "assets/js/contribute.js"))

@@ -1,6 +1,6 @@
 ---
 name: review-suggestions
-description: Review the family tree suggestions waiting in the private inbox (JLaniado/laniado_family-inbox), check each one against the tree and the book, propose edits and a decision, and approve the ones the editor agrees to. Use when asked to review, triage, approve or merge suggestions, corrections, memories or new lines sent from the site.
+description: Review the family tree suggestions waiting in the private inbox (JLaniado/laniado_family-inbox), check each one against the tree and the book, propose edits and a decision, and approve the ones the editor agrees to. Use when asked to review, triage, approve or merge suggestions, corrections, memories, families or new lines sent from the site.
 ---
 
 # Review the suggestions inbox
@@ -19,6 +19,8 @@ data format and recipes. This skill is the order of work.
      (`grep -il "<name>" data/people/*.json`). For the book's generations, check the relevant profile in
      `rabbis/` or the book itself (`pdftotext -f P -l P "source-documents/Likutei HaMelitz Illustrated.pdf" -`).
    - Decide with the table in section 3, step 5 of the guide.
+   - For a `family` suggestion, open its *See it on the tree* link to see it in place, and place any relative
+     that has only a loose link (`related`) before recommending approval (guide, section 5, Family).
    - If it needs edits: `python3 _build/inbox_merge.py data N > /tmp/N.json`, edit, then
      `python3 _build/inbox_merge.py set-data N /tmp/N.json`, and preview again.
 
