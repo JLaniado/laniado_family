@@ -58,7 +58,8 @@ def family_flow(browser, base, size, w, h):
         add(f"t:{start}", "child", "Test Child Two")
         add("n:n1", "sibling", "Test Sibling")
         add("n:n1", "spouse", "Test Partner", {"[data-f=kind]": "partner"})
-        add("n:n1", "cousin", "Test Cousin", {"[data-f=text]": "through the other side"})
+        # "not in the list": the editor places them, whatever aunts and uncles the tree has by now
+        add("n:n1", "cousin", "Test Cousin", {"[data-f=via]": "", "[data-f=text]": "through the other side"})
         add(f"t:{start}", "parent", "Test Grandmother")
         cards = page.locator(".fb-card.fb-new").count()
         if cards != 6:
