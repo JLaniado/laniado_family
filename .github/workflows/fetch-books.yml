@@ -19,7 +19,7 @@ jobs:
           path: tool
           sparse-checkout: .github/fetch
       - name: Find and download the books
-        run: python3 tool/.github/fetch/fetch_books.py
+        run: python3 tool/.github/fetch/probe.py; exit 0
       - name: Split Keli Yakar under GitHub's 100 MB limit
         run: |
           if [ -f assets/books/kli-yakar.pdf ]; then
