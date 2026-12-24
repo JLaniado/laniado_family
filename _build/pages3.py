@@ -25,6 +25,16 @@ books = [
 YEAR = [1595, 1602, 1603, 1614, 1618, 1656, 1774, 1774, 1774, 1862, 1900, 1900, 1901, 1922, 1925, 1927, 1933]
 LEATHER = ["#6e1f1c", "#7c5418", "#6e1f1c", "#5f4320", "#7c5418", "#6e1f1c", "#4f1717", "#5a1a19", "#4f1717",
            "#62302a", "#4f1717", "#3b2a20", "#6a2a1e", "#2e4a35", "#34503b", "#2b4433", "#24392b"]
+# Books that can be read on the site: index in `books` -> (PDF, the printing it scans, pages, size).
+# Only printings in the public domain. The scans come from HebrewBooks.org, by way of the family's
+# own copies. Modern editions (for example the 1986 Beit Dino shel Shlomo) stay off the site.
+READ = {
+    4: ("assets/books/nekudot-hakesef.pdf", "Venice, 1619", 99, 4.4),
+    8: ("assets/books/lechem-shlomo.pdf", "Constantinople, 1775", 82, 6.3),
+    10: ("assets/books/kisse-shlomo.pdf", "Jerusalem, 1900", 86, 3.6),
+    13: ("assets/books/shulchan-hamelech.pdf", "Aleppo, 1923", 324, 9.3),
+    15: ("assets/books/vayizra-yitzchak.pdf", "Aleppo, 1928", 159, 2.8),
+}
 IMG = {2: "keli-yakar-1603.jpg", 4: "nekudos-hakesef.jpg", 12: "degel-machaneh-efraim.jpg", 13: "shulchan-hamelech.jpg", 15: "vayizra-yitzchak.jpg"}
 SHELVES = [("Venice", "1595–1657 · six books from the Venice presses", range(0, 6)),
            ("Constantinople", "1774–75 · the MaHaRaShal's three books", range(6, 9)),
@@ -46,9 +56,11 @@ def book(i):
     h = 205 + (i * 37) % 70
     wd = 46 + (i * 13) % 20
     img = IMG.get(i, "")
+    rd = READ.get(i)
+    read = (f'data-read="{rd[0]}" data-read-ed="{q(rd[1])}" data-read-pp="{rd[2]}" data-read-mb="{rd[3]}" ' if rd else "")
     return (f'<button type="button" class="book" style="--h:{h}px;--w:{wd}px;--c:{LEATHER[i]};--i:{i % 6}" id="book-{i}" '
             f'data-he="{q(he)}" data-en="{q(en)}" data-who="{q(who)}" data-href="{href}" data-subj="{q(subj)}" '
-            f'data-written="{q(w)}" data-printed="{q(pr)}" data-img="{img}" '
+            f'data-written="{q(w)}" data-printed="{q(pr)}" data-img="{img}" {read}'
             f'data-s-k="Book" data-s-t="{q(en)}" data-s-h="{q(he)}" data-s-d="{q(subj)} · {q(pr)}" data-s-u="sifrei-kodesh.html#book-{i}" '
             f'aria-label="{q(en)}, {q(subj)}, printed {q(pr)}"><span class="sp-he" lang="he">{he}</span><span class="sp-yr">{YEAR[i]}</span></button>')
 
@@ -70,10 +82,23 @@ shelves.append(f"""    <div class="shelf-row lost">
       <div class="shelf-board" style="opacity:.55"></div>
     </div>""")
 
+def read_cell(i):
+    rd = READ.get(i)
+    if not rd:
+        return "—"
+    return (f'<a class="read-pdf" href="{rd[0]}" target="_blank" rel="noopener" '
+            f'aria-label="Read {q(books[i][1])}, the {q(rd[1])} printing (PDF, {rd[3]} MB)">Read</a>'
+            f'<span class="read-ed">{rd[1]} · {rd[3]} MB</span>')
+
 rows = "\n".join(
     f'      <tr><td><span class="heb" lang="he">{he}</span><span class="book-en">{en}</span></td>'
-    f'<td><a href="{href}">{who}</a></td><td>{subj}</td><td class="num">{w}</td><td class="num">{p}</td></tr>'
-    for he, en, href, who, subj, w, p in books)
+    f'<td><a href="{href}">{who}</a></td><td>{subj}</td><td class="num">{w}</td><td class="num">{p}</td><td>{read_cell(i)}</td></tr>'
+    for i, (he, en, href, who, subj, w, p) in enumerate(books))
+
+reading = "\n".join(
+    f'    <li><a href="{rd[0]}" target="_blank" rel="noopener"><span class="heb" lang="he">{books[i][0]}</span> '
+    f'<em>{books[i][1]}</em></a>, {books[i][3]}. The {rd[1]} printing, {rd[2]} pages (PDF, {rd[3]} MB)</li>'
+    for i, rd in sorted(READ.items()))
 
 sifrei = f"""
   <p class="crumbs"><a href="index.html">Home</a> / Sifrei Kodesh</p>
@@ -122,10 +147,18 @@ sifrei = f"""
     </div>
   </dialog>
 
+  <h2 class="section-title" id="read">Read the books</h2>
+  <p class="note lead-in">Scans of the family's own printings, to read on screen or download. Each opens as a PDF. The scans
+  were made by <a href="https://www.hebrewbooks.org/" rel="noopener">HebrewBooks.org</a>. Only printings old enough to be free for
+  everyone are here; on the shelves above, a book you can read has a page marker.</p>
+  <ul class="works-list read-list">
+{reading}
+  </ul>
+
   <h2 class="section-title">The printed books, in order</h2>
   <div class="table-scroll">
   <table class="data-table">
-    <thead><tr><th scope="col">Sefer</th><th scope="col">Author</th><th scope="col">Subject</th><th scope="col">Written</th><th scope="col">Printed</th></tr></thead>
+    <thead><tr><th scope="col">Sefer</th><th scope="col">Author</th><th scope="col">Subject</th><th scope="col">Written</th><th scope="col">Printed</th><th scope="col">Read</th></tr></thead>
     <tbody>
 {rows}
     </tbody>
