@@ -1,6 +1,6 @@
 name: Fetch the family's books (one-off)
-# Temporary: Jaime asked on 2026-12-24 for the seven large sefarim to be fetched from HebrewBooks.org
-# into the books pull request. Deleted after it runs.
+# Temporary: Jaime asked on 2026-12-24 for the seven large sefarim to be copied from his Drive
+# (view links on) into a branch for a pull request. Deleted after it runs.
 on:
   push:
     branches: [tools/fetch-books]
@@ -12,14 +12,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feature/family-books
+          ref: main
       - uses: actions/checkout@v4
         with:
           ref: tools/fetch-books
           path: tool
           sparse-checkout: .github/fetch
       - name: Find and download the books
-        run: python3 tool/.github/fetch/fetch_books.py
+        run: python3 tool/.github/fetch/from_drive.py
       - name: Split Keli Yakar under GitHub's 100 MB limit
         run: |
           if [ -f assets/books/kli-yakar.pdf ]; then
@@ -38,5 +38,5 @@ jobs:
           git add assets/books
           if git diff --cached --quiet; then echo "Nothing found to add."; exit 0; fi
           big=$(find assets/books -size +99M); [ -z "$big" ] || { echo "::error::Too large: $big"; exit 1; }
-          git commit -m "Add the large sefarim from HebrewBooks.org (same files as Jaime's Drive copies)"
-          git push origin HEAD:feature/family-books
+          git commit -m "Add the seven large sefarim from Jaime's Drive folder"
+          git push origin HEAD:refs/heads/content/more-books
