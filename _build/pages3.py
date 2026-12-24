@@ -377,7 +377,8 @@ records = f"""
       <li>Shlomo Refael Shimon died in Tel Aviv, not Aleppo.</li>
       <li>Moshe "Dib" was born in 1892 and died in Tel Aviv in 1968.</li>
     </ul>
-    Recognize a name here? See <a href="sources.html">Sources</a>.
+    Recognize a name here? See <a href="sources.html">Sources</a>. More Laniados, from the birth,
+    marriage and cemetery registers of Aleppo, Jerusalem and Beirut, are on <a href="archives.html">From the archives</a>.
   </div>
 
 

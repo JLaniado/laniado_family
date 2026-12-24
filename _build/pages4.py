@@ -290,8 +290,9 @@ sources = """
 
   <h2 class="section-title">How to contribute</h2>
   <p>
-    There is no form on the site yet. Send corrections and additions to whoever maintains the site
-    for the family, and they will be added to the right page with their source.
+    Corrections, memories and your own family's line go through <a href="contribute.html">Help build the tree</a>.
+    Whole books, photo albums, letters and papers go to <a href="family-archive.html">the family archive</a>,
+    where anyone can read them once they have been checked.
   </p>
 """
 page("sources.html", "Sources and corrections — The Laniado Family",

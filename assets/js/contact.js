@@ -2,8 +2,8 @@
    private inbox (window.LANIADO_INBOX.url + "/contact"); no address appears on the site. */
 (function () {
   const box = document.querySelector(".contact-box");
-  const open = document.querySelector("[data-contact]");
-  if (!box || !open || typeof box.showModal !== "function") return;
+  const opens = [...document.querySelectorAll("[data-contact]")];   // the footer's button, and any on the page
+  if (!box || !opens.length || typeof box.showModal !== "function") return;
   const form = box.querySelector(".cb-form");
   const status = box.querySelector(".cb-status");
   const send = box.querySelector(".cb-send");
@@ -29,12 +29,12 @@
     return tsReady;
   }
 
-  open.addEventListener("click", () => {
+  opens.forEach((open) => open.addEventListener("click", () => {
     openedAt = Date.now();
     status.textContent = "";
     box.showModal();
     if (inbox()) loadTurnstile();
-  });
+  }));
   box.querySelector(".cb-cancel").addEventListener("click", () => box.close());
   box.addEventListener("click", (e) => { if (e.target === box) box.close(); });
 

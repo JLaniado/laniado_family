@@ -58,6 +58,25 @@ jobs:
         if: steps.ready.outputs.ok == 'true'
         run: node inbox-worker/scripts/turnstile.mjs
 
+      # The family archive keeps sent files in a private R2 bucket. R2 has to be turned on in the
+      # Cloudflare account (and the API token allowed to edit R2) before the bucket can be made. Until then
+      # the worker deploys without it, and the archive's form says it is not open yet.
+      - name: The archive's private bucket
+        id: archive
+        if: steps.ready.outputs.ok == 'true'
+        working-directory: inbox-worker
+        run: |
+          bucket=laniado-archive-incoming
+          if npx --yes wrangler@4 r2 bucket info "$bucket" > /dev/null 2>&1 || npx --yes wrangler@4 r2 bucket create "$bucket"; then
+            npx --yes wrangler@4 r2 bucket lifecycle add "$bucket" abort-stale-uploads incoming/ --abort-multipart-days 7 -y \
+              || echo "::notice::Could not set the rule that clears unfinished uploads; the archive works without it."
+            printf '\n[[r2_buckets]]\nbinding = "INCOMING"\nbucket_name = "%s"\n' "$bucket" >> wrangler.toml
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::The archive's bucket could not be made: turn on R2 in Cloudflare and give the API token R2 edit rights. Deploying without the archive."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Deploy the worker
         id: deploy
         if: steps.ready.outputs.ok == 'true'

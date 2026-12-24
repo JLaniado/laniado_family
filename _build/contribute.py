@@ -65,6 +65,7 @@ doors = [
     ("memory", "זיכרון", "zikaron", "Share a memory", "A story, a recollection, or a comment about someone on the tree"),
     ("line", "ענף", "anaf", "Add your family", "Your relatives: children, brothers and sisters, parents, partners, cousins"),
     ("document", "מסמך", "mismach", "Share a photo or document", "A photograph, a letter, a ketubah, a gravestone, a page from a book"),
+    ("archive", "ארכיון", "archiyon", "Add to the family archive", "Whole books, photo albums, letters and papers, for everyone to read"),
 ]
 door_html = "".join(
     f'<a class="ct-door" role="tab" id="door-{k}" href="#{k}" data-door="{k}" aria-controls="p-{k}" aria-selected="false">'
@@ -154,6 +155,42 @@ body = f"""
       {field("d-text", "Tell the editor about it", "Who is in it, where it comes from, who has the original.", "textarea", ' rows="5" maxlength="8000"', wide=True)}
       <label class="ct-check"><input type="checkbox" name="d-publish" checked><span>It may be shown on the site. Untick to send it
       for the editors' reference only.</span></label>
+    </section>
+    <section class="ct-panel" id="p-archive" data-panel="archive" role="tabpanel" aria-labelledby="door-archive" hidden>
+      <h2 class="ct-h">What are you sending?</h2>
+      <p class="ct-hint">Books, photo albums, letters, documents and research about the family, in full. Each file is
+      checked before it joins the archive: it is described and labelled so people can find it, and anything already
+      there, damaged or off topic is set aside. Photos and papers about living relatives wait for an editor.</p>
+      <div class="ct-grid">
+        <label class="ct-field"><span class="ct-l">Kind</span><select name="a-kind">
+          <option value="">Choose one</option><option value="book">A book</option><option value="photo">Photos</option>
+          <option value="document">A document</option><option value="letter">Letters</option>
+          <option value="research">Research or a family tree</option><option value="other">Something else</option></select></label>
+        {field("a-title", "Title", "Optional. The book's title, or a few words like “Photos from Aleppo, 1930s.”", "text", ' maxlength="200"')}
+        {field("a-date", "When", "Optional. A year or roughly when.", "text", ' maxlength="80"')}
+        {field("a-place", "Where", "Optional.", "text", ' maxlength="160"')}
+        {field("a-language", "Language", "Optional. For example, Hebrew, Spanish, Ladino or Arabic.", "text", ' maxlength="80"')}
+        <label class="ct-field"><span class="ct-l">Who does it belong to?</span><select name="a-rights">
+          <option value="family">The family made it or owns it</option>
+          <option value="published">It is a published book or someone else's work</option>
+          <option value="unsure">I'm not sure</option></select>
+          <span class="ct-hint">Published books still under copyright are listed in the archive without the full text.</span></label>
+      </div>
+      <h3 class="ct-h3">Who is in it?</h3>
+      <p class="ct-hint">Optional. Choose the people on the tree it shows or mentions.</p>
+      <ul class="ct-chips" aria-label="People chosen"></ul>
+      <div class="ct-pick" data-picker="archive"></div>
+      {field("a-people", "Anyone not on the tree", "Optional. Names of other people in it.", "text", ' maxlength="1000"', wide=True)}
+      {field("a-text", "Tell us about it", "What it is, where it comes from, who has the original.", "textarea", ' rows="5" maxlength="8000"', wide=True)}
+      <h3 class="ct-h3">The files</h3>
+      <p class="ct-hint">PDF, Word, text, JPG, PNG, HEIC, TIFF or WebP. Up to 20 files, each up to 500 MB, sent as they are.
+      A large book can take a while: keep this page open until it says it is done.</p>
+      <label class="btn ghost ct-files-pick">+ Choose files<input type="file" name="a-files" multiple
+        accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.tif,.tiff"></label>
+      <ul class="ct-filelist ct-arch-list"></ul>
+      <label class="ct-check"><input type="checkbox" name="a-publish" checked><span>It may be shown in the family archive.
+      Untick to send it for the editors only.</span></label>
+      <p class="ct-closed ct-arch-closed" hidden>The archive is being set up and opens for uploads soon.</p>
     </section>
     <section class="ct-files" aria-labelledby="t-files" hidden>
       <h2 class="ct-h" id="t-files">Photos and documents</h2>

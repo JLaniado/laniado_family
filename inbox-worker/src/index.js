@@ -13,7 +13,13 @@
 
    Secrets (set by the deploy workflow): INBOX_TOKEN, TURNSTILE_SECRET, TURNSTILE_SITEKEY, HOOK_SECRET
    Vars (wrangler.toml): INBOX_REPO, SITE_REPO, SITE_URL, ALLOWED_ORIGINS
+
+   The family archive (books, photos and documents of any size) has its own routes under /archive/:
+   see archive.js.
    =================================================================== */
+
+import { json, gh, turnstile, isStr, optStr, ID, clean, one, signQuery, readSigned, checkFrom, SEP } from "./common.js";
+import { archiveRoute } from "./archive.js";
 
 const TYPES = { correction: "Correction", memory: "Memory", line: "New line", document: "Document" };
 // attachments: photos and scans sent with any suggestion, stored in the private inbox under uploads/<issue>/
@@ -23,7 +29,6 @@ const MAX_FILES = 6, MAX_FILE = 10 * 1024 * 1024, MAX_FILES_TOTAL = 25 * 1024 * 
 const FIELDS = { en: "Name", he: "Hebrew name", title: "Title", dates: "Dates as shown", born: "Born", died: "Died", desc: "Description" };
 const MAX_BODY = 120000;
 const UPLOAD_TIME = 30 * 60 * 1000;   // how long the upload links from /submit stay good
-const SEP = "\n\n---\n\n";
 
 export default {
   async fetch(request, env) {
@@ -32,16 +37,17 @@ export default {
     const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
     const okOrigin = allowed.includes(origin);
     const cors = okOrigin
-      ? { "Access-Control-Allow-Origin": origin, Vary: "Origin", "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      ? { "Access-Control-Allow-Origin": origin, Vary: "Origin", "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
           "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" }
       : {};
 
     if (request.method === "OPTIONS") return new Response(null, { status: okOrigin ? 204 : 403, headers: cors });
     if (url.pathname === "/health") return json({ ok: true, inbox: env.INBOX_REPO || null }, 200, cors);
     if (url.pathname === "/config" && request.method === "GET") {
-      return json({ ok: true, turnstile: env.TURNSTILE_SITEKEY || "" }, 200, { ...cors, "Cache-Control": "public, max-age=300" });
+      return json({ ok: true, turnstile: env.TURNSTILE_SITEKEY || "", archive: !!env.INCOMING }, 200, { ...cors, "Cache-Control": "public, max-age=300" });
     }
     if (url.pathname === "/github-hook" && request.method === "POST") return githubHook(request, env);
+    if (url.pathname.startsWith("/archive/")) return archiveRoute(request, env, url, okOrigin, cors);
     if (url.pathname === "/contact" && request.method === "POST") return contact(request, env, okOrigin, cors);
     if (url.pathname === "/upload" && request.method === "POST") return upload(request, env, url, okOrigin, cors);
     if (url.pathname === "/finish" && request.method === "POST") return finish(env, url, okOrigin, cors);
@@ -105,40 +111,11 @@ export default {
   },
 };
 
-function json(data, status, headers) {
-  return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...headers } });
-}
 
-function gh(env, path, init = {}) {
-  return fetch("https://api.github.com" + path, {
-    ...init,
-    headers: {
-      Authorization: `Bearer ${env.INBOX_TOKEN}`,
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-      "User-Agent": "laniado-family-inbox",
-      "Content-Type": "application/json",
-      ...(init.headers || {}),
-    },
-  });
-}
 
-async function turnstile(secret, token, ip) {
-  if (!token) return false;
-  const form = new FormData();
-  form.append("secret", secret);
-  form.append("response", token);
-  if (ip) form.append("remoteip", ip);
-  const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
-  const out = await r.json().catch(() => ({}));
-  return !!out.success;
-}
 
 /* ------------------------------------------------------------ checking */
 
-const isStr = (v, max) => typeof v === "string" && v.length <= max;
-const optStr = (v, max) => v === undefined || v === null || isStr(v, max);
-const ID = /^[a-z0-9][a-z0-9-]{0,80}$/;
 
 function checkPerson(p, where) {
   if (!p || typeof p !== "object") return `${where}: missing`;
@@ -157,11 +134,8 @@ function checkPerson(p, where) {
 function check(p) {
   if (!p || typeof p !== "object" || p.v !== 1) return "The form is out of date. Please reload the page.";
   if (!TYPES[p.type]) return "Unknown kind of suggestion.";
-  const f = p.from || {};
-  if (!isStr(f.name, 120) || !f.name.trim()) return "Please tell us your name.";
-  if (!isStr(f.email, 200) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return "Please give an email address, so the editor can reply.";
-  if (!optStr(f.relation, 300) || !optStr(f.source, 2000) || !optStr(p.note, 4000)) return "Some answers are too long.";
-  if (f.consent !== true) return "Please tick the box agreeing to how suggestions are reviewed and published.";
+  const who = checkFrom(p);
+  if (who) return who;
 
   if (p.type === "correction" || p.type === "memory") {
     if (!isStr(p.person, 90) || !ID.test(p.person)) return "Please choose the person this is about.";
@@ -212,9 +186,6 @@ function check(p) {
 
 /* ------------------------------------------------------------ the issue */
 
-// visitor text is shown as plain text: no @mentions, no HTML, no breaking out of the data block
-const clean = (s) => String(s || "").replace(/@/g, "@​").replace(/</g, "&lt;").replace(/`{3,}/g, "``").replace(/\r/g, "").trim();
-const one = (s) => clean(s).replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|");
 const life = (d) => (d && (d.year || d.place) ? [d.year, d.place].filter(Boolean).map(one).join(", ") : "—");
 const val = (k, v) => (k === "born" || k === "died" ? life(v) : v ? one(v) : "—");
 
@@ -453,29 +424,3 @@ async function finish(env, url, okOrigin, cors) {
   return json({ ok: p.ok, files: got.length }, p.ok ? 200 : 502, cors);
 }
 
-// signed links: the HMAC key comes from the inbox token, which only the Worker holds
-async function mac(env, text) {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey("raw", enc.encode("uploads:" + (env.INBOX_TOKEN || "")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return [...new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-async function signQuery(env, kind, fields) {
-  const q = new URLSearchParams();
-  for (const [k, v] of Object.entries(fields)) q.set(k, String(v));
-  q.set("sig", await mac(env, kind + "?" + q.toString()));
-  return q.toString();
-}
-async function readSigned(env, kind, url, keys) {
-  const q = new URLSearchParams();
-  for (const k of keys) {
-    const v = url.searchParams.get(k);
-    if (v === null) return null;
-    q.set(k, v);
-  }
-  const want = await mac(env, kind + "?" + q.toString());
-  const sig = url.searchParams.get("sig") || "";
-  let diff = sig.length ^ want.length;
-  for (let i = 0; i < want.length; i++) diff |= want.charCodeAt(i) ^ (sig.charCodeAt(i) || 0);
-  if (diff || !(+q.get("exp") > Date.now())) return null;
-  return Object.fromEntries(q);
-}

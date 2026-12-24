@@ -1,8 +1,9 @@
 /* ===================================================================
-   Help build the tree: the three contribution forms.
-   Correct a person, share a memory, add your line. Everything is sent
-   to the editor's private inbox (window.LANIADO_INBOX.url) and nothing
-   is published until the editor approves it.
+   Help build the tree: the contribution forms.
+   Correct a person, share a memory, add your line, share a photo, or add
+   books and papers to the family archive. Everything is sent to the
+   editor's private inbox (window.LANIADO_INBOX.url) and nothing is
+   published until it has been checked.
    =================================================================== */
 (() => {
   const form = document.getElementById("ct-form");
@@ -160,7 +161,8 @@
     $$(".ct-door").forEach((d) => d.setAttribute("aria-selected", String(d.dataset.door === k)));
     Object.entries(panels).forEach(([key, el]) => { el.hidden = key !== k; });
     you.hidden = false;
-    filesBox.hidden = false;
+    filesBox.hidden = k === "archive";   // the archive has its own file list, for large files
+    archiveClosed();
     $(".ct-files-hint").firstChild.textContent = k === "document"
       ? "Add the photo or scan here (at least one). "
       : "Optional. Add a photo of a document, a gravestone or a page that supports what you send. ";
@@ -435,6 +437,107 @@
   });
   picker($(".ct-pick", dPanel), { placeholder: "Search for a name (optional)", onPick: chooseDocument });
 
+  /* ------------------------------------------------------------ archive */
+  // Whole books and albums: the files go as they are (no shrinking, no base64), one at a time,
+  // straight to the archive's private incoming store; anything over 50 MB goes in 50 MB parts.
+  const A = { people: [], files: [], open: true };
+  const aPanel = panels.archive;
+  const aChips = $(".ct-chips", aPanel);
+  const aList = $(".ct-arch-list");
+  const aInput = form.elements["a-files"];
+  const A_EXT = /\.(pdf|docx?|odt|rtf|txt|jpe?g|png|webp|gif|hei[cf]|tiff?)$/i;
+  const A_MAX_FILES = 20, A_MAX_FILE = 500 * 1024 * 1024, A_MAX_TOTAL = 2 * 1024 * 1024 * 1024;
+  const size = (n) => n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
+  function drawPeople() {
+    aChips.innerHTML = A.people.map((q, i) => `<li class="b-${q.b}"><i></i><span>${esc(label(q))}</span>
+      <button type="button" data-person-x="${i}" aria-label="Remove ${esc(label(q))}">✕</button></li>`).join("");
+  }
+  picker($(".ct-pick", aPanel), { placeholder: "Search for a name, in English or Hebrew",
+    exclude: () => new Set(A.people.map((q) => q.id)),
+    onPick: (q) => { if (A.people.length < 30) { A.people.push(q); drawPeople(); } } });
+  aChips.addEventListener("click", (e) => { const b = e.target.closest("[data-person-x]"); if (b) { A.people.splice(+b.dataset.personX, 1); drawPeople(); } });
+  function drawArchive(msg) {
+    aList.innerHTML = A.files.map((f, i) => `<li data-i="${i}"><span>${esc(f.name)}</span><span class="ct-hint">${size(f.size)}</span>
+      <button type="button" data-afile-x="${i}" aria-label="Remove ${esc(f.name)}">remove</button></li>`).join("") +
+      (msg ? `<li class="ct-file-err" role="alert">${esc(msg)}</li>` : "");
+  }
+  aInput.addEventListener("change", () => {
+    let msg = "";
+    for (const f of [...aInput.files]) {
+      if (A.files.length >= A_MAX_FILES) { msg = `Up to ${A_MAX_FILES} files at a time. Please send the rest separately.`; break; }
+      if (!A_EXT.test(f.name)) { msg = `“${f.name}” is not a kind of file the archive takes.`; continue; }
+      if (!f.size) { msg = `“${f.name}” is empty.`; continue; }
+      if (f.size > A_MAX_FILE) { msg = `“${f.name}” is larger than 500 MB. Please write to us and we will find another way.`; continue; }
+      if (A.files.reduce((n, x) => n + x.size, 0) + f.size > A_MAX_TOTAL) { msg = "Together the files are over 2 GB. Please send the rest separately."; break; }
+      if (A.files.some((x) => x.name === f.name && x.size === f.size)) continue;
+      A.files.push(f);
+    }
+    aInput.value = "";
+    drawArchive(msg);
+  });
+  aList.addEventListener("click", (e) => { const b = e.target.closest("[data-afile-x]"); if (b && !sending) { A.files.splice(+b.dataset.afileX, 1); drawArchive(); } });
+  function archiveClosed() {
+    const shut = kind === "archive" && !A.open;
+    $(".ct-arch-closed").hidden = !shut;
+    $(".ct-send .btn").disabled = shut || !INBOX;
+  }
+
+  // one request, with progress; resolves with the inbox's answer
+  function sendPart(method, path, body, onProgress) {
+    return new Promise((resolve) => {
+      const x = new XMLHttpRequest();
+      x.open(method, INBOX + path);
+      x.responseType = "json";
+      if (onProgress) x.upload.onprogress = (e) => onProgress(e.loaded);
+      x.onload = () => resolve({ ok: x.status >= 200 && x.status < 300 && x.response && x.response.ok, out: x.response || {} });
+      x.onerror = x.ontimeout = () => resolve({ ok: false, out: {} });
+      x.send(body);
+    });
+  }
+  async function tries(fn, n = 3) {
+    let r;
+    for (let k = 0; k < n; k++) { r = await fn(); if (r.ok) return r; await new Promise((w) => setTimeout(w, 1500 * (k + 1))); }
+    return r;
+  }
+  async function sendArchiveFile(f, up, onProgress) {
+    if (up.put) return (await tries(() => sendPart("PUT", up.put, f, onProgress))).ok;
+    const made = await tries(() => sendPart("POST", up.mpu + "&action=create", null));
+    if (!made.ok) return false;
+    const id = encodeURIComponent(made.out.upload), parts = [];
+    for (let n = 1; n <= made.out.parts; n++) {
+      const from = (n - 1) * up.part, chunk = f.slice(from, Math.min(f.size, from + up.part));
+      const r = await tries(() => sendPart("PUT", `${up.mpu}&action=part&upload=${id}&part=${n}`, chunk, (got) => onProgress(from + got)));
+      if (!r.ok) { sendPart("POST", `${up.mpu}&action=abort&upload=${id}`, null); return false; }
+      parts.push({ partNumber: n, etag: r.out.etag });
+    }
+    return (await tries(() => sendPart("POST", `${up.mpu}&action=complete&upload=${id}`, JSON.stringify({ parts })))).ok;
+  }
+  async function sendArchive(p, btn) {
+    const sent = A.files.slice();
+    const r = await fetch(INBOX + "/archive/start", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ payload: p, files: sent.map((f) => ({ name: f.name, size: f.size })),
+        turnstile: tsToken, website: form.elements.website.value, elapsed: Date.now() - t0 }),
+    });
+    const out = await r.json().catch(() => ({}));
+    if (!r.ok || !out.ok) throw new Error(out.error || "The archive could not take this right now. Please try again in a little while.");
+    const missed = [];
+    const ups = out.uploads || [];
+    $$("[data-afile-x]", aList).forEach((b) => b.remove());
+    for (let i = 0; i < ups.length; i++) {
+      const f = sent[i], row = $(`li[data-i="${i}"]`, aList);
+      const bar = document.createElement("progress");
+      bar.max = f.size; bar.value = 0;
+      if (row) row.append(bar);
+      btn.firstChild.textContent = `Sending file ${i + 1} of ${ups.length}… `;
+      const ok = await sendArchiveFile(f, ups[i], (n) => { bar.value = n; });
+      if (row) { bar.remove(); row.classList.add(ok ? "done" : "ct-file-err"); row.lastElementChild.textContent = ok ? "sent" : "did not arrive"; }
+      if (!ok) missed.push(f.name);
+    }
+    if (out.finish) await fetch(INBOX + out.finish, { method: "POST" }).catch(() => {});
+    return { ref: out.ref, missed, count: sent.length };
+  }
+
   /* ------------------------------------------------------------ attachments */
   const FILE_OK = /^(image\/(jpeg|png|webp|gif|heic|heif|tiff)|application\/pdf)$/;
   const MAX_FILES = 6, MAX_FILE = 10 * 1024 * 1024, MAX_TOTAL = 25 * 1024 * 1024;
@@ -531,6 +634,14 @@
       if (text.length < 10) return fail("Please tell the editor what it is (a sentence or more).", form.elements["d-text"]);
       p = { v: 1, type: "document", person: D.p ? D.p.id : "", personName: D.p ? label(D.p) : "",
             document: { title: v("d-title"), date: v("d-date"), place: v("d-place"), text, publish: form.elements["d-publish"].checked } };
+    } else if (kind === "archive") {
+      const k = v("a-kind"), text = v("a-text");
+      if (!k) return fail("Please choose what kind of item this is.", form.elements["a-kind"]);
+      if (!A.files.length) return fail("Please choose the files to send.", aInput);
+      if (text.length < 10) return fail("Please tell us about it (a sentence or more).", form.elements["a-text"]);
+      p = { v: 1, type: "archive", archive: { kind: k, title: v("a-title"), date: v("a-date"), place: v("a-place"), language: v("a-language"),
+        rights: v("a-rights") || "unsure", people: A.people.map((q) => ({ id: q.id, name: label(q) })), peopleText: v("a-people"), text,
+        publish: form.elements["a-publish"].checked } };
     } else return fail("Choose what you would like to send.");
     if (!from.name) return fail("Please tell us your name.", form.elements["f-name"]);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from.email)) return fail("Please give an email address, so the editor can reply.", form.elements["f-email"]);
@@ -551,6 +662,8 @@
     try {
       const r = await fetch(INBOX + "/config");
       const cfg = await r.json();
+      A.open = cfg.archive !== false;
+      archiveClosed();
       if (!cfg.turnstile) return;
       window.ctTurnstileReady = () => {
         tsWidget = window.turnstile.render($(".ct-turnstile"), {
@@ -581,6 +694,15 @@
     btn.disabled = true;
     btn.firstChild.textContent = "Sending… ";
     try {
+      if (p.type === "archive") {
+        const a = await sendArchive(p, btn);
+        done(p, a.ref, a.missed, a.count);
+        A.files.length = 0;
+        A.people.length = 0;
+        drawArchive();
+        drawPeople();
+        return;
+      }
       const sent = files.slice();
       // a change to a family suggestion already sent goes to the same suggestion, with its edit key
       const ed = kind === "line" && FB.editing();
@@ -617,7 +739,8 @@
     }
   });
 
-  function done(p, ref, missed = []) {
+  function done(p, ref, missed = [], count = 0) {
+    if (p.type === "archive") return doneArchive(p, ref, missed, count);
     const what = p.type === "correction" ? `your correction to ${p.personName}`
       : p.type === "memory" ? `your memory of ${p.personName}`
       : p.type === "document" ? `your ${files.length === 1 ? "file" : "files"}${p.personName ? ` about ${p.personName}` : ""}`
@@ -641,6 +764,25 @@
     $("[data-again]", box).onclick = () => location.assign(location.pathname + "#" + (p.type === "correction" ? "correct" : p.type));
   }
 
+  function doneArchive(p, ref, missed, count) {
+    const box = $(".ct-done");
+    const got = count - missed.length;
+    box.innerHTML = `<p class="ct-seal big" lang="he" aria-hidden="true">תודה</p>
+      <h2>${got ? `Thank you. ${got === 1 ? "Your file has" : `Your ${got} files have`} reached the archive.` : "The files did not come through."}</h2>
+      ${got ? `<p>${ref ? `It is archive item number ${esc(ref)}. ` : ""}Each file is now checked, described and labelled before it joins
+      the family archive. If something needs asking, the editor will write to you at <strong>${esc(p.from.email)}</strong>.</p>` : ""}
+      ${missed.length ? `<p class="ct-missed" role="alert"><strong>${missed.length === 1 ? "One file" : `${missed.length} files`} did not come through:</strong>
+      ${esc(missed.join(", "))}. Please send ${missed.length === 1 ? "it" : "them"} again with “Add to the family archive”${ref ? `, and mention item number ${esc(ref)}` : ""}.</p>` : ""}
+      <div class="ct-row"><button type="button" class="btn" data-again>Send something else</button>
+      <a class="btn ghost" href="index.html">Back to the home page <span class="arr">→</span></a></div>`;
+    form.hidden = true;
+    $(".ct-doors").hidden = true;
+    box.hidden = false;
+    box.focus();
+    box.scrollIntoView({ block: "center" });
+    $("[data-again]", box).onclick = () => location.assign(location.pathname + "#archive");
+  }
+
   /* ------------------------------------------------------------ start */
   ["name", "email", "relation"].forEach((k) => { const el = form.elements["f-" + k]; if (el && !el.value) el.value = store.get(k); });
   const q = new URLSearchParams(location.search);
@@ -654,6 +796,7 @@
   }
   else if (start === "memory") { open("memory"); if (who) chooseMemory(who); }
   else if (start === "document") { open("document"); if (who) chooseDocument(who); }
+  else if (start === "archive") { open("archive"); if (who) { A.people.push(who); drawPeople(); } }
   else if (start === "correct" || who) { open("correct"); if (who) chooseCorrect(who, true); }
   window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (panels[k]) open(k); });
   setupInbox();
