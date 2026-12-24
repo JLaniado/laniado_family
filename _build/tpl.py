@@ -18,6 +18,7 @@ NAV = [
     ("sifrei-kodesh.html", "Sifrei Kodesh", "sifrei", "ספרי קודש", "The family's books, Venice 1595 to Jerusalem 1933", "keli-yakar-1603.jpg", True),
     ("places.html", "Places", "places", "מקומות", "Aleppo, Tzefat, Venice, Jerusalem, Hebron and the Americas", "great-synagogue-aleppo.jpg", True),
     ("diaspora.html", "Diaspora", "diaspora", "תפוצות", "Where the family settled in the 20th century", "yitzchak-family.jpg", True),
+    ("family-archive.html", "The family archive", "archive", "ארכיון המשפחה", "Books, albums, letters and papers the family has sent, in full", "", True),
     ("hospital.html", "Laniado Hospital", "hospital", "בית החולים לניאדו", "The hospital in Netanya and the Laniados who funded it", "", False),
     ("records.html", "Records", "records", "רשומות", "Nineteen more Laniados, known from their gravestones", "nekudos-hakesef.jpg", False),
     ("contribute.html", "Help build the tree", "contribute", "הוסיפו ענף", "Correct a date, share a memory, or add your family's line", "", False),
@@ -64,7 +65,7 @@ def nav_html(prefix, active):
         if not _rest[-1]:
             continue
         cur = ' class="active" aria-current="page"' if key == active else ""
-        short = "Rabbis" if key == "rabbis" else label
+        short = {"rabbis": "Rabbis", "archive": "Archive"}.get(key, label)
         rows.append(f'      <a href="{prefix}{href}"{cur}>{short}</a>')
     return "\n".join(rows)
 
