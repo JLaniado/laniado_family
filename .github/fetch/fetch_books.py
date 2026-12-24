@@ -3,34 +3,40 @@ Drive copies) and save them in assets/books/. Prints what it tried."""
 import os, re, sys, time, urllib.request, urllib.parse
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
 BOOKS = {  # slug: (exact bytes of Jaime's copy, search terms)
-    "kli-yakar": (131558135, ["כלי יקר לאנייאדו", "כלי יקר לניאדו", "כלי יקר"]),
-    "kli-chemda": (90275514, ["כלי חמדה לאנייאדו", "כלי חמדה לניאדו", "כלי חמדה"]),
-    "kli-paz": (61399998, ["כלי פז לאנייאדו", "כלי פז לניאדו", "כלי פז"]),
+    "kli-yakar": (131558135, ["כלי יקר"]),
+    "kli-chemda": (90275514, ["כלי חמדה"]),
+    "kli-paz": (61399998, ["כלי פז"]),
     "hamaalot-lishlomo": (40344358, ["המעלות לשלמה", "מעלות לשלמה"]),
     "teruat-melech": (12829686, ["תרועת מלך", "תהלים תרועת מלך"]),
-    "magen-avraham": (11546165, ["מגן אברהם לאנייאדו", "מגן אברהם לניאדו"]),
-    "degel-machaneh-efraim": (11245618, ["דגל מחנה אפרים לאניאדו", "דגל מחנה אפרים לאנייאדו", "דגל מחנה אפרים"]),
+    "magen-avraham": (11546165, ["מגן אברהם"]),
+    "degel-machaneh-efraim": (11245618, ["דגל מחנה אפרים"]),
 }
 OUT = "assets/books"
 def get(url, method="GET"):
     req = urllib.request.Request(url, headers=UA, method=method)
     return urllib.request.urlopen(req, timeout=120)
-def search(term):
+import http.cookiejar
+_jar = http.cookiejar.CookieJar()
+_op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(_jar))
+def _fetch(url, data=None):
+    req = urllib.request.Request(url, data=data, headers=dict(UA, **({"Content-Type": "application/x-www-form-urlencoded"} if data else {})))
+    with _op.open(req, timeout=120) as r:
+        return r.read().decode("utf-8", "replace")
+def search(term, author="לאניאדו"):
     ids = []
-    for pat in ("https://hebrewbooks.org/home.aspx?search={q}", "https://www.hebrewbooks.org/home.aspx?stitle={q}",
-                "https://hebrewbooks.org/home.aspx?sdesc={q}"):
-        url = pat.format(q=urllib.parse.quote(term))
+    for auth in (author, "לניאדו", ""):
         try:
-            with get(url) as r:
-                html = r.read().decode("utf-8", "replace")
+            home = _fetch("https://hebrewbooks.org/home.aspx")
+            form = dict(re.findall(r'<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"', home))
+            form.update({"ctl00$cpMstr$txtsefer": term, "ctl00$cpMstr$author": auth, "ctl00$cpMstr$btnSearch": "Search", "ctl00$cpMstr$hfNumRows": "200"})
+            html = _fetch("https://hebrewbooks.org/home.aspx", urllib.parse.urlencode(form).encode())
         except Exception as e:
-            print(f"   search {url}: {e}"); continue
-        found = re.findall(r'href="(?:https?://(?:www\.)?hebrewbooks\.org)?/(\d{2,6})"', html)
-        found += re.findall(r'req=(\d{2,6})', html)
-        print(f"   search {url}: {len(html)} bytes, ids {sorted(set(found))[:30]}")
-        if not found:
-            print("   page start:", re.sub(r"\s+", " ", html[:600]))
+            print(f"   search {term!r}/{auth!r}: {e}"); continue
+        found = re.findall(r'href="(?:https?://(?:www\.)?hebrewbooks\.org)?/?(\d{2,6})"', html) + re.findall(r'req=(\d{2,6})', html)
+        found = [f for f in dict.fromkeys(found)]
+        print(f"   search {term!r}/{auth!r}: {len(html)} bytes, ids {found[:40]}")
         ids += found
+        if found: break
     return list(dict.fromkeys(ids))
 def size_of(i):
     url = f"https://download.hebrewbooks.org/downloadhandler.ashx?req={i}"
@@ -71,3 +77,9 @@ for slug, (want, terms) in BOOKS.items():
 print("FOUND", found)
 missing = [s for s in BOOKS if s not in found]
 print("MISSING", missing)
+
+try:
+    t = _fetch("https://hebrewbooks.org/virtmedia/TermsofUse111925_.html")
+    print("TERMS:", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))[:6000])
+except Exception as e:
+    print("TERMS ERR", e)
