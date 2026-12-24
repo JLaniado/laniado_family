@@ -1,0 +1,42 @@
+name: Fetch the family's books (one-off)
+# Temporary: Jaime asked on 2026-12-24 for the seven large sefarim to be fetched from HebrewBooks.org
+# into the books pull request. Deleted after it runs.
+on:
+  push:
+    branches: [tools/fetch-books]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/family-books
+      - uses: actions/checkout@v4
+        with:
+          ref: tools/fetch-books
+          path: tool
+          sparse-checkout: .github/fetch
+      - name: Find and download the books
+        run: python3 tool/.github/fetch/fetch_books.py
+      - name: Split Keli Yakar under GitHub's 100 MB limit
+        run: |
+          if [ -f assets/books/kli-yakar.pdf ]; then
+            sudo apt-get install -y -qq qpdf >/dev/null
+            n=$(qpdf --show-npages assets/books/kli-yakar.pdf); h=$((n / 2))
+            qpdf assets/books/kli-yakar.pdf --pages . 1-$h -- assets/books/kli-yakar-1.pdf
+            qpdf assets/books/kli-yakar.pdf --pages . $((h + 1))-z -- assets/books/kli-yakar-2.pdf
+            echo "Keli Yakar: $n pages, split at $h"; ls -l assets/books/kli-yakar-*.pdf
+            rm assets/books/kli-yakar.pdf
+          fi
+          ls -l assets/books
+      - name: Commit them to the books branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/books
+          if git diff --cached --quiet; then echo "Nothing found to add."; exit 0; fi
+          big=$(find assets/books -size +99M); [ -z "$big" ] || { echo "::error::Too large: $big"; exit 1; }
+          git commit -m "Add the large sefarim from HebrewBooks.org (same files as Jaime's Drive copies)"
+          git push origin HEAD:feature/family-books
