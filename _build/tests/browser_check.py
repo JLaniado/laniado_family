@@ -36,8 +36,16 @@ def family_flow(browser, base, size, w, h):
     page.on("pageerror", lambda e: errors.append(f"script error: {e}"))
     page.on("console", lambda m: errors.append(f"console error: {m.text}")
             if m.type == "error" and not outside(m.text + " " + (m.location or {}).get("url", ""), base) else None)
-    start = "enrique-laniado-seade-1-1"
     try:
+        # start from someone with one parent (who has parents of their own) and a husband or wife, whoever
+        # that is on the tree today, so a child, a brother or sister and a new parent can all be added
+        page.goto(base + "contribute.html", wait_until="load")
+        pick = page.evaluate("""() => { const P = window.LANIADO_PEOPLE, by = new Map(P.map((p) => [p.id, p]));
+          const p = P.find((q) => (q.parents || []).length === 1 && (q.spouses || []).length && (by.get(q.parents[0]).parents || []).length);
+          return p && [p.id, p.spouses[0], p.parents[0]]; }""")
+        if not pick:
+            raise RuntimeError("no one on the tree to start the test from")
+        start, spouse, parent = pick
         page.goto(base + f"contribute.html?anchor={start}#line", wait_until="load")
         form = ".fb-form"
 
@@ -58,20 +66,21 @@ def family_flow(browser, base, size, w, h):
         add(f"t:{start}", "child", "Test Child Two")
         add("n:n1", "sibling", "Test Sibling")
         add("n:n1", "spouse", "Test Partner", {"[data-f=kind]": "partner"})
-        add("n:n1", "cousin", "Test Cousin", {"[data-f=text]": "through the other side"})
+        # "not in the list": the editor places them, whatever aunts and uncles the tree has by now
+        add("n:n1", "cousin", "Test Cousin", {"[data-f=via]": "", "[data-f=text]": "through the other side"})
         add(f"t:{start}", "parent", "Test Grandmother")
         cards = page.locator(".fb-card.fb-new").count()
         if cards != 6:
             errors.append(f"Add your family: {cards} relatives listed, expected 6")
         d = page.evaluate("JSON.parse(localStorage.getItem('laniado-ct-family-draft'))")
         people = {q["en"]: q for q in d["people"]}
-        if [r.get("id") for r in people["Test Child One"].get("parents", [])] != [start, "linda-cohen-1-2"]:
+        if [r.get("id") for r in people["Test Child One"].get("parents", [])] != [start, spouse]:
             errors.append(f"Add your family: a child should have both parents: {people['Test Child One'].get('parents')}")
-        if [r.get("id") for r in people["Test Sibling"].get("parents", [])] != [start, "linda-cohen-1-2"]:
+        if [r.get("id") for r in people["Test Sibling"].get("parents", [])] != [start, spouse]:
             errors.append(f"Add your family: a brother or sister should share the parents: {people['Test Sibling'].get('parents')}")
         if (people["Test Cousin"].get("related") or {}).get("how") != "cousin":
             errors.append("Add your family: a cousin with no known aunt or uncle should be left for the editor")
-        if [l["child"] for l in d.get("links", [])] != [start] or people["Test Grandmother"].get("spouses", [{}])[0].get("id") != "y3-1":
+        if [l["child"] for l in d.get("links", [])] != [start] or people["Test Grandmother"].get("spouses", [{}])[0].get("id") != parent:
             errors.append(f"Add your family: a new parent should join the child and the other parent: {d.get('links')}")
         if size == "phone":
             over = page.evaluate("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth")
