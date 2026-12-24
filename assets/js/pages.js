@@ -70,7 +70,8 @@
         : `<div class="tp${lost ? " lost" : ""}"><span class="tp-he" lang="he" dir="rtl">${esc(d.he)}</span><span class="tp-rule"></span><span class="tp-by">${esc(d.who)}</span><span class="tp-yr">${lost ? "lost" : esc(d.printed)}</span></div>`;
       const rows = lost
         ? [["Author", esc(d.who)], ["What is known", esc(d.note)]]
-        : [["Author", d.href ? `<a href="${esc(d.href)}">${esc(d.who)}</a>` : esc(d.who)], ["Subject", esc(d.subj)], ["Written", esc(d.written)], ["Printed", esc(d.printed)]];
+        : [["Author", d.href ? `<a href="${esc(d.href)}">${esc(d.who)}</a>` : esc(d.who)], ["Subject", esc(d.subj)], ["Written", esc(d.written)], ["Printed", esc(d.printed)],
+           ["Read it", d.read ? `<a class="read-pdf" href="${esc(root + d.read)}" target="_blank" rel="noopener">The ${esc(d.readEd)} printing</a> <span class="read-ed">PDF, ${esc(d.readPp)} pages, ${esc(d.readMb)} MB</span>` : ""]];
       dl.innerHTML = rows.filter((r) => r[1] && r[1] !== "—").map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
       history.replaceState(null, "", "#" + b.id);
     };

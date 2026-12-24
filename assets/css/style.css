@@ -2320,3 +2320,14 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
 .ct-file-err { color: #9b2c1f; border-bottom: 0 !important; }
 @media (max-width: 1000px) and (min-width: 721px) { .ct-doors { grid-template-columns: repeat(2, 1fr); } }
 .ct-done .ct-missed { color: #9b2c1f; margin-top: 14px; }
+
+/* Sifrei Kodesh: books that can be read on the site */
+.book[data-read]::after {
+  content: ""; position: absolute; top: -6px; right: 22%; width: 7px; height: 30px;
+  background: var(--gold, #b08a3e); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+.read-pdf { font-family: var(--sans); font-size: 14px; font-weight: 500; }
+.read-ed { display: block; font-family: var(--sans); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.spread dd .read-ed { display: inline; margin-left: 6px; }
+.read-list li { line-height: 26px; }
