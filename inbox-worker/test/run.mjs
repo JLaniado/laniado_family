@@ -153,3 +153,4 @@ assert.ok(!readable.includes("<b>"), "HTML is shown as text");
 assert.equal((filed[1].body.match(/````/g) || []).length, 2, "the data block cannot be broken out of");
 console.log("worker: all checks passed;", filed.map((i) => `#${i.number} ${i.title} [${i.labels}]`).join(" | "));
 if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(filed, null, 2));
+await import("./family.mjs");

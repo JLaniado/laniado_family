@@ -27,6 +27,75 @@ def outside(text, base):
     return bool(urls) and ("CORS policy" in text or "Failed to load resource" in text or "net::ERR_" in text)
 
 
+def family_flow(browser, base, size, w, h):
+    """Add your family: relatives of every kind around someone on the tree, then the draft on the tree as preliminary."""
+    ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
+                              is_mobile=(size == "phone"), has_touch=(size == "phone"))
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(f"script error: {e}"))
+    page.on("console", lambda m: errors.append(f"console error: {m.text}")
+            if m.type == "error" and not outside(m.text + " " + (m.location or {}).get("url", ""), base) else None)
+    start = "enrique-laniado-seade-1-1"
+    try:
+        page.goto(base + f"contribute.html?anchor={start}#line", wait_until="load")
+        form = ".fb-form"
+
+        def add(on, rel, name, extra=None):
+            if on:
+                page.click(f'.fb-card[data-key="{on}"] .fb-plus')
+            page.select_option(f"{form} [data-f=rel]", rel)
+            for sel, val in (extra or {}).items():
+                el = page.locator(f"{form} {sel}")
+                if el.evaluate("e => e.tagName") == "SELECT":
+                    el.select_option(val)
+                else:
+                    el.fill(val)
+            page.fill(f'{form} [data-n="en"]', name)
+            page.click(f"{form} [data-ok]")
+
+        add(None, "child", "Test Child One", {"[data-n='born.year']": "2025"})
+        add(f"t:{start}", "child", "Test Child Two")
+        add("n:n1", "sibling", "Test Sibling")
+        add("n:n1", "spouse", "Test Partner", {"[data-f=kind]": "partner"})
+        add("n:n1", "cousin", "Test Cousin", {"[data-f=text]": "through the other side"})
+        add(f"t:{start}", "parent", "Test Grandmother")
+        cards = page.locator(".fb-card.fb-new").count()
+        if cards != 6:
+            errors.append(f"Add your family: {cards} relatives listed, expected 6")
+        d = page.evaluate("JSON.parse(localStorage.getItem('laniado-ct-family-draft'))")
+        people = {q["en"]: q for q in d["people"]}
+        if [r.get("id") for r in people["Test Child One"].get("parents", [])] != [start, "linda-cohen-1-2"]:
+            errors.append(f"Add your family: a child should have both parents: {people['Test Child One'].get('parents')}")
+        if [r.get("id") for r in people["Test Sibling"].get("parents", [])] != [start, "linda-cohen-1-2"]:
+            errors.append(f"Add your family: a brother or sister should share the parents: {people['Test Sibling'].get('parents')}")
+        if (people["Test Cousin"].get("related") or {}).get("how") != "cousin":
+            errors.append("Add your family: a cousin with no known aunt or uncle should be left for the editor")
+        if [l["child"] for l in d.get("links", [])] != [start] or people["Test Grandmother"].get("spouses", [{}])[0].get("id") != "y3-1":
+            errors.append(f"Add your family: a new parent should join the child and the other parent: {d.get('links')}")
+        if size == "phone":
+            over = page.evaluate("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth")
+            if over > 2:
+                errors.append(f"Add your family: the form is {over}px wider than a phone screen")
+        page.locator(".fb").screenshot(path=os.path.join(SHOTS, f"family-builder-{size}.png"))
+
+        page.goto(base + "family-tree.html?draft=1", wait_until="load")
+        page.wait_for_timeout(3600)
+        drawn = page.locator("g.tn.pending").count()
+        if drawn != 5:
+            errors.append(f"Preliminary view: {drawn} suggested people drawn, expected 5 (the cousin waits for the editor)")
+        box = page.locator(".ex-pending")
+        if not box.is_visible() or "Test Cousin" not in box.inner_text():
+            errors.append("Preliminary view: the note listing the suggestion is missing")
+        if not page.evaluate("location.hash.startsWith('#pending-draft-')"):
+            errors.append("Preliminary view: the tree did not open on the suggested people")
+        page.screenshot(path=os.path.join(SHOTS, f"family-draft-tree-{size}.png"))
+    except Exception as e:  # a step that couldn't be done is a problem to report, not a crash
+        errors.append(f"Add your family: {type(e).__name__}: {str(e).splitlines()[0]}")
+    ctx.close()
+    return [f"family flow ({size}): {e}" for e in errors]
+
+
 def main():
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=SITE))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -58,6 +127,7 @@ def main():
                 problems += [f"{rel} ({size}): {e}" for e in errors]
                 page.close()
             ctx.close()
+            problems += family_flow(browser, base, size, w, h)
         browser.close()
     server.shutdown()
     print(f"checked {len(pages)} pages at {', '.join(SIZES)} widths")

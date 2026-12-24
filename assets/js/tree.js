@@ -4,7 +4,8 @@
    line of descent back to Spain, branch highlighting, a minimap,
    generation bands, keyboard and touch. Data: family-data.js.
    =================================================================== */
-(function () {
+// pending.js may first add the relatives a visitor has suggested, drawn as preliminary
+(window.LANIADO_PENDING || Promise.resolve()).catch(() => {}).then(function () {
   "use strict";
   const F = window.LANIADO_FAMILY;
   const host = document.querySelector(".explorer");
@@ -151,6 +152,7 @@
     const cls = ["tn", "b-" + n.branch];
     if (n.founder) cls.push("founder");
     if (n.chief) cls.push("chief");
+    if (n.pending) cls.push("pending");
     const g = el("g", { class: cls.join(" "), "data-id": n.id });
     const inner = el("g", { class: "tn-in" }, g);
     el("rect", { class: "shadow", x: 2, y: 6, width: W, height: H, rx: 6, filter: "url(#tn-soft)" }, inner);
@@ -166,8 +168,9 @@
     else if (n.heLatin) fit(el("text", { class: "hel", x: W - 12, y: 26, "text-anchor": "end" }, inner), n.heLatin, n.gen ? W - 52 : W - 26);
     fit(el("text", { class: "en", x: 14, y: hasHe ? 49 : 36 }, inner), label(n), W - 26);
     if (n.title) fit(el("text", { class: "ti", x: 14, y: hasHe ? 65 : 52 }, inner), n.title, W - 26);
-    if (n.dates) fit(el("text", { class: "dt", x: 14, y: H - 10 }, inner), n.dates, n.link ? W - 90 : W - 26);
+    if (n.dates) fit(el("text", { class: "dt", x: 14, y: H - 10 }, inner), n.dates, n.link || n.pending ? W - 96 : W - 26);
     if (n.link) { const p = el("text", { class: "prof", x: W - 12, y: H - 10, "text-anchor": "end" }, inner); p.textContent = "Profile →"; }
+    if (n.pending) { const p = el("text", { class: "pend", x: W - 12, y: H - 10, "text-anchor": "end" }, inner); p.textContent = "preliminary"; }
     if (n.children.length) {
       const pill = el("g", { class: "pill", transform: `translate(${W / 2},${H})`, "data-toggle": n.id }, inner);
       el("rect", { x: -20, y: -9, width: 40, height: 18, rx: 9 }, pill);
@@ -234,6 +237,7 @@
         const cls = ["tl", "b-" + n.branch];
         if (n.uncertain) cls.push("uncertain");
         if (n.rel === "in-law") cls.push("inlaw");
+        if (n.pending) cls.push("pending");
         const path = el("path", { class: cls.join(" ") }, gLinks);
         links.set(n.id, path);
       }
@@ -441,7 +445,7 @@
     const chain = lineage(n);
     const ex = extras.filter((e) => e.from === n.id || e.to === n.id);
     const notes = [];
-    if (n.rel === "in-law") notes.push("Joined the family by marriage.");
+    if (n.rel === "in-law" && !n.pending) notes.push("Joined the family by marriage.");
     if (n.uncertain) notes.push("The sources are not certain of this link, so it is drawn dashed.");
     ex.forEach((e) => notes.push(e.from === n.id ? e.fromLabel || e.label : e.label));
     const kids = n.children;
@@ -454,6 +458,7 @@
       ${n.title ? `<p class="dr-title">${esc(n.title)}</p>` : ""}
       ${n.dates ? `<p class="dr-dates">${esc(n.dates)}</p>` : ""}
       ${n.desc ? `<p class="dr-desc">${esc(n.desc)}</p>` : ""}
+      ${n.pending ? pendingNote(n) : ""}
       ${notes.length ? `<p class="dr-note">${notes.map(esc).join(" ")}</p>` : ""}
       ${n.link ? `<a class="btn dr-btn" href="${esc(n.link)}">Read the full profile <span class="arr">→</span></a>` : ""}
       ${mems.length ? `<p class="dr-h">From the family · ${mems.length}</p>${mems.map((m) => `<blockquote class="dr-mem"><p>${esc(m.text)}</p><footer>${esc(m.by || "A family member")}${m.date ? `, ${esc(m.date)}` : ""}</footer></blockquote>`).join("")}` : ""}
@@ -461,15 +466,28 @@
       ${kids.length ? `<p class="dr-h">${kids.length === 1 ? "Child" : "Children"}${kids.some((k) => k.rel === "in-law") ? " and sons-in-law" : ""} · ${kids.length}</p><div class="dr-kids">${kids.map((k) => `<button type="button" class="b-${k.branch}" data-go="${k.id}"><i></i>${esc(label(k))}</button>`).join("")}</div>` : ""}
     `;
     const q = encodeURIComponent(n.id);
+    if (n.pending) { drFoot.innerHTML = ""; drBody.scrollTop = 0; live.textContent = `${label(n)}, suggested, preliminary.`; return; }
     drFoot.innerHTML = `
       <p class="df-h">Know this family? <span>Help build the tree</span></p>
-      <a class="df-line" href="contribute.html?anchor=${q}#line"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 4 4h4M6 3v14M14 13l-2.5-2.5M14 13l-2.5 2.5"/></svg>My family comes from here<span class="arr">→</span></a>
+      <a class="df-line" href="contribute.html?anchor=${q}#line"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 4 4h4M6 3v14M14 13l-2.5-2.5M14 13l-2.5 2.5"/></svg>Add relatives of ${esc(label(n))}<span class="arr">→</span></a>
       <div class="df-row">
         <a href="contribute.html?person=${q}#correct"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 3.5l3 3L7 16H4v-3z"/></svg>Suggest a correction</a>
         <a href="contribute.html?person=${q}#memory"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12v8H9l-4 3v-3H4z"/></svg>Share a memory</a>
       </div>`;
     drBody.scrollTop = 0;
     live.textContent = `${label(n)}${n.title ? ", " + n.title : ""}. ${genText(n)}. ${n.desc || ""}`;
+  }
+  function pendingNote(n) {
+    const p = n.pending;
+    const tie = { adopted: "Adopted.", step: "A stepchild.", foster: "A foster child." }[p.tie] || "";
+    const what = p.kind === "draft" ? "In your draft, not sent yet."
+      : p.state === "approved" ? `Suggestion ${esc(p.ref)}. The editor has approved it, and it joins the family's record shortly.`
+      : `Suggestion ${esc(p.ref)}, waiting for the editor's review.`;
+    const edit = p.kind === "draft" ? "contribute.html?resume#line"
+      : `contribute.html?edit=${encodeURIComponent(p.ref)}${p.kind === "shared" ? `&key=${encodeURIComponent(p.key)}` : ""}#line`;
+    return `<div class="dr-pend"><p><strong>Preliminary.</strong> ${what} It isn't part of the family's record yet,
+      and only people with the suggestion see it. ${tie}${n.rel === "in-law" ? " Joins the family by marriage." : ""}</p>
+      ${p.state === "approved" ? "" : `<a class="btn dr-btn" href="${edit}">${p.kind === "draft" ? "Back to your draft" : "Change this suggestion"} <span class="arr">→</span></a>`}</div>`;
   }
   function closeDrawer() {
     drawer.classList.remove("on");
@@ -722,4 +740,4 @@
     document.fonts.load('10.5px "Instrument Sans"', "1604")
   ]).catch(() => {}) : Promise.resolve();
   Promise.race([faces, new Promise((r) => setTimeout(r, 2500))]).then(start);
-})();
+});
