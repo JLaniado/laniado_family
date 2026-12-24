@@ -22,7 +22,7 @@ def outline(n, depth=0):
         bits += f'<span class="o-d">{n["dates"]}</span>'
     if n.get("rel") == "in-law":
         sp = FAM.NODES.get(n.get("spouse") or "")
-        bits += f'<span class="o-d">married to {sp["en"]}</span>' if sp else '<span class="o-d">by marriage</span>'
+        bits += f'<span class="o-d">married to {"a daughter" if sp["en"] == "(daughter)" else sp["en"]}</span>' if sp else '<span class="o-d">by marriage</span>'
     kids = n.get("children", [])
     if not kids:
         return f'<li class="leaf">{bits}</li>'
