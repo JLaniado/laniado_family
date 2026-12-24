@@ -15,6 +15,8 @@ contribute.html ──POST /submit──► Worker ──► issue in laniado_fa
 | Path | What it is |
 |---|---|
 | `src/index.js` | The Worker: `/submit`, `/upload` (one attached file, by a signed link from `/submit`), `/finish`, `/config`, `/github-hook`, `/health` |
+| `src/family.js` | Family suggestions ("Add your family"): their checks and summary, and `/pending` and `/pending/update`, which let the sender see the suggestion on the tree as preliminary and change it until it is approved, with the edit key kept in the private issue |
+| `test/family.mjs` | Local test of family suggestions (run by `test/run.mjs`) |
 | `wrangler.toml` | Its name and settings (inbox repository, site address, allowed origin) |
 | `scripts/turnstile.mjs` | Creates the Cloudflare Turnstile widget (the robot check on the forms) |
 | `scripts/webhook.mjs` | Connects the inbox repository's webhook to the Worker |

@@ -101,7 +101,7 @@ below = f"""
       <p>Is a date wrong, a marriage missing, or your own family not here yet? Send it to the family's editor.
       Every suggestion is checked before it joins the tree.</p>
     </div>
-    <div class="ct-row"><a class="btn" href="contribute.html#line">Add your line <span class="arr">→</span></a>
+    <div class="ct-row"><a class="btn" href="contribute.html#line">Add your family <span class="arr">→</span></a>
     <a class="btn ghost" href="contribute.html#correct">Suggest a correction</a>
     <a class="btn ghost" href="contribute.html#memory">Share a memory</a></div>
   </div>
@@ -112,4 +112,5 @@ page("family-tree.html", "Family tree — The Laniado Family",
      "Explore the Laniado family tree: ninety people from Shmuel HaRishon, an exile from Spain, to the 20th century in Israel and the Americas.",
      "tree", explorer + below,
      "Genealogy from <em>Likutei HaMelitz</em>, [[לקדושים אשר בארץ]] (<em>LaKedoshim Asher BaAretz</em>) and family members.",
-     main_class="full", scripts=("assets/js/family-data.js", "assets/js/tree.js"), progress=False)
+     main_class="full", head_extra='<link rel="stylesheet" href="assets/css/family.css">\n', progress=False,
+     scripts=("assets/js/family-data.js", "assets/js/inbox-config.js", "assets/js/pending.js", "assets/js/tree.js"))
