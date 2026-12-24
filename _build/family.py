@@ -125,15 +125,17 @@ def layout(people):
 
 
 def sort_key(people, pid, how):
-    r = people[pid]
+    """Order siblings by "order", then birth year, then name. Someone who married into the family
+    sorts straight after the person they married, so the two are drawn side by side."""
+    def own(p):
+        r = people[p]
+        year = r.get("born", {}).get("year") if isinstance(r.get("born"), dict) else None
+        y = int(re.sub(r"\D", "", str(year))[:4] or 9999) if year else 9999
+        return (r.get("order", 999), y, r.get("en", ""))
     h = how.get(pid)
     if isinstance(h, tuple):
-        base = people[h[1]].get("order", 999) + 0.5
-    else:
-        base = r.get("order", 999)
-    year = r.get("born", {}).get("year") if isinstance(r.get("born"), dict) else None
-    y = int(re.sub(r"\D", "", str(year))[:4] or 9999) if year else 9999
-    return (base, y, r.get("en", ""))
+        return own(h[1]) + (1,) + own(pid)
+    return own(pid) + (0, 0, 0, "")
 
 
 def display_dates(r):
@@ -177,6 +179,9 @@ def build(people, memories=None):
             n["rel"] = "in-law"
         if isinstance(h, tuple):
             n["spouse"] = h[1]
+        married = [x for x in r.get("spouses", []) if x in people]
+        if married:
+            n["married"] = married
         if r.get("parents") and isinstance(r["parents"][0], dict) and r["parents"][0].get("certainty") == "uncertain":
             n["uncertain"] = True
         if memories and memories.get(pid):
