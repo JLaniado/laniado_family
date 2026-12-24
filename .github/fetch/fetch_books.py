@@ -35,6 +35,11 @@ def search(term, author="לאניאדו"):
         found = re.findall(r'href="(?:https?://(?:www\.)?hebrewbooks\.org)?/?(\d{2,6})"', html) + re.findall(r'req=(\d{2,6})', html)
         found = [f for f in dict.fromkeys(found)]
         print(f"   search {term!r}/{auth!r}: {len(html)} bytes, ids {found[:40]}")
+        if not found and auth == "" and not globals().get("_dumped"):
+            globals()["_dumped"] = 1
+            body = re.sub(r"<script.*?</script>|<style.*?</style>", "", html, flags=re.S)
+            print("   RESULT LINKS", sorted(set(re.findall(r'(?:href|onclick)="([^"]{0,160})"', body)))[:80])
+            i = body.find(term); print("   AROUND", re.sub(r"\s+", " ", body[max(0, i-1500):i+1500]))
         ids += found
         if found: break
     return list(dict.fromkeys(ids))
@@ -80,6 +85,7 @@ print("MISSING", missing)
 
 try:
     t = _fetch("https://hebrewbooks.org/virtmedia/TermsofUse111925_.html")
-    print("TERMS:", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))[:6000])
+    t = re.sub(r"<style.*?</style>", "", t, flags=re.S)
+    print("TERMS:", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))[:12000])
 except Exception as e:
     print("TERMS ERR", e)
