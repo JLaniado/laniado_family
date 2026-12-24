@@ -1,9 +1,20 @@
 {
   "id": "y3-1",
   "en": "Isaac",
+  "born": {
+    "year": "1929",
+    "place": "Mexico City"
+  },
+  "died": {
+    "year": "2013",
+    "place": "Mexico City"
+  },
   "desc": "Child of Jacobo and Maria Laniado, Mexico City. The family remembers about thirteen children; this is one of those named so far.",
   "parents": [
     "y3"
+  ],
+  "spouses": [
+    "raquel-saade-lobaton-5-1"
   ],
   "order": 1,
   "branch": "malchi",
