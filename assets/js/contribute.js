@@ -541,8 +541,9 @@
   /* ------------------------------------------------------------ attachments */
   const FILE_OK = /^(image\/(jpeg|png|webp|gif|heic|heif|tiff)|application\/pdf)$/;
   const MAX_FILES = 6, MAX_FILE = 10 * 1024 * 1024, MAX_TOTAL = 25 * 1024 * 1024;
-  const files = [];           // { name, type, size, data (base64) }
-  const fileList = $(".ct-filelist");
+  const files = [];           // { name, type, size, data (base64), from (the chosen file's name and size), url (thumbnail) }
+  // the photo form's own list: the archive form above has a list of the same class
+  const fileList = $(".ct-files .ct-filelist");
   const fileInput = form.elements.files;
   const kb = (n) => n < 1024 * 1024 ? `${Math.round(n / 1024)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
   const typeOf = (f) => f.type || (/\.hei[cf]$/i.test(f.name) ? "image/heic" : "");
@@ -560,28 +561,37 @@
       return blob && blob.size < f.size ? new File([blob], f.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : f;
     } catch { return f; }
   }
-  function drawFiles(msg) {
-    fileList.innerHTML = files.map((f, i) => `<li><span>${esc(f.name)}</span><span class="ct-hint">${kb(f.size)}</span>
+  const filesCount = $(".ct-files-count");
+  function drawFiles(msg, busy) {
+    fileList.innerHTML = files.map((f, i) => `<li>${f.url ? `<img class="ct-thumb" src="${f.url}" alt="">` : `<span class="ct-thumb ct-thumb-doc" aria-hidden="true">${/pdf/.test(f.type) ? "PDF" : "IMG"}</span>`}
+      <span>${esc(f.name)}</span><span class="ct-hint">${kb(f.size)}</span>
       <button type="button" data-file-x="${i}" aria-label="Remove ${esc(f.name)}">remove</button></li>`).join("") +
+      (busy ? `<li class="ct-file-busy" role="status">Adding ${esc(busy)}…</li>` : "") +
       (msg ? `<li class="ct-file-err" role="alert">${esc(msg)}</li>` : "");
+    if (filesCount) filesCount.textContent = files.length ? `${files.length} ${files.length === 1 ? "file" : "files"} added. Choose more, or send.` : "";
   }
   fileInput.addEventListener("change", async () => {
     let msg = "";
-    for (const raw of [...fileInput.files]) {
+    const chosen = [...fileInput.files];
+    fileInput.value = "";
+    for (const raw of chosen) {
       if (files.length >= MAX_FILES) { msg = `Up to ${MAX_FILES} files at a time.`; break; }
+      if (files.some((x) => x.from === raw.name + "|" + raw.size)) { msg = `“${raw.name}” is already added.`; continue; }
       const t = typeOf(raw);
       if (!FILE_OK.test(t)) { msg = `“${raw.name}” is not a photo or PDF.`; continue; }
+      drawFiles(msg, raw.name);
       const f = await shrink(raw.type ? raw : new File([raw], raw.name, { type: t }));
       if (f.size > MAX_FILE) { msg = `“${raw.name}” is larger than 10 MB. Please send a smaller copy.`; continue; }
       if (files.reduce((n, x) => n + x.size, 0) + f.size > MAX_TOTAL) { msg = "Together the files are over 25 MB. Please send the rest separately."; break; }
-      files.push({ name: f.name, type: f.type, size: f.size, data: toB64(await f.arrayBuffer()) });
+      const url = /^image\/(jpeg|png|webp|gif)$/.test(f.type) ? URL.createObjectURL(f) : "";
+      files.push({ name: f.name, type: f.type, size: f.size, data: toB64(await f.arrayBuffer()), from: raw.name + "|" + raw.size, url });
+      drawFiles(msg);
     }
-    fileInput.value = "";
     drawFiles(msg);
   });
   fileList.addEventListener("click", (e) => {
     const b = e.target.closest("[data-file-x]");
-    if (b) { files.splice(+b.dataset.fileX, 1); drawFiles(); }
+    if (b) { const [gone] = files.splice(+b.dataset.fileX, 1); if (gone && gone.url) URL.revokeObjectURL(gone.url); drawFiles(); }
   });
 
   /* ------------------------------------------------------------ family (family-builder.js) */
@@ -727,6 +737,7 @@
       if (out.finish) await fetch(INBOX + out.finish, { method: "POST" }).catch(() => {});
       if (out.key) { FB.remember(out.ref, out.key, p); doneFamily(p, out.ref, missed, out.key, !!out.changed); }
       else done(p, out.ref, missed);
+      files.forEach((f) => f.url && URL.revokeObjectURL(f.url));
       files.length = 0;
       drawFiles();
     } catch (err) {

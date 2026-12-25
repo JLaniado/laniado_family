@@ -2384,3 +2384,10 @@ p.ct-hint { margin: 0 0 14px; max-width: 46em; }
 .read-ed { display: block; font-family: var(--sans); font-size: 12px; color: var(--ink-3); white-space: nowrap; }
 .spread dd .read-ed { display: inline; margin-left: 6px; }
 .read-list li { line-height: 26px; }
+
+/* the photo form's chosen files: a thumbnail, the name, the size and remove */
+.ct-files .ct-filelist li { align-items: center; }
+.ct-thumb { flex: none; width: 48px; height: 48px; border-radius: 4px; object-fit: cover; background: rgba(0,0,0,.06); }
+.ct-thumb-doc { display: grid; place-items: center; font-family: var(--sans); font-size: 11px; color: var(--ink-3); }
+.ct-file-busy { color: var(--ink-3); font-style: italic; }
+.ct-files-count:empty { display: none; }

@@ -199,6 +199,7 @@ body = f"""
       <label class="btn ghost ct-files-pick">+ Choose files<input type="file" name="files" multiple
         accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/tiff,application/pdf,.heic,.heif"></label>
       <ul class="ct-filelist"></ul>
+      <p class="ct-hint ct-files-count" aria-live="polite"></p>
     </section>
     <section class="ct-you" aria-labelledby="t-you" hidden>
       <h2 class="ct-h" id="t-you">About you</h2>
