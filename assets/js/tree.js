@@ -445,7 +445,10 @@
     const chain = lineage(n);
     const ex = extras.filter((e) => e.from === n.id || e.to === n.id);
     const notes = [];
-    if (n.rel === "in-law" && !n.pending) notes.push("Joined the family by marriage.");
+    // husbands and wives: someone who married in is drawn beside the person they married, and both
+    // drawers name the other, so each can be reached from the other
+    const married = (n.married || (n.spouse ? [n.spouse] : [])).map((id) => byId.get(id)).filter(Boolean);
+    if (n.rel === "in-law" && !n.pending && !married.length) notes.push("Joined the family by marriage.");
     if (n.uncertain) notes.push("The sources are not certain of this link, so it is drawn dashed.");
     ex.forEach((e) => notes.push(e.from === n.id ? e.fromLabel || e.label : e.label));
     const kids = n.children;
@@ -458,12 +461,13 @@
       ${n.title ? `<p class="dr-title">${esc(n.title)}</p>` : ""}
       ${n.dates ? `<p class="dr-dates">${esc(n.dates)}</p>` : ""}
       ${n.desc ? `<p class="dr-desc">${esc(n.desc)}</p>` : ""}
+      ${married.length ? `<p class="dr-h">${n.rel === "in-law" ? "Joined the family by marriage to" : "Married to"}</p><div class="dr-kids dr-married">${married.map((m) => `<button type="button" class="b-${m.branch}" data-go="${m.id}"><i></i>${esc(label(m))}</button>`).join("")}</div>` : ""}
       ${n.pending ? pendingNote(n) : ""}
       ${notes.length ? `<p class="dr-note">${notes.map(esc).join(" ")}</p>` : ""}
       ${n.link ? `<a class="btn dr-btn" href="${esc(n.link)}">Read the full profile <span class="arr">→</span></a>` : ""}
       ${mems.length ? `<p class="dr-h">From the family · ${mems.length}</p>${mems.map((m) => `<blockquote class="dr-mem"><p>${esc(m.text)}</p><footer>${esc(m.by || "A family member")}${m.date ? `, ${esc(m.date)}` : ""}</footer></blockquote>`).join("")}` : ""}
       ${chain.length > 1 ? `<p class="dr-h">Line of descent, from Spain</p><ol class="dr-chain">${chain.map((x) => `<li class="b-${x.branch}${x === n ? " me" : ""}">${x === n ? `<strong>${esc(label(x))}</strong>` : `<button type="button" data-go="${x.id}">${esc(label(x))}</button>`}${x.title && x !== n ? ` <span class="t">${esc(x.title.split(" · ")[0])}</span>` : ""}${x.rel === "in-law" ? "<em>by marriage</em>" : ""}${x.uncertain ? "<em>link uncertain</em>" : ""}</li>`).join("")}</ol>` : ""}
-      ${kids.length ? `<p class="dr-h">${kids.length === 1 ? "Child" : "Children"}${kids.some((k) => k.rel === "in-law") ? " and sons-in-law" : ""} · ${kids.length}</p><div class="dr-kids">${kids.map((k) => `<button type="button" class="b-${k.branch}" data-go="${k.id}"><i></i>${esc(label(k))}</button>`).join("")}</div>` : ""}
+      ${kids.length ? `<p class="dr-h">${kids.length === 1 ? "Child" : "Children"}${kids.some((k) => k.rel === "in-law") ? (kids.some((k) => k.rel === "in-law" && k.spouse) ? " and their husbands and wives" : " and sons-in-law") : ""} · ${kids.length}</p><div class="dr-kids">${kids.map((k) => `<button type="button" class="b-${k.branch}" data-go="${k.id}"><i></i>${esc(label(k))}</button>`).join("")}</div>` : ""}
     `;
     const q = encodeURIComponent(n.id);
     if (n.pending) { drFoot.innerHTML = ""; drBody.scrollTop = 0; live.textContent = `${label(n)}, suggested, preliminary.`; return; }

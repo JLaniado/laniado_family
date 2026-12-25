@@ -25,16 +25,32 @@ books = [
 YEAR = [1595, 1602, 1603, 1614, 1618, 1656, 1774, 1774, 1774, 1862, 1900, 1900, 1901, 1922, 1925, 1927, 1933]
 LEATHER = ["#6e1f1c", "#7c5418", "#6e1f1c", "#5f4320", "#7c5418", "#6e1f1c", "#4f1717", "#5a1a19", "#4f1717",
            "#62302a", "#4f1717", "#3b2a20", "#6a2a1e", "#2e4a35", "#34503b", "#2b4433", "#24392b"]
-# Books that can be read on the site: index in `books` -> (PDF, the printing it scans, pages, size).
-# Only printings in the public domain. The scans come from HebrewBooks.org, by way of the family's
-# own copies. Modern editions (for example the 1986 Beit Dino shel Shlomo) stay off the site.
+# Books that can be read on the site: index in `books` -> (PDF, the printing it scans, pages, size in MB,
+# and, for a book too big for one file, its later parts). Only printings in the public domain. The scans
+# come from HebrewBooks.org, by way of the family's own copies. Modern editions (the 1986 Beit Dino shel
+# Shlomo, the 1997 She'elot uTeshuvot HaChadashot) stay off the site.
 READ = {
+    0: ("assets/books/kli-chemda.pdf", "Prague, 1610", 568, 86),
+    1: ("assets/books/magen-avraham.pdf", "Venice, 1603 (a 1994 Brooklyn facsimile)", 361, 11),
+    2: ("assets/books/kli-yakar-1.pdf", "Venice, 1603", 1126, 125, ["assets/books/kli-yakar-2.pdf"]),
     4: ("assets/books/nekudot-hakesef.pdf", "Venice, 1619", 99, 4.4),
+    5: ("assets/books/kli-paz.pdf", "Venice, 1657", 521, 59),
+    6: ("assets/books/hamaalot-lishlomo.pdf", "Constantinople, 1775", 397, 38),
     8: ("assets/books/lechem-shlomo.pdf", "Constantinople, 1775", 82, 6.3),
+    9: ("assets/books/teruat-melech.pdf", "Ofen (Buda), 1863", 225, 12),
     10: ("assets/books/kisse-shlomo.pdf", "Jerusalem, 1900", 86, 3.6),
+    12: ("assets/books/degel-machaneh-efraim.pdf", "Jerusalem, 1902", 114, 11),
     13: ("assets/books/shulchan-hamelech.pdf", "Aleppo, 1923", 324, 9.3),
     15: ("assets/books/vayizra-yitzchak.pdf", "Aleppo, 1928", 159, 2.8),
 }
+
+def parts(rd):
+    """The links for a book: one, or Part 1, Part 2... for a book split in several files."""
+    more = rd[4] if len(rd) > 4 else []
+    if not more:
+        return [("Read", rd[0])]
+    return [(f"Part {n}", f) for n, f in enumerate([rd[0]] + more, 1)]
+
 IMG = {2: "keli-yakar-1603.jpg", 4: "nekudos-hakesef.jpg", 12: "degel-machaneh-efraim.jpg", 13: "shulchan-hamelech.jpg", 15: "vayizra-yitzchak.jpg"}
 SHELVES = [("Venice", "1595–1657 · six books from the Venice presses", range(0, 6)),
            ("Constantinople", "1774–75 · the MaHaRaShal's three books", range(6, 9)),
@@ -57,7 +73,8 @@ def book(i):
     wd = 46 + (i * 13) % 20
     img = IMG.get(i, "")
     rd = READ.get(i)
-    read = (f'data-read="{rd[0]}" data-read-ed="{q(rd[1])}" data-read-pp="{rd[2]}" data-read-mb="{rd[3]}" ' if rd else "")
+    read = (f'data-read="{rd[0]}" data-read-ed="{q(rd[1])}" data-read-pp="{rd[2]}" data-read-mb="{rd[3]}" '
+            + (f'data-read2="{rd[4][0]}" ' if rd and len(rd) > 4 else "") if rd else "")
     return (f'<button type="button" class="book" style="--h:{h}px;--w:{wd}px;--c:{LEATHER[i]};--i:{i % 6}" id="book-{i}" '
             f'data-he="{q(he)}" data-en="{q(en)}" data-who="{q(who)}" data-href="{href}" data-subj="{q(subj)}" '
             f'data-written="{q(w)}" data-printed="{q(pr)}" data-img="{img}" {read}'
@@ -86,19 +103,26 @@ def read_cell(i):
     rd = READ.get(i)
     if not rd:
         return "—"
-    return (f'<a class="read-pdf" href="{rd[0]}" target="_blank" rel="noopener" '
-            f'aria-label="Read {q(books[i][1])}, the {q(rd[1])} printing (PDF, {rd[3]} MB)">Read</a>'
-            f'<span class="read-ed">{rd[1]} · {rd[3]} MB</span>')
+    links = " · ".join(
+        f'<a class="read-pdf" href="{f}" target="_blank" rel="noopener" '
+        f'aria-label="{q(label)}: {q(books[i][1])}, the {q(rd[1])} printing (PDF)">{label}</a>'
+        for label, f in parts(rd))
+    return f'{links}<span class="read-ed">{rd[1]} · {rd[3]} MB</span>'
 
 rows = "\n".join(
     f'      <tr><td><span class="heb" lang="he">{he}</span><span class="book-en">{en}</span></td>'
     f'<td><a href="{href}">{who}</a></td><td>{subj}</td><td class="num">{w}</td><td class="num">{p}</td><td>{read_cell(i)}</td></tr>'
     for i, (he, en, href, who, subj, w, p) in enumerate(books))
 
-reading = "\n".join(
-    f'    <li><a href="{rd[0]}" target="_blank" rel="noopener"><span class="heb" lang="he">{books[i][0]}</span> '
-    f'<em>{books[i][1]}</em></a>, {books[i][3]}. The {rd[1]} printing, {rd[2]} pages (PDF, {rd[3]} MB)</li>'
-    for i, rd in sorted(READ.items()))
+def reading_item(i, rd):
+    ps = parts(rd)
+    title = f'<span class="heb" lang="he">{books[i][0]}</span> <em>{books[i][1]}</em>'
+    head = f'<a href="{ps[0][1]}" target="_blank" rel="noopener">{title}</a>' if len(ps) == 1 else title
+    more = "" if len(ps) == 1 else ", in two files: " + " and ".join(
+        f'<a href="{f}" target="_blank" rel="noopener">{label.lower()}</a>' for label, f in ps)
+    return f'    <li>{head}, {books[i][3]}. The {rd[1]} printing, {rd[2]} pages (PDF, {rd[3]} MB){more}</li>'
+
+reading = "\n".join(reading_item(i, rd) for i, rd in sorted(READ.items()))
 
 sifrei = f"""
   <p class="crumbs"><a href="index.html">Home</a> / Sifrei Kodesh</p>
@@ -149,8 +173,8 @@ sifrei = f"""
 
   <h2 class="section-title" id="read">Read the books</h2>
   <p class="note lead-in">Scans of the family's own printings, to read on screen or download. Each opens as a PDF. The scans
-  were made by <a href="https://www.hebrewbooks.org/" rel="noopener">HebrewBooks.org</a>. Only printings old enough to be free for
-  everyone are here; on the shelves above, a book you can read has a page marker.</p>
+  were made by <a href="https://www.hebrewbooks.org/" rel="noopener">HebrewBooks.org</a>. Twelve of the seventeen printed books are here, in printings old enough to be free for
+  everyone; on the shelves above, a book you can read has a page marker.</p>
   <ul class="works-list read-list">
 {reading}
   </ul>

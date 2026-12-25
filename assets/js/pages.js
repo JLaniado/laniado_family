@@ -71,7 +71,7 @@
       const rows = lost
         ? [["Author", esc(d.who)], ["What is known", esc(d.note)]]
         : [["Author", d.href ? `<a href="${esc(d.href)}">${esc(d.who)}</a>` : esc(d.who)], ["Subject", esc(d.subj)], ["Written", esc(d.written)], ["Printed", esc(d.printed)],
-           ["Read it", d.read ? `<a class="read-pdf" href="${esc(root + d.read)}" target="_blank" rel="noopener">The ${esc(d.readEd)} printing</a> <span class="read-ed">PDF, ${esc(d.readPp)} pages, ${esc(d.readMb)} MB</span>` : ""]];
+           ["Read it", d.read ? `<a class="read-pdf" href="${esc(root + d.read)}" target="_blank" rel="noopener">The ${esc(d.readEd)} printing${d.read2 ? ", part 1" : ""}</a>${d.read2 ? ` · <a class="read-pdf" href="${esc(root + d.read2)}" target="_blank" rel="noopener">part 2</a>` : ""} <span class="read-ed">PDF, ${esc(d.readPp)} pages, ${esc(d.readMb)} MB</span>` : ""]];
       dl.innerHTML = rows.filter((r) => r[1] && r[1] !== "—").map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
       history.replaceState(null, "", "#" + b.id);
     };

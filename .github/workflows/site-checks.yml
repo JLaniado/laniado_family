@@ -98,6 +98,14 @@ jobs:
           fi
           .github/scripts/assemble_site.sh _preview/site
           printf '/*\n  X-Robots-Tag: noindex\n' > _preview/site/_headers
+          # The preview host takes files up to 25 MiB; the live site (GitHub Pages) has no such limit.
+          # Bigger files, like the scanned sefarim, are left out of the preview and sent to their copy on GitHub.
+          sha="${{ github.event.pull_request.head.sha || github.sha }}"
+          ( cd _preview/site && find . -type f -size +24M | sed 's#^\./##' ) | while read -r f; do
+            rm "_preview/site/$f"
+            echo "/$f https://github.com/${{ github.repository }}/raw/$sha/$f 302" >> _preview/site/_redirects
+            echo "Left out of the preview (over 25 MiB), linked to GitHub instead: $f"
+          done
           cat > _preview/wrangler.toml <<TOML
           name = "laniado-preview-pr-$PR"
           compatibility_date = "2025-06-01"
