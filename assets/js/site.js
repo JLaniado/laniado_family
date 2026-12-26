@@ -203,6 +203,13 @@
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
       });
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    // A long table on a phone, or one wider than its scroll box, never shows 6% of itself at once,
+    // so it would stay invisible. Those reveal as soon as any part of them comes into view.
+    const ioTall = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("in"); ioTall.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
     els.forEach((el) => {
       if (el.closest(".explorer")) return;
       const r = el.getBoundingClientRect();
@@ -211,7 +218,7 @@
       const sib = el.parentElement ? Array.from(el.parentElement.children).filter((c) => els.has(c)) : [];
       const i = sib.indexOf(el);
       if (sib.length > 1 && i > 0) el.style.setProperty("--d", Math.min(i % 8, 7) * 55 + "ms");
-      io.observe(el);
+      (r.height > window.innerHeight || el.closest(".table-scroll") ? ioTall : io).observe(el);
     });
     // section rules draw even when they start on screen
     $$("main .section-title").forEach((h) => { if (!h.classList.contains("rv")) { h.classList.add("rv"); requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add("in"))); } });

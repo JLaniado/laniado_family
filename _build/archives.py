@@ -263,7 +263,7 @@ body = f"""
       historians. None of these was written about the family, and most give only a name, a father
       and a date. Together they add more than a hundred Laniados the books do not name, and fix
       the day of three weddings the books give only by year. Further down, the page follows Laniados
-      to Baghdad, Milan, Mosul and Ecuador, and into the twentieth century.
+      to Damascus, Baghdad, Milan, Mosul, Ecuador, Manchester and the Americas, and into the twentieth century.
     </p>
     <p>
       Where a record seems to be someone already on this site, the note says how sure that is.
@@ -373,9 +373,12 @@ body = f"""
     The <a href="hospital.html">hospital page</a> says the family link of Alphonse and Yaakov Avraham
     Laniado is not known. Laniado Hospital's own history says the brothers were from Aleppo and moved
     to Switzerland at some point in their lives, where they managed the family bank, and that their
-    wills left their estate to a hospital in Israel to be called Laniado. The sources disagree on the
-    dates: the hospital says it opened in 1976, the site says 1975, and Wikipedia puts the first major
-    gift in 1963.
+    wills left their estate to a hospital in Israel to be called Laniado. The sources disagree on when
+    the first major gift came: the site says 1975, and Wikipedia says 1963. The opening is settled by a
+    cable the US State Department sent to its embassy in Tel Aviv on 10 August 1976. It quotes a letter
+    saying the hospital, built partly with American aid, "opened its doors to patients on June 15th,
+    1976," and asks the embassy to attend its dedication, on 11 August 1976, on the President's behalf
+    (<a href="https://archive.org/details/StateDeptcable1976-43803">cable 1976STATE198031</a>).
   </p>
 
   <h2 class="section-title" id="wider-world">Beyond Aleppo and Jerusalem</h2>
@@ -384,6 +387,23 @@ body = f"""
     Laniados who are not in the books at all. For some, a link to the Aleppo family is known or likely;
     for others, nothing yet connects them.
   </p>
+
+  <h3 class="sub-title" id="damascus">The Laniados of Damascus</h3>
+  <p>
+    The Damascus Laniados on this site are Rabbi Yosef Chayim, who died in the blood libel of 1840, and
+    the gravestones on the <a href="records.html">records</a> page. Two more appear in other records.
+  </p>
+  <ul>
+    <li><strong>Moïse Haïm Laniado</strong>, born in Damascus in February 1811, a merchant's clerk, asked
+      to be admitted to live in France. His file at the Archives nationales was opened on 19 May 1840,
+      three months after the blood libel began
+      (<a href="https://francearchives.gouv.fr/fr/facomponent/8a9917fe1c04a2b0f5876fba3dd09f6e27b26744">BB/11/437/B</a>).</li>
+    <li><strong>Yosef Laniado</strong> (died 1944), the eldest son of one of the leading families of
+      Damascus, was a community leader and the only Jewish member of the Syrian parliament. The historian
+      Yaron Ran tells his life in <em>The Last Rich Jew of Damascus</em> (2023), which is in the
+      <a href="https://www.nli.org.il/he/books/NNL_ALEPH997009761770305171/NLI">National Library of Israel</a>.</li>
+  </ul>
+  <p>Nothing found so far shows how either man was related to the rabbis of Aleppo.</p>
 
   <h3 class="sub-title" id="baghdad">The Laniados of Baghdad</h3>
   <figure class="plate wide-plate">
@@ -433,6 +453,16 @@ body = f"""
     Auschwitz and murdered there; the stone gives the date as 6 February 1944.
   </p>
   <p>
+    Yad Vashem's records add her family. Her husband,
+    <a href="https://collections.yadvashem.org/en/names/13695753">Lelio (Hillel) Silvera</a>, was born in
+    Aleppo in 1879, the son of Salomone Silvera and Bolisa Ades. Their daughter,
+    <a href="https://collections.yadvashem.org/en/names/14373478">Violetta Lola Silvera</a>, was born in
+    Milan on 7 January 1924. All three were arrested at Porto Ceresio, deported to Auschwitz and murdered
+    there. A second <a href="https://collections.yadvashem.org/en/names/1525137">Page of Testimony</a> for
+    Bahia gives her birth as 27 March 1900 and her death as 1943; the CDEC record and the stone give 1891
+    and 1944.
+  </p>
+  <p>
     Her record is in the list of Italy's Jewish victims kept by the CDEC, the Centre for Contemporary
     Jewish Documentation in Milan, and in Yad Vashem's
     <a href="https://collections.yadvashem.org/en/names/13326241">Central Database of Shoah Victims' Names</a>,
@@ -452,6 +482,11 @@ body = f"""
     1968–69. He wrote a history of the Jews of Mosul, published in 1981, and founded their organisation
     and heritage centre. Nothing found so far links his family to Aleppo.
   </p>
+  <p>
+    France's death index has another Mosul Laniado:
+    <a href="https://www.openarchieven.nl/ins:9f14b108-dc2f-a58a-49e6-89c1d6f609ed/en">Raoul Laniado</a>,
+    born in Mosul in 1915, who died in Paris in 1998. How he and Ezra were related is not known.
+  </p>
 
   <h3 class="sub-title" id="ecuador">Marcel Laniado of Ecuador</h3>
   <p>
@@ -459,6 +494,68 @@ body = f"""
     Machala and Ecuador's minister of agriculture. His father, Maurice
     Laniado, was born in French Algeria. The name is the same, but no record links this family to Aleppo.
   </p>
+
+  <h3 class="sub-title" id="manchester">Manchester and the British records</h3>
+  <p>
+    The catalogue of the UK National Archives lists Laniados from Syria and Egypt from 1860 on, most of
+    them in Manchester, and two in the British consular courts of Egypt. These are catalogue entries; the
+    files themselves are at Kew and in Manchester.
+  </p>
+  <ul>
+    <li><strong>1860.</strong> Salom (Shalom) Laniado, from Syria, is naturalised
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/C7312460/">HO 1/95/3243</a>). In 1863 he is
+      named in a Chancery suit with a Lancashire solicitor
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/C7880058/">C 16/167/S227</a>).</li>
+    <li><strong>1872.</strong> Isaac Laniado, "from Turkey," is naturalised
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/C11715851/">HO 334/2/709</a>).</li>
+    <li><strong>1887.</strong> <em>Regina v. Joseph Laniado</em>, in the British consular court at Alexandria
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/C7189140/">FO 847/14/5</a>).</li>
+    <li><strong>1896.</strong> A company, Laniado and Bell Ltd, is registered
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/C4836815/">BT 31/6883/48414</a>).</li>
+    <li><strong>1915.</strong> Elie Laniado, "who claims to be an Egyptian," is refused passage from Rio de
+      Janeiro to Liverpool on a British ship as a suspected enemy agent
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/C2617354/">FO 383/111</a>). An Elie Laniado
+      also served in the Egyptian Labour Corps in the First World War
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/D3632752/">WO 372/12/2151</a>).</li>
+    <li><strong>1922.</strong> <em>Moussa Ammar v. Haroun Laniado</em>, in the British consular court at Cairo
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/C6602332/">FO 841/208/90</a>).</li>
+    <li><strong>1924.</strong> Moise Laniado, from Egypt, living in Manchester, is naturalised
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/C11941913/">HO 334/98/11056</a>). The Greater
+      Manchester County Record Office holds a photograph of him, copied from a book on the synagogue
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/8b421f94-837f-4fd8-8305-23d8818f8b77/">ref. 1004/45</a>).</li>
+    <li><strong>1947.</strong> Joseph Laniado, from Syria, living in Didsbury, Manchester, with his wife
+      Regina, is naturalised
+      (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/C11850552/">HO 334/176/25123</a>).</li>
+  </ul>
+  <p>None of them is yet linked to a family line on this site.</p>
+
+  <h3 class="sub-title" id="americas">Arrivals in the Americas</h3>
+  <p>
+    The <a href="diaspora.html">Diaspora page</a> follows Hacham Yitzchak's children to Buenos Aires, New
+    York and Mexico City. American and Dutch records show other Laniados crossing the Atlantic in the same
+    years. Their places in the family are not known.
+  </p>
+  <ul>
+    <li><strong>1920, Brooklyn.</strong> The census lists Samuel Laniado (born about 1883), Ester (about
+      1887), Ray (about 1903) and Fanny (about 1904), all born in Syria, in Williamsburg, two doors from a
+      Silvera family also from Syria
+      (<a href="https://catalog.archives.gov/id/91787614">Kings County, district 207, sheet 2A</a>).</li>
+    <li><strong>1923, Rotterdam.</strong> Elie Laniado sails on the Holland America Line's <em>Maasdam</em>
+      for Cuba and Mexico on 4 July 1923
+      (<a href="https://www.openarchieven.nl/srt:13F67835-8467-4542-9D05-E6E15BC83221/en">passenger list</a>).</li>
+    <li><strong>Before 1933.</strong> The US immigration service opens case file 46462 for Banoul and Selim
+      Laniado (<a href="https://catalog.archives.gov/id/86453066">name index</a>). The file has not been read.</li>
+    <li><strong>1933–1949, New York.</strong> Federal courts naturalise Moses Laniado (1933, aged 62), Josephine
+      (1937), Ely (1944), Elia (1945) and Mai Serena (1949) in Brooklyn, and Leon in Manhattan
+      (<a href="https://catalog.archives.gov/id/73144196">Moses</a>,
+      <a href="https://catalog.archives.gov/id/73141097">Josephine</a>,
+      <a href="https://catalog.archives.gov/id/73138069">Ely</a>,
+      <a href="https://catalog.archives.gov/id/73139128">Elia</a>,
+      <a href="https://catalog.archives.gov/id/73140163">Mai Serena</a>,
+      <a href="https://catalog.archives.gov/id/60349418">Leon</a>).</li>
+    <li><strong>1957, Brazil.</strong> The JDC's list of refugees it helped in Brazil that year names three
+      Laniados (<a href="https://names.archives.jdc.org/#/search?q=Laniado&amp;exact=1">JDC Names Index</a>).</li>
+  </ul>
 
   <h2 class="section-title" id="twentieth-century">In the twentieth century</h2>
   <figure class="portrait float">
@@ -565,7 +662,12 @@ body = f"""
     record 4275</a> (CC BY 3.0); German Wikipedia, list of Stolpersteine in Milan. Mosul: Hebrew Wikipedia,
     “Ezra Laniado.” Ecuador: English Wikipedia, “Marcel Laniado de Wind.” Meir and Yaakov Chayim: Hebrew
     Wikipedia, “Meir Laniado” and “Yaakov Laniado,” citing the National Library of Israel's historical
-    newspapers. Text from Wikipedia is summarised here under its CC BY-SA licence; photographs are credited
+    newspapers. Damascus: FranceArchives, Archives nationales BB/11/437/B; Y. Ran, <em>The Last Rich Jew of
+    Damascus</em> (2023). Milan, family: Yad Vashem items 13695753, 14373478 and 1525137. Mosul, Raoul: the
+    French death index (INSEE), via Open Archives. Manchester and Egypt: the UK National Archives catalogue,
+    references as given. Americas: the US National Archives catalogue; Holland America Line passenger lists
+    (Rotterdam City Archives), via Open Archives; JDC Archives, Names Index. Hospital opening: US State
+    Department cable 1976STATE198031. Text from Wikipedia is summarised here under its CC BY-SA licence; photographs are credited
     where they appear. All searched in December 2026.
   </div>
 """

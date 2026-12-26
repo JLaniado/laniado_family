@@ -475,6 +475,15 @@ bio("sons-in-law", "The sons-in-law of the Ba'al HaKelim",
     <em>Likutei HaMelitz</em> does note, in the name of <em>Otzar Yisrael</em>, that responsa of his were
     printed in Vienna in 1860, and says the claim needs checking.
   </div>
+  <p>
+    The ban was also printed. A copy set in Venetian type around 1576, bound into a first edition of
+    <em>Me'or Einayim</em> (Mantua, 1574), was offered by Genazym auctions in its catalogue 621, lot 41.
+    According to the catalogue, the opinion was written by Rabbi Elisha Gallico in the Beit Yosef's name
+    and confirmed by Rabbi Moshe Alshich, and eight rabbis of Tzefat added their names. One of them is
+    "Avraham bar Yitzchak," whom the catalogue identifies as Rabbi Avraham Laniado, author of
+    <em>Magen Avraham</em> and son-in-law of the Ba'al HaKelim
+    (<a href="https://www.genazym.com/auction/621-a-celebration-catalog-en/lot-41-23/">Genazym</a>).
+  </p>
 """, "pp. 44–50",
     prev=("shmuel-baal-hakelim.html", "Shmuel, the Ba'al HaKelim"))
 
