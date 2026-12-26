@@ -105,6 +105,39 @@ def family_flow(browser, base, size, w, h):
     return [f"family flow ({size}): {e}" for e in errors]
 
 
+def document_flow(browser, base, size, w, h):
+    """The photo form: a chosen file shows in its list with a thumbnail, and choosing it again adds no copy."""
+    ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1,
+                              is_mobile=(size == "phone"), has_touch=(size == "phone"))
+    page = ctx.new_page()
+    errors = []
+    page.on("pageerror", lambda e: errors.append(f"script error: {e}"))
+    photo = os.path.join(SITE, "assets", "images", "dovid-zion-laniado.jpg")
+    try:
+        page.goto(base + "contribute.html#document", wait_until="load")
+        page.wait_for_timeout(400)
+        pick = page.locator(".ct-files input[type=file]")
+        rows = page.locator(".ct-files .ct-filelist li:not(.ct-file-err):not(.ct-file-busy)")
+        pick.set_input_files(photo)
+        rows.first.wait_for(state="visible", timeout=8000)
+        if "dovid-zion-laniado" not in rows.first.inner_text():
+            errors.append("the chosen photo's name is not in the list")
+        if not page.locator(".ct-files .ct-filelist img.ct-thumb").first.is_visible():
+            errors.append("the chosen photo has no thumbnail")
+        pick.set_input_files(photo)
+        page.locator(".ct-files .ct-file-err").wait_for(state="visible", timeout=8000)
+        if rows.count() != 1:
+            errors.append(f"choosing the same photo twice listed it {rows.count()} times")
+        page.locator(".ct-files").screenshot(path=os.path.join(SHOTS, f"photo-form-{size}.png"))
+        page.locator(".ct-files [data-file-x]").first.click()
+        if rows.count() != 0:
+            errors.append("remove did not take the photo off the list")
+    except Exception as e:
+        errors.append(f"{type(e).__name__}: {str(e).splitlines()[0]}")
+    ctx.close()
+    return [f"photo form ({size}): {e}" for e in errors]
+
+
 def main():
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=SITE))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -137,6 +170,7 @@ def main():
                 page.close()
             ctx.close()
             problems += family_flow(browser, base, size, w, h)
+            problems += document_flow(browser, base, size, w, h)
         browser.close()
     server.shutdown()
     print(f"checked {len(pages)} pages at {', '.join(SIZES)} widths")
