@@ -2,8 +2,8 @@
 
     python3 _build/tests/browser_check.py _site     (a folder assembled like the Pages deploy)
 
-Fails on a script error, a missing file on the site, or a page wider than a phone screen (the
-layout would scroll sideways). Saves screenshots of a few key pages to _site-shots/ for review.
+Fails on a script error, a missing file on the site, a page wider than a phone screen (the
+layout would scroll sideways), or a part of a page that stays invisible after scrolling past it. Saves screenshots of a few key pages to _site-shots/ for review.
 Needs Playwright: pip install playwright && python3 -m playwright install --with-deps chromium
 """
 import functools, glob, http.server, os, sys, threading
@@ -25,6 +25,30 @@ def outside(text, base):
     import re
     urls = [u for u in re.findall(r"https?://[^\s'\"]+", text) if not u.startswith(base)]
     return bool(urls) and ("CORS policy" in text or "Failed to load resource" in text or "net::ERR_" in text)
+
+
+SCROLL_THROUGH = """async () => {
+  const step = Math.round(window.innerHeight * 0.8);
+  for (let y = 0; y < document.documentElement.scrollHeight; y += step) {
+    window.scrollTo(0, y);
+    await new Promise((r) => setTimeout(r, 60));
+  }
+  window.scrollTo(0, document.documentElement.scrollHeight);
+  await new Promise((r) => setTimeout(r, 250));
+}"""
+STILL_HIDDEN = """() => [...document.querySelectorAll("main .rv:not(.in), main .rv-fade:not(.in)")]
+  .filter((el) => el.getClientRects().length)
+  .slice(0, 3)
+  .map((el) => el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + "." + [...el.classList].join(".")
+       + " (" + (el.textContent || "").trim().replace(/\\s+/g, " ").slice(0, 40) + ")")"""
+
+
+def hidden_after_scroll(page):
+    """Scroll the whole page as a reader would; anything that fades in on scroll must have appeared.
+    A part that never appears leaves a blank gap, as a long table on a phone once did."""
+    page.evaluate(SCROLL_THROUGH)
+    page.wait_for_timeout(300)
+    return [f"{d} stays invisible after scrolling past it" for d in page.evaluate(STILL_HIDDEN)]
 
 
 def family_flow(browser, base, size, w, h):
@@ -164,6 +188,7 @@ def main():
                 over = page.evaluate("Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - window.innerWidth")
                 if size == "phone" and over > 2:
                     errors.append(f"page is {over}px wider than a phone screen, so it scrolls sideways")
+                errors += hidden_after_scroll(page)
                 if rel in KEY_PAGES:
                     page.screenshot(path=os.path.join(SHOTS, f"{rel.replace('/', '_')[:-5]}-{size}.png"), full_page=False)
                 problems += [f"{rel} ({size}): {e}" for e in errors]
