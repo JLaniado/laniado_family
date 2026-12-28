@@ -353,7 +353,9 @@ body = f"""
     away from him early. Historians tell it differently. Gershom Scholem found that Rabbi Shlomo, son of
     Avraham, met Shabbtai Tzvi when he passed through Aleppo in 1665 and heard from him many details of
     his life. With Rabbi Nathan (or Nissim) son of Mordechai, he wrote letters that spread the news of
-    the messiah: one to the Jews of Ancona, and one to Kurdistan dated 1669, three years after Shabbtai
+    the messiah: one to the Jews of Ancona, written in 1666, whose
+    <a href="https://www.nli.org.il/en/manuscripts/NNL_ALEPH990000455500205171/NLI">manuscript</a> the National
+    Library of Israel has digitized, and one to Kurdistan dated 1669, three years after Shabbtai
     Tzvi had converted to Islam. His name appears in the list of “kings” Shabbtai Tzvi appointed in
     Smyrna. The letters are among the sources for Shabbtai Tzvi's life. He went on serving as a rabbi in
     Aleppo, which Abraham David, writing in the <em>Encyclopaedia Judaica</em>, takes as a sign of how
@@ -401,7 +403,10 @@ body = f"""
     <li><strong>Yosef Laniado</strong> (died 1944), the eldest son of one of the leading families of
       Damascus, was a community leader and the only Jewish member of the Syrian parliament. The historian
       Yaron Ran tells his life in <em>The Last Rich Jew of Damascus</em> (2023), which is in the
-      <a href="https://www.nli.org.il/he/books/NNL_ALEPH997009761770305171/NLI">National Library of Israel</a>.</li>
+      <a href="https://www.nli.org.il/he/books/NNL_ALEPH997009761770305171/NLI">National Library of Israel</a>.
+      In August 1920 the Jerusalem paper <em>Do'ar HaYom</em>
+      (<a href="https://www.nli.org.il/en/newspapers/?a=d&amp;d=dhy19200819-01.2.4">19 August 1920</a>) wrote of a
+      levy imposed on a wealthy Damascus Jew named Yosef Laniado, very likely the same man.</li>
   </ul>
   <p>Nothing found so far shows how either man was related to the rabbis of Aleppo.</p>
 
@@ -461,6 +466,13 @@ body = f"""
     there. A second <a href="https://collections.yadvashem.org/en/names/1525137">Page of Testimony</a> for
     Bahia gives her birth as 27 March 1900 and her death as 1943; the CDEC record and the stone give 1891
     and 1944.
+  </p>
+  <p>
+    The CDEC also holds two wartime photographs of her: one
+    <a href="https://portal.ehri-project.eu/units/it-002845-ft0001-0000049529-0000019914">with Violetta</a> and
+    one <a href="https://portal.ehri-project.eu/units/it-002845-ft0001-0000049529-0000019912">with Lelio</a>,
+    listed on the EHRI portal. They are not copied here, because the terms for reusing them have not been
+    checked.
   </p>
   <p>
     Her record is in the list of Italy's Jewish victims kept by the CDEC, the Centre for Contemporary
@@ -527,6 +539,15 @@ body = f"""
       Regina, is naturalised
       (<a href="https://beta.nationalarchives.gov.uk/catalogue/id/C11850552/">HO 334/176/25123</a>).</li>
   </ul>
+  <p>
+    Find a Grave lists Laniado graves around Manchester:
+    <a href="https://www.findagrave.com/memorial/233749941/raphael-abraham-laniado">Raphael Abraham</a> (1871–1898),
+    <a href="https://www.findagrave.com/memorial/233767923/joseph-laniado">Joseph</a> (died 1949),
+    <a href="https://www.findagrave.com/memorial/150167947/esther-laniado">Esther</a> (died 1961),
+    <a href="https://www.findagrave.com/memorial/233466735/regina-laniado">Regina</a> (1900–1993) and
+    <a href="https://www.findagrave.com/memorial/280911072/maurice-laniado">Maurice</a> (1923–2002). Joseph and
+    Regina may be the couple naturalised in 1947; that is not confirmed.
+  </p>
   <p>None of them is yet linked to a family line on this site.</p>
 
   <h3 class="sub-title" id="americas">Arrivals in the Americas</h3>
@@ -536,6 +557,11 @@ body = f"""
     years. Their places in the family are not known.
   </p>
   <ul>
+    <li><strong>1915, Manhattan.</strong> Hacham Yitzchak's daughter Jamila, indexed as Gamilla Laniado, marries
+      Ezra Dahab on 5 September 1915, marriage certificate 19242
+      (<a href="https://data.cityofnewyork.us/resource/j62e-7maa.json?year=1915&amp;number=19242&amp;county=MANHATTAN">NYC
+      marriage index</a>). This is the marriage told on
+      <a href="rabbis/yitzchak-vayizra-yitzchak.html">his page</a>.</li>
     <li><strong>1920, Brooklyn.</strong> The census lists Samuel Laniado (born about 1883), Ester (about
       1887), Ray (about 1903) and Fanny (about 1904), all born in Syria, in Williamsburg, two doors from a
       Silvera family also from Syria
@@ -621,6 +647,34 @@ body = f"""
     <a href="https://he.wikipedia.org/wiki/%D7%99%D7%A2%D7%A7%D7%91_%D7%9C%D7%A0%D7%99%D7%90%D7%93%D7%95">his Hebrew Wikipedia page</a>.
     It is not copied here because its source is given only as "a book," so who holds its rights is not clear.</p>
 
+  <h2 class="section-title" id="papers">Papers in the libraries</h2>
+  <p>
+    The catalogue of the National Library of Israel, which also carries the Central Archives for the
+    History of the Jewish People, lists papers by and about the family beyond its printed books. Most
+    have not been read for this site.
+  </p>
+  <ul>
+    <li><strong>1725.</strong> A letter in Judeo-Arabic from Shlomo son of Moshe to a Rabbi Shmuel Laniado,
+      thanking him for saving him from hunger, from the Cairo Genizah, now at the University of Pennsylvania
+      (<a href="https://www.nli.org.il/en/manuscripts/NNL_ALEPH990053958610205171/NLI">catalogue</a>). The date
+      fits <a href="rabbis/shmuel-hamufla.html">Rabbi Shmuel HaMufla</a>.</li>
+    <li><strong>1865.</strong> An Abraham Laniado signs the letter of the rabbis of Aleppo to Jerusalem asking
+      for a ban on the book <em>Em LaMikra</em>
+      (<a href="https://www.nli.org.il/en/manuscripts/NNL_ALEPH990000443570205171/NLI">catalogue</a>), probably
+      <a href="rabbis/avraham-hamechaven.html">Avraham HaMechaven</a>.</li>
+    <li><strong>19th century.</strong> A book of charms and amulets with the ownership signature of a Moshe
+      Laniado, held by the Laniado family in Jerusalem
+      (<a href="https://www.nli.org.il/en/manuscripts/NNL_ALEPH990001797510205171/NLI">catalogue</a>).</li>
+    <li><strong>About 1907.</strong> A eulogy by Rabbi Meir son of Avraham Laniado for Rabbi Shlomo Tsafatsia, which
+      calls Aleppo his home town and names his forefather Refael Shlomo
+      (<a href="https://www.nli.org.il/en/manuscripts/NNL_ALEPH990000432660205171/NLI">catalogue</a>). This is very
+      likely <a href="rabbis/meir-hasofer.html">Rabbi Meir HaSofer</a>.</li>
+    <li><strong>About 1925.</strong> An eleven-page handwritten list on the Laniado family, Rabbi Refael Shlomo
+      and his household among them, in the archive of Moshe David Gaon
+      (<a href="https://www.nli.org.il/en/archives/NNL_CAHJP997012920402805171/NLI">catalogue</a>). Gaon's
+      <em>Oriental Jews in Eretz Israel</em> (1938) was probably built on lists like it.</li>
+  </ul>
+
   <h2 class="section-title" id="next">Where to look next</h2>
   <p>These sources exist and are open, but were not searched for this page.</p>
   <ul>
@@ -638,8 +692,13 @@ body = f"""
     <li><strong>Montefiore's census of 1839,</strong> which lists a Mazal Laniado in the Land of Israel.</li>
     <li><strong>The Sephardi cemetery of Lomas de Zamora,</strong> near Buenos Aires, opened in 1915 for the
       Jews of Syria. JewishGen's burial registry indexes it, and Hacham Yitzchak may be buried there.</li>
-    <li><strong>American passenger lists and the New York marriage index,</strong> for Hacham Yitzchak's
-      arrival in 1915 and Jamila's marriage to Ezra Dahab.</li>
+    <li><strong>The article “Shmuel Laniado's plate,”</strong> by Avi Nilsson Ben-Zvi, in the <em>Israel Museum
+      Journal</em> 5 (1986), pp. 109–110 (<a href="https://www.nli.org.il/en/articles/RAMBI990000106530705171/NLI">RAMBI</a>),
+      on an object named for one of the family's Shmuels.</li>
+    <li><strong>Laniado and Lagnado.</strong> A few family trees built by users on Geni and MyHeritage write
+      members of one family under both names, for instance a Raphael Bekhor Laniado born in Aleppo in 1865 whose
+      father is written Elie Lagnado. Trees are not records, but they suggest the two spellings may have
+      crossed within a family. The Lagnados are otherwise treated on this site as a separate family.</li>
     <li><strong>Leah Bornstein-Makovetsky's study</strong> of the Laniados as leaders of the Aleppo community
       in the 16th to 18th centuries, in J. Hacker and Y. Harel (eds.), <em>Lo Yasur Shevet MiYehuda</em>
       (Jerusalem: Bialik Institute, 2011), p. 251.</li>
@@ -667,7 +726,9 @@ body = f"""
     French death index (INSEE), via Open Archives. Manchester and Egypt: the UK National Archives catalogue,
     references as given. Americas: the US National Archives catalogue; Holland America Line passenger lists
     (Rotterdam City Archives), via Open Archives; JDC Archives, Names Index. Hospital opening: US State
-    Department cable 1976STATE198031. Text from Wikipedia is summarised here under its CC BY-SA licence; photographs are credited
+    Department cable 1976STATE198031. Further finds of December 2026 (photographs of Bahia, Yosef of Damascus
+    in 1920, Manchester graves, Jamila's marriage, papers in the libraries): EHRI portal, NLI historical
+    newspapers, Find a Grave, NYC Open Data marriage index, NLI catalogue, as linked. Text from Wikipedia is summarised here under its CC BY-SA licence; photographs are credited
     where they appear. All searched in December 2026.
   </div>
 """

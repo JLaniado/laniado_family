@@ -649,7 +649,7 @@ bio("yitzchak-vayizra-yitzchak", "Yitzchak Laniado, Vayizra Yitzchak",
     lacks, who spent all his days in suffering, spread Torah among the many, and taught repentance to
     the wayward… zealous for Hashem and for His Torah, concerned for the keeping of His mitzvos;
     Hashem is his portion… the Rav, the humble Mekubal, our honored teacher Yitzchak Laniado.</p>
-    <p class="ep-src">An earlier transcription dates the stone 17 Tishrei 5678 (1917). The inscription reproduced in <em>Vayizra Yitzchak</em>, and Rav Vaknin's eulogy, dated 7 Cheshvan, point to 19 Tishrei 5679 (1918).</p>
+    <p class="ep-src">An earlier transcription dates the stone 17 Tishrei 5678 (1917). The inscription reproduced in <em>Vayizra Yitzchak</em>, and Rav Vaknin's eulogy, dated 7 Cheshvan, point to 19 Tishrei 5679 (1918). The National Library of Israel's <a href="https://www.nli.org.il/en/books/NNL_ALEPH990019836840205171/NLI">catalogue entry</a> for <em>Vayizra Yitzchak</em> and a Kestenbaum auction catalogue both give 1917.</p>
   </div>
   <p>
     His son Avraham Kamel printed his surviving derashot as <em>Vayizra Yitzchak</em> in Aleppo in

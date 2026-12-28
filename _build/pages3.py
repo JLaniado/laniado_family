@@ -188,7 +188,7 @@ sifrei = f"""
     </tbody>
   </table>
   </div>
-  <p class="note">Also by Rabbi Mordechai HaKohen Ashkenazi: <em>Siftei Kohen</em>, on the Torah, printed in Venice. Rabbi Efraim Ezra Laniado, rav of the Beit Yaakov congregation in São Paulo, has written several sefarim whose titles this site does not yet list. A modern edition from manuscript, <em>Beit Dino shel Shmuel</em>, the responsa of Rabbi Shmuel Laniado of Aleppo and his colleagues, was edited by Leah Bornstein-Makovetsky (Jerusalem: Ben-Zvi Institute, 2016) and is in the <a href="https://www.nli.org.il/en/books/NNL_ALEPH990039806480205171/NLI">National Library of Israel</a>; which of the family's rabbis named Shmuel it belongs to is still to be checked.</p>
+  <p class="note">Also by Rabbi Mordechai HaKohen Ashkenazi: <em>Siftei Kohen</em>, on the Torah, printed in Venice. Rabbi Efraim Ezra Laniado, rav of the Beit Yaakov congregation in São Paulo, has written several sefarim whose titles this site does not yet list. A modern edition from manuscript, <em>Beit Dino shel Shmuel</em>, the responsa of Rabbi Shmuel son of Shlomo Laniado of Aleppo and his colleagues, about 1700 to 1740, was edited by Leah Bornstein-Makovetsky (Jerusalem: Ben-Zvi Institute, 2016) and is in the <a href="https://www.nli.org.il/en/books/NNL_ALEPH990039806480205171/NLI">National Library of Israel</a>. Its author is very likely <a href="rabbis/shmuel-hamufla.html">Rabbi Shmuel HaMufla</a>, whose sermons and eulogies appeared from manuscript as <em>Sefer HaEshel BaRamah</em> (New York, 2024).</p>
 
   <h2 class="section-title">Lost and unpublished</h2>
   <ul class="works-list">

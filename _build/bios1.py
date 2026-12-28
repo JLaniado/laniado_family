@@ -270,6 +270,11 @@ bio("shmuel-baal-hakelim", "Shmuel Laniado, the Ba'al HaKelim",
     needed. The Chida called <em>Keli Chemdah</em> "delightful derashot on the Torah," and said
     <em>Keli Yakar</em> "gathers all the explanations of the Rishonim and adds many more like them."
   </p>
+  <p>
+    One page in his own hand is known: a torn leaf of a draft sermon, in the Mehudar collection in
+    Jerusalem, catalogued by the National Library of Israel and viewable only in the library
+    (<a href="https://www.nli.org.il/en/manuscripts/NNL_ALEPH990035818820205171/NLI">catalogue</a>).
+  </p>
 
   <h3 class="sub-title">Keli Chemdah</h3>
   <p>
@@ -572,6 +577,18 @@ bio("shmuel-hamufla", "Shmuel Laniado “HaMufla”",
     "like Shmuel in monetary law and like Rav in matters of ritual prohibition… one does not recite
     the complete praise over him… and his humility is greater than all. He made himself as mere
     leftovers."
+  </p>
+  <p>
+    His own court's rulings survive. A manuscript of 421 leaves, once in the library of the Alliance
+    Israélite Universelle in Paris (Ms. 93), holds the responsa of Rabbi Shmuel son of Shlomo Laniado,
+    rabbi of Aleppo, and his colleagues, from about 1700 to 1740. The National Library of Israel has
+    <a href="https://www.nli.org.il/en/manuscripts/NNL_ALEPH990001197940205171/NLI">digitized it</a>, and Leah
+    Bornstein-Makovetsky edited it as
+    <a href="https://www.nli.org.il/en/books/NNL_ALEPH990039806480205171/NLI"><em>Beit Dino shel Shmuel</em></a>
+    (Jerusalem: Ben-Zvi Institute, 2016). The name, the father and the years all fit Rabbi Shmuel. His sermons
+    and eulogies were printed from manuscript, with a life of the author, as
+    <a href="https://www.nli.org.il/en/books/NNL_ALEPH997013226780005171/NLI"><em>Sefer HaEshel BaRamah</em></a>
+    (New York, 2024).
   </p>
 
   <h2 class="sub-title">A rabbi for Baghdad</h2>
