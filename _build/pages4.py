@@ -203,7 +203,10 @@ sources = """
       family's sefarim. The English version used here, with an illustrated appendix of portraits,
       synagogues, graves, title pages and Hebrew family trees, was translated with AI by a member of
       the family. Its quotations are approximate, so this site retells the history in its own words
-      and quotes only short passages.</li>
+      and quotes only short passages. An earlier English translation of Rabbi Meir's history, by Aliza
+      Keddem with the help of Adina Abadi, is in the
+      <a href="https://www.nli.org.il/en/books/NNL_ALEPH990025830980205171/NLI">National Library of Israel</a>
+      and could be used to check it.</li>
     <li><strong>[[לקדושים אשר בארץ]] (<em>LaKedoshim Asher BaAretz</em>)</strong> by
       <a href="rabbis/dovid-zion.html">Chacham Dovid Zion Laniado</a>, 1933–34. Lives of the rabbis of
       Aleppo and the epitaphs he copied from their graves. Rabbi David Sutton's <em>Aleppo: City of
