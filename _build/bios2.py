@@ -666,7 +666,7 @@ bio("yitzchak-vayizra-yitzchak", "Yitzchak Laniado, Vayizra Yitzchak",
     <div class="row"><dt>Yaakov David (Jacobo)</dt><dd><span class="place">Mexico City</span>Lived his life in Mexico City and married Maria Azrak. The family remembers about thirteen children; those named so far are Isaac, José (Pepe), Jeanette, Ramón, Elvira, Elías and Moisés.</dd></div>
     <div class="row"><dt>Avraham Kamel</dt><dd><span class="place">Aleppo</span>Printed his father's <em>Vayizra Yitzchak</em> in Aleppo in 1927–28. Children: Yitzhak, Shlomo, Yosef, Sarah, Adina-Letife and Hila-Zahie.</dd></div>
     <div class="row"><dt>Eliyahu Hayyim</dt><dd>Named in his father's family record.</dd></div>
-    <div class="row"><dt>Haviv Ben Tziyyon</dt><dd>Named in his father's family record.</dd></div>
+    <div class="row"><dt>Habib Ben Tzion</dt><dd>Named in his father's family record.</dd></div>
   </dl>
   <p>His wife was Salha. More on where the family settled is on the <a href="../diaspora.html">Diaspora page</a>.</p>
 

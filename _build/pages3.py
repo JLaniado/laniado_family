@@ -225,7 +225,7 @@ yitzchak_children = people([
  ("Yaakov David (Jacobo)", "יעקב דוד", "Mexico City", "Married Maria Azrak and lived his life in Mexico City. The family remembers about thirteen children. Those named so far: Isaac, José (Pepe), Jeanette, Ramón, Elvira, Elías, Moisés."),
  ("Avraham Kamel", "אברהם כמאל", "Aleppo", "Printed his father's <em>Vayizra Yitzchak</em> in Aleppo in 1927–28. Children: Yitzhak, Shlomo, Yosef, Sarah, Adina-Letife, Hila-Zahie."),
  ("Eliyahu Hayyim", "אליהו חיים", "", "Named in the family record."),
- ("Haviv Ben Tziyyon", "חביב בן ציון", "", "Named in the family record."),
+ ("Habib Ben Tzion", "חביב בן ציון", "Mexico City", "Later known as Enrique. Died in 1956; the family's own account of how he was moved to a Jewish cemetery in 2025 is on <a href=\"stories/habib-ben-tzion.html\">Family stories</a>."),
 ])
 
 dovid_israel = people([

@@ -1,7 +1,8 @@
 """Build family-stories.html and one page per story in stories/, from data/stories/*.json.
 
 These are modern anecdotes from family memory, not from the books. Each story file holds:
-  id          the page's name: stories/<id>.html (its permanent link, so don't rename it)
+  id          the page's name: stories/<id>.html (its permanent link; to rename it, put the old id in oldIds)
+  oldIds      earlier ids, whose pages now send readers to the new address
   title       the story's title
   summary     one or two sentences, shown on the list and when the link is shared
   toldBy      the id of the relative who tells it, if they are on the tree; toldByName their name
@@ -79,6 +80,27 @@ for s in STORIES:
     page(f"stories/{s['id']}.html", f"{s['title']} — The Laniado Family", E(s["summary"]), "stories", content,
          f'{E("; ".join(s.get("sources", [])))}. <a href="../family-stories.html">All family stories</a>',
          main_class="wide")
+
+# ---------------------------------------------------------------- old links
+# A story that changed its address keeps its old one ("oldIds") as a page that sends readers on,
+# so links already shared keep working.
+from tpl import SITE_URL
+import os
+for s in STORIES:
+    for old in s.get("oldIds", []):
+        new = f"{s['id']}.html"
+        path = f"stories/{old}.html"
+        page(path, f"{s['title']} — The Laniado Family", E(s["summary"]), "stories", f"""
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../family-stories.html">Family stories</a></p>
+  <div class="stories-one">
+    <h1 class="page-title">{E(s["title"])}</h1>
+    <p class="lede-block">This story has a new address: <a href="{new}">{E(s["title"])}</a>.</p>
+  </div>
+""", "Stories from family members, in their own words.", main_class="wide",
+             head_extra=f'<meta http-equiv="refresh" content="0; url={new}">\n')
+        full = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), path)
+        html = open(full, encoding="utf-8").read().replace(SITE_URL + path, SITE_URL + "stories/" + new)
+        open(full, "w", encoding="utf-8").write(html)
 
 # ---------------------------------------------------------------- the list
 items = []
