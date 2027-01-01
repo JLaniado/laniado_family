@@ -1,0 +1,23 @@
+{
+  "id": "sefer-kisei-shlomo",
+  "kind": "book",
+  "title": "Kisei Shlomo",
+  "he": "כסא שלמה",
+  "language": "Hebrew",
+  "people": [
+    "maharshal"
+  ],
+  "added": "2027-01-01",
+  "date": "1900",
+  "place": "Jerusalem",
+  "description": "Responsa, by Refael Shlomo, the MaHaRaShal. The scan is of the Jerusalem, 1900 printing. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "Kisei Shlomo.pdf",
+      "url": "https://laniadofamily.com/assets/books/kisse-shlomo.pdf",
+      "size": 3592718,
+      "pages": 86
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org."
+}

@@ -1,0 +1,24 @@
+{
+  "id": "sefer-degel-machaneh-efraim",
+  "kind": "book",
+  "title": "Degel Machaneh Efraim",
+  "he": "דגל מחנה אפרים",
+  "language": "Hebrew",
+  "people": [
+    "efraim"
+  ],
+  "added": "2027-01-01",
+  "date": "1902",
+  "place": "Jerusalem",
+  "description": "Responsa on the four Turim, by Efraim Laniado. The scan is of the Jerusalem, 1902 printing. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "Degel Machaneh Efraim.pdf",
+      "url": "https://laniadofamily.com/assets/books/degel-machaneh-efraim.pdf",
+      "size": 11245618,
+      "pages": 114
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org.",
+  "thumb": "https://laniadofamily.com/assets/images/degel-machaneh-efraim.jpg"
+}

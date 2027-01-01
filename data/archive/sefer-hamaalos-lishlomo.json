@@ -1,0 +1,23 @@
+{
+  "id": "sefer-hamaalos-lishlomo",
+  "kind": "book",
+  "title": "HaMaalos LiShlomo",
+  "he": "המעלות לשלמה",
+  "language": "Hebrew",
+  "people": [
+    "maharshal"
+  ],
+  "added": "2027-01-01",
+  "date": "1775",
+  "place": "Constantinople",
+  "description": "Halachic derashot, by Refael Shlomo, the MaHaRaShal. The scan is of the Constantinople, 1775 printing. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "HaMaalos LiShlomo.pdf",
+      "url": "https://laniadofamily.com/assets/books/hamaalot-lishlomo.pdf",
+      "size": 40344358,
+      "pages": 397
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org."
+}

@@ -20,6 +20,9 @@ class ArchiveTests(unittest.TestCase):
                             ignore=shutil.ignore_patterns("tests", "__pycache__", ".preview*", ".snapshot"))
         os.makedirs(os.path.join(self.tmp, "assets", "js"))
         self.cat = os.path.join(self.tmp, "data", "archive")
+        for name in os.listdir(self.cat):  # start each test from an empty catalog, whatever the site lists
+            if name.endswith(".json"):
+                os.remove(os.path.join(self.cat, name))
 
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
@@ -64,6 +67,13 @@ class ArchiveTests(unittest.TestCase):
         page = open(os.path.join(self.tmp, "family-archive.html"), encoding="utf-8").read()
         self.assertIn('data-s-t="Sefer Zikaron"', page)
         self.assertIn('data-s-u="family-archive.html#sefer-zikaron-1932"', page)
+
+    def test_a_note_stands_in_for_missing_files(self):
+        self.add({"id": "unscanned", "kind": "book", "title": "Not scanned yet", "description": "A book.",
+                  "note": "No scan of this book is on the site yet."})
+        r = self.build()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.catalog()[0]["note"], "No scan of this book is on the site yet.")
 
     def test_bad_entries_stop_the_build(self):
         for bad in ({"id": "a", "kind": "film", "title": "x", "description": "x"},
