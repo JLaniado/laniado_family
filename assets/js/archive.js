@@ -52,7 +52,8 @@
           ${who ? `<p class="ct-l">People on the tree</p><ul class="ct-chips">${who}</ul>` : ""}
           ${i.peopleText ? `<p class="ar-also">Also in it: ${esc(i.peopleText)}</p>` : ""}
           ${files ? `<p class="ct-l">Files</p><ul class="ar-files">${files}</ul>`
-            : i.catalogOnly ? `<p class="ar-also">This book is still under copyright, so the archive lists it without the full text.</p>` : ""}
+            : i.catalogOnly ? `<p class="ar-also">This book is still under copyright, so the archive lists it without the full text.</p>`
+            : i.note ? `<p class="ar-also">${esc(i.note)}</p>` : ""}
           ${i.credit ? `<p class="ar-also">${esc(i.credit)}</p>` : ""}
         </div>
       </details></li>`;

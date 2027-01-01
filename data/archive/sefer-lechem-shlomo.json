@@ -1,0 +1,23 @@
+{
+  "id": "sefer-lechem-shlomo",
+  "kind": "book",
+  "title": "Lechem Shlomo",
+  "he": "לחם שלמה",
+  "language": "Hebrew",
+  "people": [
+    "maharshal"
+  ],
+  "added": "2027-01-01",
+  "date": "1775",
+  "place": "Constantinople",
+  "description": "Torah novellae, by Refael Shlomo, the MaHaRaShal. The scan is of the Constantinople, 1775 printing. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "Lechem Shlomo.pdf",
+      "url": "https://laniadofamily.com/assets/books/lechem-shlomo.pdf",
+      "size": 6301822,
+      "pages": 82
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "sefer-keli-yakar",
+  "kind": "book",
+  "title": "Keli Yakar",
+  "he": "כלי יקר",
+  "language": "Hebrew",
+  "people": [
+    "shmuel-baal-hakelim"
+  ],
+  "added": "2027-01-01",
+  "date": "1603",
+  "place": "Venice",
+  "description": "Commentary on the Early Prophets, by Shmuel, the Ba'al HaKelim. The scan is of the Venice, 1603 printing. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "Keli Yakar, part 1.pdf",
+      "url": "https://laniadofamily.com/assets/books/kli-yakar-1.pdf",
+      "size": 66264540,
+      "pages": 563
+    },
+    {
+      "name": "Keli Yakar, part 2.pdf",
+      "url": "https://laniadofamily.com/assets/books/kli-yakar-2.pdf",
+      "size": 65344349,
+      "pages": 563
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org.",
+  "thumb": "https://laniadofamily.com/assets/images/keli-yakar-1603.jpg"
+}
