@@ -1,0 +1,23 @@
+{
+  "id": "sefer-keli-chemdah",
+  "kind": "book",
+  "title": "Keli Chemdah",
+  "he": "כלי חמדה",
+  "language": "Hebrew",
+  "people": [
+    "shmuel-baal-hakelim"
+  ],
+  "added": "2027-01-01",
+  "date": "1610",
+  "place": "Prague",
+  "description": "Derashot on the Torah, by Shmuel, the Ba'al HaKelim. The scan is of the Prague, 1610 printing. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "Keli Chemdah.pdf",
+      "url": "https://laniadofamily.com/assets/books/kli-chemda.pdf",
+      "size": 90275514,
+      "pages": 568
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org."
+}

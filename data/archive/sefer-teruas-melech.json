@@ -1,0 +1,23 @@
+{
+  "id": "sefer-teruas-melech",
+  "kind": "book",
+  "title": "Teruas Melech",
+  "he": "תרועת מלך",
+  "language": "Hebrew",
+  "people": [
+    "shmuel-baal-hakelim"
+  ],
+  "added": "2027-01-01",
+  "date": "1863",
+  "place": "Ofen (Buda)",
+  "description": "Tehillim, from Keli Chemdah. Gleaned by Rabbi Yoel Bloch. The scan is of the Ofen (Buda), 1863 printing. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "Teruas Melech.pdf",
+      "url": "https://laniadofamily.com/assets/books/teruat-melech.pdf",
+      "size": 12829686,
+      "pages": 225
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org."
+}

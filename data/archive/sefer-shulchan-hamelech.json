@@ -1,0 +1,24 @@
+{
+  "id": "sefer-shulchan-hamelech",
+  "kind": "book",
+  "title": "Shulchan HaMelech",
+  "he": "שלחן המלך",
+  "language": "Hebrew",
+  "people": [
+    "shulchan-hamelech"
+  ],
+  "added": "2027-01-01",
+  "date": "1923",
+  "place": "Aleppo",
+  "description": "Practical laws of Orach Chayim, by Shmuel son of Shlomo. The scan is of the Aleppo, 1923 printing. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "Shulchan HaMelech.pdf",
+      "url": "https://laniadofamily.com/assets/books/shulchan-hamelech.pdf",
+      "size": 9260505,
+      "pages": 324
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org.",
+  "thumb": "https://laniadofamily.com/assets/images/shulchan-hamelech.jpg"
+}

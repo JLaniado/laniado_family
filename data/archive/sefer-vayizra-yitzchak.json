@@ -1,0 +1,24 @@
+{
+  "id": "sefer-vayizra-yitzchak",
+  "kind": "book",
+  "title": "Vayizra Yitzchak",
+  "he": "ויזרע יצחק",
+  "language": "Hebrew",
+  "people": [
+    "yitzchak-vy"
+  ],
+  "added": "2027-01-01",
+  "date": "1928",
+  "place": "Aleppo",
+  "description": "Derashot drawing on Kabbalah, by Yitzchak son of Eliyahu. The scan is of the Aleppo, 1928 printing. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "Vayizra Yitzchak.pdf",
+      "url": "https://laniadofamily.com/assets/books/vayizra-yitzchak.pdf",
+      "size": 2770302,
+      "pages": 159
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org.",
+  "thumb": "https://laniadofamily.com/assets/images/vayizra-yitzchak.jpg"
+}

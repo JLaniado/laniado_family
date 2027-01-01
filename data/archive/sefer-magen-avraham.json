@@ -1,0 +1,23 @@
+{
+  "id": "sefer-magen-avraham",
+  "kind": "book",
+  "title": "Magen Avraham",
+  "he": "מגן אברהם",
+  "language": "Hebrew",
+  "people": [
+    "avraham-magen"
+  ],
+  "added": "2027-01-01",
+  "date": "1603",
+  "place": "Venice",
+  "description": "Seventeen derashot, by Avraham son of Yitzchak. The scan is of the Venice, 1603 printing, from a 1994 Brooklyn facsimile. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "Magen Avraham.pdf",
+      "url": "https://laniadofamily.com/assets/books/magen-avraham.pdf",
+      "size": 11546165,
+      "pages": 361
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org."
+}

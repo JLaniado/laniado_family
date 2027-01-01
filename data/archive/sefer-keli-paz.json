@@ -1,0 +1,23 @@
+{
+  "id": "sefer-keli-paz",
+  "kind": "book",
+  "title": "Keli Paz",
+  "he": "כלי פז",
+  "language": "Hebrew",
+  "people": [
+    "shmuel-baal-hakelim"
+  ],
+  "added": "2027-01-01",
+  "date": "1657",
+  "place": "Venice",
+  "description": "Commentary on Yeshayahu, by Shmuel, the Ba'al HaKelim. The scan is of the Venice, 1657 printing. It is also on the Sifrei Kodesh page.",
+  "files": [
+    {
+      "name": "Keli Paz.pdf",
+      "url": "https://laniadofamily.com/assets/books/kli-paz.pdf",
+      "size": 61399998,
+      "pages": 521
+    }
+  ],
+  "credit": "Scan from HebrewBooks.org."
+}

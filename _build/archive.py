@@ -10,6 +10,7 @@ An item looks like this (only id, kind, title and description are required):
    "people": ["meir-hasofer"], "peopleText": "Others named in it",
    "description": "What it is, in a few sentences.", "added": "2026-12-20",
    "thumb": "https://.../thumb.jpg", "catalogOnly": false, "credit": "From the family of ...",
+   "note": "Shown in place of the files when an item has none, for example a book not yet scanned.",
    "files": [{"name": "Sefer Zikaron.pdf", "url": "https://.../sefer-zikaron.pdf", "size": 104857600, "pages": 212}]}
 """
 import sys, os, json, glob, re, html as H
@@ -44,14 +45,16 @@ def load(folder):
         if it.get("thumb") and not str(it["thumb"]).startswith("https://"):
             raise SystemExit(f"data/archive/{name}: the thumbnail needs an https address")
         items.append(it)
-    items.sort(key=lambda i: (i.get("added", ""), i["id"]), reverse=True)
+    # newest additions first; items added together keep the order of their dates, oldest first
+    items.sort(key=lambda i: (i.get("date", ""), i["id"]))
+    items.sort(key=lambda i: i.get("added", ""), reverse=True)
     return items
 
 
 def public(it):
     """What the page needs: living relatives are shown by name only, as everywhere on the site."""
     out = {k: it[k] for k in ("id", "kind", "title", "he", "date", "decade", "place", "language", "peopleText",
-                              "description", "thumb", "catalogOnly", "credit", "added") if it.get(k) not in (None, "")}
+                              "description", "thumb", "catalogOnly", "note", "credit", "added") if it.get(k) not in (None, "")}
     if "decade" not in out:
         m = re.search(r"(1[5-9]|20)\d\d", it.get("date", ""))
         if m:
