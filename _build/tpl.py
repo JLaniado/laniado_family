@@ -15,6 +15,7 @@ NAV = [
     ("rabbis/index.html", "The rabbis", "rabbis", "רבני המשפחה", "Chief rabbis of Aleppo, the Jerusalem line, and the branches", "degel-machaneh-efraim.jpg", True),
     ("family-tree.html", "Family tree", "tree", "אילן יוחסין", "Ninety people across thirteen generations, to explore", "family-tree-manuscript.png", True),
     ("anecdotes.html", "Anecdotes", "anecdotes", "מעשיות", "Nineteen stories, from a barrel of gold to Hebron in 1929", "yitzchak-1914.jpg", True),
+    ("family-stories.html", "Family stories", "stories", "סיפורי המשפחה", "Modern anecdotes from family memory, told by the relatives who lived them", "", True),
     ("sifrei-kodesh.html", "Sifrei Kodesh", "sifrei", "ספרי קודש", "The family's books, Venice 1595 to Jerusalem 1933", "keli-yakar-1603.jpg", True),
     ("places.html", "Places", "places", "מקומות", "Aleppo, Tzefat, Venice, Jerusalem, Hebron and the Americas", "great-synagogue-aleppo.jpg", True),
     ("diaspora.html", "Diaspora", "diaspora", "תפוצות", "Where the family settled in the 20th century", "yitzchak-family.jpg", True),
@@ -66,7 +67,7 @@ def nav_html(prefix, active):
         if not _rest[-1]:
             continue
         cur = ' class="active" aria-current="page"' if key == active else ""
-        short = {"rabbis": "Rabbis", "archive": "Archive"}.get(key, label)
+        short = {"rabbis": "Rabbis", "archive": "Archive", "stories": "Stories"}.get(key, label)
         rows.append(f'      <a href="{prefix}{href}"{cur}>{short}</a>')
     return "\n".join(rows)
 
@@ -198,7 +199,7 @@ def share_meta(path, title, desc):
 
 def page(path, title, desc, active, body, footer, main_class="", head_extra="", scripts=(),
          before_main="", progress=True, body_class=""):
-    prefix = "../" if path.startswith("rabbis/") else ""
+    prefix = "../" if "/" in path else ""
     main_attr = f' class="{main_class}"' if main_class else ""
     script_tags = "".join(f'<script src="{prefix}{s}" defer></script>\n' for s in scripts)
     bc = f' class="{body_class}"' if body_class else ""
@@ -247,6 +248,7 @@ def page(path, title, desc, active, body, footer, main_class="", head_extra="", 
 </body>
 </html>
 """
+    os.makedirs(os.path.dirname(os.path.join(ROOT, path)), exist_ok=True)
     with open(os.path.join(ROOT, path), "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", path)
@@ -364,6 +366,11 @@ def bio(slug, title, folio_html, heb_name, en_name, dates_role, body, sources,
             f'<blockquote><p>{H.escape(m["text"])}</p><footer>{H.escape(m.get("by") or "A family member")}'
             f'{", " + H.escape(m["date"]) if m.get("date") else ""}</footer></blockquote>' for m in mems)
         body += (f'\n<h2 class="sub-title">Memories from the family</h2>\n<div class="memories">{quotes}</div>' if mems else "")
+        told = FAM.NODES[nid].get("stories") or []
+        body += ('\n<h2 class="sub-title">Family stories</h2>\n<ul class="story-links">'
+                 + "".join(f'<li><a href="../{H.escape(t["u"])}">{H.escape(t["t"])}</a>'
+                           f'{" · " + H.escape(t["r"]) if t.get("r") else ""}</li>' for t in told)
+                 + '</ul>' if told else "")
         body += (f'\n<p class="note" style="margin-top:40px">Do you know something about {H.escape(FAM.NODES[nid]["en"])} that belongs here? '
                  f'<a href="../contribute.html?person={nid}#memory">Share a memory</a> or '
                  f'<a href="../contribute.html?person={nid}#correct">suggest a correction</a>.</p>')

@@ -16,7 +16,8 @@ def tag(m):
 
 
 n = 0
-for page in glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "rabbis", "*.html")):
+for page in glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "rabbis", "*.html")) \
+        + glob.glob(os.path.join(ROOT, "stories", "*.html")):
     s = open(page, encoding="utf-8").read()
     t = REF.sub(tag, s)
     if t != s:

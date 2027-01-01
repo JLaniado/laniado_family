@@ -5,7 +5,8 @@ import family as FAM
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pages = ["index.html", "family-tree.html", "anecdotes.html", "sifrei-kodesh.html", "diaspora.html", "places.html",
-         "hospital.html", "records.html", "archives.html", "names.html", "sources.html", "contribute.html", "family-archive.html"] + sorted("rabbis/" + f for f in os.listdir(ROOT + "/rabbis") if f.endswith(".html"))
+         "hospital.html", "records.html", "archives.html", "names.html", "sources.html", "contribute.html", "family-archive.html", "family-stories.html"] + sorted("rabbis/" + f for f in os.listdir(ROOT + "/rabbis") if f.endswith(".html"))
+pages += sorted("stories/" + f for f in os.listdir(ROOT + "/stories") if f.endswith(".html")) if os.path.isdir(ROOT + "/stories") else []
 strip = lambda s: H.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 out, seen = [], set()
 
@@ -36,7 +37,7 @@ for p in pages:
         m = re.search(r'<p class="page-he" lang="he">(.*?)<span', s)
         if m:
             he = strip(m.group(1))
-    add("Page", title, p, he, desc, 6 if not p.startswith("rabbis/") else 4)
+    add("Page", title, p, he, desc, 6 if not p.startswith(("rabbis/", "stories/")) else 4)
     for m in re.finditer(r'<(h2|h3) class="(?:section|sub)-title[^"]*" id="([^"]+)">(.+?)</\1>', s):
         add("Section", strip(m.group(3)), f"{p}#{m.group(2)}", "", title)
     for m in re.finditer(r'data-s-k="([^"]+)" data-s-t="([^"]*)"(?: data-s-h="([^"]*)")?(?: data-s-d="([^"]*)")? data-s-u="([^"]*)"', s):
