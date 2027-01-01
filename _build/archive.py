@@ -45,7 +45,9 @@ def load(folder):
         if it.get("thumb") and not str(it["thumb"]).startswith("https://"):
             raise SystemExit(f"data/archive/{name}: the thumbnail needs an https address")
         items.append(it)
-    items.sort(key=lambda i: (i.get("added", ""), i["id"]), reverse=True)
+    # newest additions first; items added together keep the order of their dates, oldest first
+    items.sort(key=lambda i: (i.get("date", ""), i["id"]))
+    items.sort(key=lambda i: i.get("added", ""), reverse=True)
     return items
 
 
