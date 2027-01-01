@@ -25,6 +25,8 @@ def add(k, t, u, h="", d="", w=0):
 
 for p in pages:
     s = open(os.path.join(ROOT, p), encoding="utf-8").read()
+    if 'http-equiv="refresh"' in s:   # an old address that sends readers on
+        continue
     title = strip(re.search(r"<title>(.*?)</title>", s).group(1)).replace(" — The Laniado Family", "")
     if p == "index.html":
         title = "Home: the journey and the twelve generations"

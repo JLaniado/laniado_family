@@ -320,7 +320,7 @@ New people get ids like `jaime-laniado-cohen-1-3` (name, issue number, order).
 **Hebrew name in English letters.** Many relatives can't type Hebrew, so this is accepted as is:
 it is published as `heLatin`, in italics ("Haim · Hebrew name"). The form also has an on-screen
 Hebrew keyboard (the א button) for those who want Hebrew letters. If you know the Hebrew spelling
-for certain (the same name is already on the tree: `grep -l "Haviv" data/people/*.json`, or the
+for certain (the same name is already on the tree: `grep -l "Habib" data/people/*.json`, or the
 family confirms it), add it: put the Hebrew in `"he"` and the English-letter form in `"heLatin"`,
 and both are shown. Never guess a spelling.
 
