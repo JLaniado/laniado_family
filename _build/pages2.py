@@ -161,7 +161,8 @@ content = f"""
           come from the “Praises of the Rabbis of Aram Tzova” at the end of <em>LaKedoshim Asher
           BaAretz</em>, and from <em>Likutei HaMelitz</em>. A few are known only from the family's own
           telling; they are marked <em>Family tradition</em>. They are told here in order of time, and
-          each links to the life of the rabbi it belongs to.
+          each links to the life of the rabbi it belongs to. Stories from the family's own memory, told
+          by the relatives who lived them, are on <a href="family-stories.html">Family stories</a>.
         </p>
       </div>
 {"".join(body)}

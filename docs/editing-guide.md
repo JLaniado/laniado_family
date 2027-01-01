@@ -38,6 +38,7 @@ directly: the build overwrites them, and the checks fail when they don't match a
 | Add someone to the tree | a new `data/people/<id>.json`, linked from a parent through `parents` |
 | A rabbi's or a branch's profile page | the `bio("<slug>", ...)` call for it in `_build/bios1.py` or `_build/bios2.py` |
 | The rabbis' index and the generations | `_build/pages1.py` |
+| A family story (a modern anecdote from family memory) | a new `data/stories/<id>.json` (the format is at the top of `_build/stories.py`). Its page is `stories/<id>.html`, and the tree and profiles of the people it lists link to it |
 | Anecdotes, Sifrei Kodesh, Places, Diaspora, Records, Sources | `_build/pages2.py`, `pages3.py`, `pages4.py` (search for the page's title) |
 | The home page | `_build/home.py` |
 | The hospital page, the name index | `_build/hospital.py`, `_build/names.py` |

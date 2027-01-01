@@ -10,12 +10,14 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-PAGES = sorted(glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "rabbis", "*.html")))
+PAGE_DIRS = ("rabbis", "stories")   # folders of generated pages
+PAGES = sorted(glob.glob(os.path.join(ROOT, "*.html"))
+               + [p for d in PAGE_DIRS for p in glob.glob(os.path.join(ROOT, d, "*.html"))])
 
 # What the Pages deploy publishes from the top of the repository (see .github/workflows/pages.yml).
 # A new top-level folder is published too unless pages.yml leaves it out, so it has to be listed
 # here or there on purpose.
-PUBLISHED_DIRS = {"assets", "rabbis"}
+PUBLISHED_DIRS = {"assets", "rabbis", "stories"}
 UNPUBLISHED = {"_build", "data", "docs", "inbox-worker", "source-documents", "CLAUDE.md", "AGENTS.md"}
 
 # Living people appear by name only. These fields would put their private details on the site.
@@ -83,7 +85,7 @@ class BuildTests(unittest.TestCase):
                                capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, "The build failed:\n" + r.stdout[-3000:] + r.stderr[-3000:])
             generated = [os.path.join(copy, rel(p)) for p in PAGES]
-            generated += glob.glob(os.path.join(copy, "*.html")) + glob.glob(os.path.join(copy, "rabbis", "*.html"))
+            generated += glob.glob(os.path.join(copy, "*.html")) + [p for d in PAGE_DIRS for p in glob.glob(os.path.join(copy, d, "*.html"))]
             generated += [os.path.join(copy, "assets", "js", f) for f in
                           ("family-data.js", "people-data.js", "search-index.js")]
             stale = []

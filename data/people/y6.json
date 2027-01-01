@@ -2,13 +2,18 @@
   "id": "y6",
   "en": "Haviv Ben Tziyyon",
   "he": "חביב בן ציון",
-  "desc": "Son of Hacham Yitzchak.",
+  "title": "Known as Enrique · Mexico City",
+  "died": {
+    "year": "1956"
+  },
+  "desc": "Son of Hacham Yitzchak. He later used the name Enrique. He died in 1956 and was buried in the Panteón Francés in Mexico City; on 16 November 2025 his great-nephew Enrique moved his remains to a Jewish cemetery in Mexico City. As far as the family knows, he had no children.",
   "parents": [
     "yitzchak-vy"
   ],
   "order": 6,
   "branch": "malchi",
   "sources": [
-    "Likutei HaMelitz"
+    "Likutei HaMelitz",
+    "Family members: Enrique Laniado's account"
   ]
 }

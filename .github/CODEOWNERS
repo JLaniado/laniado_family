@@ -10,6 +10,7 @@
 # ---- Content: no approval needed (a pattern with no owner has no code owner)
 /data/people/
 /data/memories/
+/data/stories/
 /_build/bios1.py
 /_build/bios2.py
 /_build/pages1.py
@@ -21,6 +22,7 @@
 /_build/names.py
 /*.html
 /rabbis/*.html
+/stories/*.html
 /assets/js/family-data.js
 /assets/js/people-data.js
 /assets/js/search-index.js

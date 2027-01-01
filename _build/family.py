@@ -52,6 +52,22 @@ def load_memories():
     return out
 
 
+def load_stories():
+    """The family stories in data/stories/, each linked to the people it is about (see _build/stories.py)."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(DATA, "stories", "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            rec = json.load(f)
+        if rec.get("id") != os.path.basename(path)[:-5]:
+            raise SystemExit(f"{path}: id does not match the file name")
+        out.append(rec)
+    return out
+
+
+def story_url(s):
+    return f"stories/{s['id']}.html"
+
+
 def pid_of(entry):
     return entry if isinstance(entry, str) else entry["id"]
 
@@ -152,7 +168,7 @@ def display_dates(r):
     return ""
 
 
-def build(people, memories=None):
+def build(people, memories=None, stories=()):
     """Build the nested tree. Returns (root, extra links, problems)."""
     errs = validate(people)
     lp, how = layout(people)
@@ -187,6 +203,13 @@ def build(people, memories=None):
         if memories and memories.get(pid):
             n["memories"] = len(memories[pid])
         nodes[pid] = n
+    for s in stories:
+        for who in s.get("people", []):
+            if who["id"] not in nodes:
+                errs.append(f"story {s['id']}: {who['id']} is not on the tree")
+                continue
+            nodes[who["id"]].setdefault("stories", []).append(
+                {"t": s["title"], "u": story_url(s), "r": who.get("role", "")})
     for pid in sorted(people, key=lambda p: sort_key(people, p, how)):
         if lp[pid] is not None:
             nodes[lp[pid]]["children"].append(nodes[pid])
@@ -212,7 +235,8 @@ def build(people, memories=None):
 
 PEOPLE = load_people()
 MEMORIES = load_memories()
-tree, EXTRA, PROBLEMS, _nodes = build(PEOPLE, MEMORIES)
+STORIES = load_stories()
+tree, EXTRA, PROBLEMS, _nodes = build(PEOPLE, MEMORIES, STORIES)
 
 
 def walk(n, parent=None, depth=0, out=None):
